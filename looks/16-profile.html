@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/syne.css">
+<link rel="stylesheet" href="fonts/literata.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+body{background:#fff;color:#141414;font:18px/1.7 Literata,Georgia,serif}
+.hero{position:relative;height:min(88vh,820px);min-height:520px;background:#2d3a3a;color:#fff;overflow:hidden}
+.hero .photo{position:absolute;inset:0;background:linear-gradient(160deg,#4d6262,#1f2929);color:#6e8585}.hero .photo svg{width:46%;height:46%;margin-top:30%}.hero .photo span{bottom:auto;top:40%;font-size:13px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.65))}
+.nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:24px 32px;font:600 14px/1 Syne,sans-serif;letter-spacing:.04em;flex-wrap:wrap}
+.nav nav{display:flex;gap:22px}.nav a{color:#fff;text-decoration:none}.nav a:hover{text-decoration:underline}
+.cap{position:absolute;z-index:2;left:32px;right:32px;bottom:40px;max-width:900px}
+.cap small{font:700 13px/1 Syne,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.cap h1{font:800 clamp(52px,10vw,140px)/.88 Syne,sans-serif;letter-spacing:-.04em;margin:12px 0 16px}
+.cap p{font-size:clamp(17px,1.8vw,21px);margin:0;max-width:640px;opacity:.92}
+.body{max-width:720px;margin:0 auto;padding:70px 24px 40px}
+.stand{font-size:24px;line-height:1.5;margin:0 0 40px}.stand::first-letter{font:800 70px/.8 Syne;float:left;padding:8px 10px 0 0}
+.q{font:700 19px/1.4 Syne,sans-serif;margin:40px 0 10px}
+.body p{margin:0 0 18px}.body a{color:#b23a1c}
+.pull{margin:46px -80px;padding:26px 0;border-top:3px solid #141414;border-bottom:1px solid #141414;font:800 clamp(26px,3.2vw,38px)/1.15 Syne,sans-serif;letter-spacing:-.02em}
+.fig{margin:30px -80px;background:#f3f1ec;padding:30px;--art-line:#141414;--art-box:#fff;--art-text:#141414;--art-hi:#b23a1c}.fig figcaption{font:13px/1.4 Syne,sans-serif;color:#666;margin-top:10px}
+.facts{max-width:1040px;margin:40px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;border-top:1px solid #141414;padding-top:20px}
+.facts h2{font:700 12px/1 Syne,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}.facts p{margin:0 0 10px;font-size:15px;line-height:1.5}.facts span{color:#666}.facts a{color:#141414}
+.end{text-align:center;padding:80px 24px 120px}.end a.btn{display:inline-block;background:#141414;color:#fff;text-decoration:none;font:700 15px/1 Syne,sans-serif;padding:16px 26px;letter-spacing:.04em}.end a.btn:hover{background:#b23a1c}
+@media (max-width:900px){.pull,.fig{margin-left:0;margin-right:0}.facts{grid-template-columns:1fr 1fr}}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="hero"><div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div><div class="nav"><span>Saayan Prasad</span><nav><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#TODO-FILL-email" data-todo="1">Contact</a></nav></div>
+<div class="cap"><small>Profile · Class of 2028</small><h1>Saayan<br>Prasad</h1><p>I study math and physics at Carleton College, and I like building things people actually use.</p></div></header>
+<article class="body"><p class="stand">I’m a math and physics major at Carleton College, class of 2028. I compete in programming contests, help other people get better at them, and build software for real people: my pool league uses a tournament tracker I wrote.</p>
+<p class="q">What do you build?</p><p>Mostly software that people around me actually need. My pool league’s tournament trackers were either insecure or too complicated for the organizer, so I wrote <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Cue Ball</a>: the organizer taps the winner, and every phone updates live.</p>
+<figure class="fig" id="projects"><svg class="art " viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  <rect x="4" y="7" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="22" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="4" y="51" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="66" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Bob</text><rect x="4" y="85" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="100" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Cat</text><rect x="4" y="129" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="144" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text>
+  <rect x="116" y="29" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="44" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="116" y="107" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="122" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text><rect x="228" y="68" width="78" height="22" rx="4" fill="var(--art-hi, #e4572e)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="237" y="83" font-size="11" font-family="inherit" fill="#fff">Ann</text>
+ </svg><figcaption>A Cue Ball bracket. Odd numbers of players are paired without byes, and any result can be undone.</figcaption></figure>
+<p>Before that, I made <a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Othello</a> and <a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Minesweeper</a> for the browser, both with tests, and I keep <a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">my contest library</a> public.</p>
+<div class="pull">“Games already played never change, even when someone arrives late.”</div>
+<p class="q">And contests?</p><p>I won a silver medal at the Indian National Olympiad in Informatics in 2023, and a regional bronze at ICPC in 2025. I’ve also helped prepare weekly contests and mentored students, and I organized my college team’s practice.</p>
+<p class="q">What’s next?</p><p>Looking for a Summer 2027 internship in software, quant or machine learning. <a href="#TODO-FILL-email" data-todo="1">Email me</a> if your team might be a fit.</p></article>
+<section class="facts" id="cv"><div><h2>Experience</h2><p>Software developer<br><span>Carleton College Academic Technologies, 2025–2026</span></p><p>Math tutor and physics problem-solving facilitator<br><span>Carleton College, 2025–now</span></p><p>ICPC competitor and organizer<br><span>Carleton College, 2025–2026</span></p><p>Olympiad trainee and mentor<br><span>Chennai Mathematical Institute, 2022–2023</span></p></div>
+<div><h2>Awards</h2><p>ICPC regional bronze medal<br><span>2025</span></p><p>Indian National Olympiad in Informatics silver medal<br><span>2023</span></p><p>MetaCTF, 5th place<br><span>2024</span></p></div>
+<div><h2>Education</h2><p>B.A. in Mathematics and Physics<br><span>expected 2028</span></p><p>Budapest Semesters in Mathematics, Highest Honors<br><span>Fall 2026</span></p></div>
+<div id="writing"><h2>Writing</h2><p>What a pub league taught me about simple software<br><span>sample</span></p><p>Undoing a result without rewriting the past<br><span>sample</span></p><p>What makes a good contest problem<br><span>sample</span></p></div></section>
+<div class="end"><a href="#TODO-FILL-email" class="btn" data-todo="1">Contact me</a><p><a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a> · <a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a> · <a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a> · <a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a></p></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="15-one-sentence.html" title="Previous look (←)">←</a><b>16/69 · Magazine profile</b>
+<a href="../index.html#look-16" title="Back to the gallery">Gallery</a><a class="rv-next" href="17-index-table.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+
+</body>
+</html>

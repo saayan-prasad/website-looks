@@ -1,0 +1,144 @@
+// Shared helpers for every look: links, drawings and the page wrapper.
+import * as C from './content.mjs';
+export { C };
+
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// A link. Placeholders get data-todo, so clicking one explains itself instead of going nowhere.
+export function a(href, text, cls = '', extra = '') {
+  const todo = String(href).includes('TODO-FILL');
+  const ext = /^https?:/.test(href);
+  return `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ''}${todo ? ' data-todo="1"' : ''}${ext ? ' target="_blank" rel="noopener"' : ''}${extra ? ' ' + extra : ''}>${text}</a>`;
+}
+export const L = C.links;
+export const link = (k, text, cls = '') => a(L[k].href, text ?? L[k].label, cls);
+export const mail = (text = 'Contact me', cls = '') => a(C.email.href, text, cls);
+export const socials = (cls = '', sep = '') =>
+  ['github', 'linkedin', 'atcoder', 'codeforces'].map((k) => link(k, L[k].label, cls)).join(sep);
+
+// ---------- Drawings. Colors come from CSS variables, with fallbacks. ----------
+const v = (name, fb) => `var(${name}, ${fb})`;
+
+// A tiny double-elimination style bracket with made-up names.
+export function bracket(cls = '') {
+  const ln = v('--art-line', 'currentColor'), bx = v('--art-box', 'transparent'), hi = v('--art-hi', '#e4572e'), tx = v('--art-text', 'currentColor');
+  const box = (x, y, t, win) => `<rect x="${x}" y="${y}" width="78" height="22" rx="4" fill="${win ? hi : bx}" stroke="${ln}" stroke-width="1.4"/><text x="${x + 9}" y="${y + 15}" font-size="11" font-family="inherit" fill="${win ? '#fff' : tx}">${t}</text>`;
+  return `<svg class="art ${cls}" viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="${ln}" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  ${box(4, 7, 'Ann')}${box(4, 51, 'Bob')}${box(4, 85, 'Cat')}${box(4, 129, 'Dan')}
+  ${box(116, 29, 'Ann')}${box(116, 107, 'Dan')}${box(228, 68, 'Ann', true)}
+ </svg>`;
+}
+
+// An Othello position.
+export function othello(cls = '', n = 6) {
+  const b = v('--art-board', '#2f7d4f'), g = v('--art-grid', 'rgba(0,0,0,.35)'), k = v('--art-dark', '#151515'), w = v('--art-light', '#f6f3ea');
+  const pos = ['......', '..wb..', '.bbw..', '..wbw.', '...b..', '......'];
+  let s = `<svg class="art ${cls}" viewBox="0 0 ${n * 20} ${n * 20}" role="img" aria-label="An Othello board"><rect width="${n * 20}" height="${n * 20}" rx="4" fill="${b}"/>`;
+  for (let i = 1; i < n; i++) s += `<path d="M${i * 20} 0V${n * 20}M0 ${i * 20}H${n * 20}" stroke="${g}" stroke-width="1"/>`;
+  pos.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') s += `<circle cx="${x * 20 + 10}" cy="${y * 20 + 10}" r="7.5" fill="${c === 'b' ? k : w}"/>`; }));
+  return s + '</svg>';
+}
+
+// A Minesweeper corner with numbers and a flag.
+export function mines(cls = '') {
+  const cov = v('--art-cover', '#c9ced6'), op = v('--art-open', '#eef0f3'), ln = v('--art-grid', '#9aa1ab'), hi = v('--art-hi', '#e4572e');
+  const g = ['11100', '1F211', '12F1o', 'o1110', 'ooooo'];
+  const colors = { 1: '#2563eb', 2: '#15803d' };
+  let s = `<svg class="art ${cls}" viewBox="0 0 100 100" role="img" aria-label="A Minesweeper board">`;
+  g.forEach((r, y) => [...r].forEach((c, x) => {
+    const covered = c === 'F' || c === 'o';
+    s += `<rect x="${x * 20}" y="${y * 20}" width="20" height="20" fill="${covered ? cov : op}" stroke="${ln}" stroke-width=".8"/>`;
+    if (c === 'F') s += `<path d="M${x * 20 + 8} ${y * 20 + 15}V${y * 20 + 5}L${x * 20 + 15} ${y * 20 + 8}L${x * 20 + 8} ${y * 20 + 11}" fill="${hi}" stroke="${hi}" stroke-width="1.2"/>`;
+    if (/[0-9]/.test(c)) s += `<text x="${x * 20 + 10}" y="${y * 20 + 14.5}" text-anchor="middle" font-size="12" font-weight="700" font-family="sans-serif" fill="${colors[c] || '#333'}">${c}</text>`;
+  }));
+  return s + '</svg>';
+}
+
+// A few lines of code, drawn as bars.
+export function code(cls = '') {
+  const c1 = v('--art-hi', '#e4572e'), c2 = v('--art-line', 'currentColor');
+  const rows = [[0, 30, 1], [12, 46, 0], [12, 22, 1], [24, 40, 0], [24, 30, 0], [12, 14, 1], [0, 10, 1]];
+  return `<svg class="art ${cls}" viewBox="0 0 100 80" role="img" aria-label="Lines of code">` +
+    rows.map(([x, w, h], i) => `<rect x="${8 + x}" y="${8 + i * 10}" width="${w}" height="5" rx="2.5" fill="${h ? c1 : c2}" opacity="${h ? 1 : .55}"/>`).join('') + '</svg>';
+}
+
+export const artFor = (key, cls = '') => ({ cueball: bracket, othello, mines, cp: code }[key](cls));
+
+// A numbered pool ball. Solid colors for 1-8; 9-15 are striped.
+const BALL = ['#f2c12e', '#1f4fb4', '#d33b2c', '#6b3fa0', '#ef7a21', '#1d7a46', '#7a2a1c', '#151515'];
+export function ball(n, size = 60, cls = '') {
+  const col = BALL[(n - 1) % 8], stripe = n > 8;
+  return `<svg class="ball ${cls}" width="${size}" height="${size}" viewBox="0 0 60 60" aria-hidden="true">
+  <defs><clipPath id="bc${n}"><circle cx="30" cy="30" r="28"/></clipPath><radialGradient id="bs${n}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>
+  <circle cx="30" cy="30" r="28" fill="${stripe ? '#f7f3e8' : col}"/>
+  ${stripe ? `<rect x="0" y="16" width="60" height="28" fill="${col}" clip-path="url(#bc${n})"/>` : ''}
+  <circle cx="30" cy="30" r="11" fill="#fbf8f0"/><text x="30" y="34.5" text-anchor="middle" font-size="13" font-weight="700" font-family="sans-serif" fill="#111">${n}</text>
+  <circle cx="30" cy="30" r="28" fill="url(#bs${n})"/></svg>`;
+}
+
+// Placeholder for the photo: initials in a shape. Swap for <img> once there's a photo.
+export function photo(cls = '', label = true) {
+  return `<div class="photo ${cls}" data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg>${label ? '<span>photo</span>' : ''}</div>`;
+}
+
+// ---------- Page wrapper ----------
+// The review bar and placeholder notice are for choosing looks only; they're not part of the design.
+const REVIEW_CSS = `
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}`;
+const REVIEW_JS = `
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();`;
+
+export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en' }) {
+  const fontLinks = fonts.map((f) => `<link rel="stylesheet" href="fonts/${f}.css">`).join('\n');
+  return `<!DOCTYPE html>
+<html lang="${lang}"${htmlClass ? ` class="${htmlClass}"` : ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(C.me.name)}</title>
+<meta name="description" content="${esc(C.me.short)}">
+${fontLinks}
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+${css}
+${REVIEW_CSS}
+</style>
+</head>
+<body>
+${body}
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="${prev}" title="Previous look (←)">←</a><b>${String(n).padStart(2, '0')}/${total} · ${esc(title)}</b>
+<a href="../index.html#look-${n}" title="Back to the gallery">Gallery</a><a class="rv-next" href="${next}" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>${REVIEW_JS}</script>
+${js ? `<script>${js}</script>` : ''}
+</body>
+</html>
+`;
+}

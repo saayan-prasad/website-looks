@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/newsreader.css">
+<link rel="stylesheet" href="fonts/libre-franklin.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+body{background:#fdfcf8;color:#1b1a17;font:19px/1.6 Newsreader,Georgia,serif}
+.w{max-width:780px;margin:0 auto;padding:40px 28px 120px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 12px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b867b;border-bottom:1px solid #e6e1d5;padding-bottom:12px}.top a{color:#8b867b;text-decoration:none;margin-left:16px}.top a:hover{color:#1b1a17}
+.guide{display:flex;justify-content:space-between;font:italic 15px/1 Newsreader;color:#8b867b;margin:10px 0 70px}
+.hw{display:flex;gap:22px;align-items:flex-start}.hw .photo{width:84px;height:84px;flex:none;border-radius:4px;background:#efebe2;color:#c8c1b2}.hw .photo span{display:none}
+h1{font:700 clamp(46px,7vw,72px)/1 Newsreader,serif;letter-spacing:-.02em;margin:0}h1 .dot{color:#c0392b}
+.pos{font-style:italic;color:#6b665c;margin:8px 0 0}.pos b{font:600 13px/1 "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:#1b1a17;color:#fdfcf8;padding:4px 7px;border-radius:3px;margin-right:8px}
+ol.sn{padding-left:0;list-style:none;counter-reset:s;margin:34px 0 0}
+ol.sn>li{counter-increment:s;position:relative;padding-left:46px;margin:0 0 30px}
+ol.sn>li::before{content:counter(s);position:absolute;left:0;top:0;font:700 22px/1.3 Newsreader;color:#c0392b}
+.lab{font:600 12px/1 "Libre Franklin";letter-spacing:.1em;text-transform:uppercase;color:#8b867b;margin-right:6px}
+.ex{display:block;font-style:italic;color:#5c574d;margin-top:6px;padding-left:16px;border-left:2px solid #e6e1d5}
+.ex a,.def a{color:#1b1a17;text-decoration-color:#c0392b;text-underline-offset:3px}
+.sub{margin:10px 0 0;padding-left:0;list-style:none}.sub li{margin:6px 0}.sub li b{font-variant:small-caps;letter-spacing:.03em}
+.sub li i{color:#6b665c}
+.art.mini{width:220px;margin:12px 0 4px;--art-line:#1b1a17;--art-box:#fdfcf8;--art-text:#1b1a17;--art-hi:#c0392b}
+.see{margin-top:46px;padding-top:18px;border-top:1px solid #e6e1d5}.see b{font:600 12px/1 "Libre Franklin";letter-spacing:.14em;text-transform:uppercase;color:#8b867b;display:block;margin-bottom:10px}
+.see a{color:#1b1a17;margin-right:18px}
+.ety{margin-top:28px;font-size:17px;color:#5c574d}.ety b{font-variant:small-caps}
+.btn{display:inline-block;margin-top:10px;font:600 14px/1 "Libre Franklin";letter-spacing:.06em;text-transform:uppercase;color:#fdfcf8;background:#c0392b;text-decoration:none;padding:12px 18px;border-radius:4px}.btn:hover{background:#1b1a17}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w"><div class="top"><span>The Saayan Prasad Dictionary</span><span><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#TODO-FILL-email" data-todo="1">Contact</a></span></div>
+<div class="guide"><span>sa·ay·an</span><span>page 2028</span></div>
+<div class="hw"><div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div><div><h1>Saa·yan Pra·sad<span class="dot">.</span></h1><p class="pos"><b>n.</b> a math and physics major at Carleton College, class of 2028.</p></div></div>
+<ol class="sn">
+<li><span class="def">A student of mathematics and physics who builds software that people actually use.</span><span class="ex">“The league’s old tracker was too complicated, so Saayan built a better one.”</span></li>
+<li id="projects"><span class="lab">computing</span><span class="def">The author of <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Cue Ball</a>, a tournament tracker for casual pool leagues: the organizer taps the winner, and every phone updates live.</span><svg class="art mini" viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  <rect x="4" y="7" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="22" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="4" y="51" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="66" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Bob</text><rect x="4" y="85" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="100" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Cat</text><rect x="4" y="129" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="144" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text>
+  <rect x="116" y="29" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="44" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="116" y="107" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="122" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text><rect x="228" y="68" width="78" height="22" rx="4" fill="var(--art-hi, #e4572e)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="237" y="83" font-size="11" font-family="inherit" fill="#fff">Ann</text>
+ </svg>
+<ul class="sub"><li><b>othello</b> <i>Two-player Othello in the browser, with chess clocks, increments, undo and sound.</i> <a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/othello-game" target="_blank" rel="noopener">Code</a></li><li><b>minesweeper</b> <i>Classic Minesweeper with custom boards, chording, touch controls and a safe first click.</i> <a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/minesweeper-game" target="_blank" rel="noopener">Code</a></li><li><b>competitive programming</b> <i>My algorithm library, 162 CSES problems, and past Indian olympiad problems, solved and organized.</i> <a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">Code</a></li></ul></li>
+<li id="cv"><span class="lab">sport</span><span class="def">A competitive programmer.</span><ul class="sub"><li><b>icpc bronze</b> <i>ICPC regional bronze medal, and a national honorable mention, 2025.</i></li><li><b>inoi silver</b> <i>Indian National Olympiad in Informatics silver medal, top 30 in India; national training camp, 2023.</i></li><li><b>metactf 5th</b> <i>MetaCTF, 5th place, Cybersports security contest, 2024.</i></li></ul></li>
+<li><span class="lab">work</span><span class="def">One who teaches and helps.</span><ul class="sub"><li><b>software developer</b> <i>Carleton College Academic Technologies, 2025–2026.</i></li><li><b>math tutor and physics problem-solving facilitator</b> <i>Carleton College, 2025–now.</i></li><li><b>icpc competitor and organizer</b> <i>Carleton College, 2025–2026.</i></li><li><b>olympiad trainee and mentor</b> <i>Chennai Mathematical Institute, 2022–2023.</i></li></ul></li>
+<li id="writing"><span class="lab">rare</span><span class="def">A writer of short essays (forthcoming).</span><ul class="sub"><li><i>What a pub league taught me about simple software</i> (sample)</li><li><i>Undoing a result without rewriting the past</i> (sample)</li><li><i>What makes a good contest problem</i> (sample)</li></ul></li>
+<li><span class="lab">informal</span><span class="def">A candidate for a Summer 2027 internship.</span><span class="ex">“We should talk to Saayan.” <a href="#TODO-FILL-email" class="btn" data-todo="1">Contact me</a></span></li></ol>
+<p class="ety"><b>Education:</b> B.A. in Mathematics and Physics (expected 2028); Budapest Semesters in Mathematics, Highest Honors (Fall 2026).</p>
+<div class="see"><b>See also</b><a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a><a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a><a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a><a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a></div></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="28-product.html" title="Previous look (←)">←</a><b>29/69 · Dictionary entry</b>
+<a href="../index.html#look-29" title="Back to the gallery">Gallery</a><a class="rv-next" href="30-chalkboard.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/eb-garamond.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+body{background:#f2f0eb;color:#111;font:19px/1.5 "EB Garamond",Georgia,serif}
+.pg{max-width:760px;margin:36px auto 110px;background:#fff;padding:80px 90px 70px;box-shadow:0 1px 3px rgba(0,0,0,.1),0 10px 30px rgba(0,0,0,.06)}
+.ttl{text-align:center;margin-bottom:34px}.ttl h1{font-size:30px;font-weight:500;margin:0 0 16px;line-height:1.25}
+.ttl .au{font-variant:small-caps;letter-spacing:.04em;font-size:20px}.ttl .af{font-style:italic;font-size:16px;margin-top:4px}.ttl .dt{font-size:16px;margin-top:10px}
+.ttl .photo{width:96px;height:96px;margin:18px auto 0;border-radius:50%;background:#efefef;color:#c4c4c4}.ttl .photo span{display:none}
+.abs{margin:0 40px 30px;font-size:17px;text-align:justify}.abs b{font-variant:small-caps;letter-spacing:.04em;font-weight:500}
+h2{font-size:21px;font-weight:600;margin:36px 0 10px}h2 .n{margin-right:12px}
+p{margin:0 0 10px;text-align:justify;hyphens:auto}p+p{text-indent:1.5em}
+.thm{margin:14px 0;font-style:italic}.thm b{font-style:normal;font-weight:600}.thm .rm{font-style:normal}
+.prf{margin:6px 0 16px}.prf i{font-style:italic}.qed{float:right}
+figure{margin:24px 0;text-align:center}figure .art{max-width:440px;margin:0 auto;--art-line:#111;--art-box:#fff;--art-text:#111;--art-hi:#111}
+figcaption{font-size:16px;margin-top:8px}figcaption b{font-weight:600}
+ol.refs{font-size:16px;padding-left:28px}ol.refs li{margin:6px 0}
+a{color:#00008b;text-decoration:none}a:hover{text-decoration:underline}
+sup a{font-size:12px}
+.fn{border-top:1px solid #111;width:160px;margin-top:36px}.fns{font-size:14.5px}.fns p{text-indent:0!important;margin:4px 0}
+nav.top{max-width:760px;margin:0 auto;display:flex;justify-content:flex-end;gap:20px;padding:16px 0 0;font-size:16px}nav.top a{color:#555}
+table.cv{width:100%;border-collapse:collapse;font-size:17px;border-top:1.5px solid #111;border-bottom:1.5px solid #111}table.cv th{font-weight:500;text-align:left;border-bottom:.8px solid #111;padding:4px 8px}table.cv td{padding:3px 8px;vertical-align:top}
+@media (max-width:700px){.pg{padding:40px 24px;margin:0}.abs{margin:0 0 24px}}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<nav class="top"><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#TODO-FILL-email" data-todo="1">Contact</a></nav>
+<div class="pg"><div class="ttl"><h1>On the Making of Useful Software<br>by a Mathematics and Physics Student</h1><div class="au">Saayan Prasad</div><div class="af">Carleton College, Northfield, Minnesota</div><div class="dt">Class of 2028 · <a href="#TODO-FILL-email" data-todo="1">Contact</a></div><div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div></div>
+<div class="abs"><b>Abstract.</b> We present Saayan, a mathematics and physics major who builds software that people use and competes in programming contests. We describe a tournament tracker deployed in a weekly pool league, two browser games, and a public library of contest solutions. Looking for a Summer 2027 internship in software, quant or machine learning.<sup><a href="#fn1">1</a></sup></div>
+<h2 id="projects"><span class="n">1</span>Projects</h2>
+<p>Our main object of study is <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Cue Ball</a> [<a href="#r1">1</a>]. The trackers my leagues used were either insecure or too complicated for an organizer who isn’t technical, so I built a simpler one. A league uses it every week.</p>
+<div class="thm"><b>Result 1.</b> <span class="rm">(Cue Ball)</span> Every phone viewing a tournament updates live when the organizer taps a winner. A late arrival never changes a game already played, and any result can be undone as long as no later result depends on it.</div>
+<div class="prf"><i>Proof.</i> See the code and its tests [<a href="#r1">1</a>], which run on every push. <span class="qed">∎</span></div>
+<figure><svg class="art " viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  <rect x="4" y="7" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="22" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="4" y="51" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="66" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Bob</text><rect x="4" y="85" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="100" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Cat</text><rect x="4" y="129" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="144" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text>
+  <rect x="116" y="29" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="44" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="116" y="107" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="122" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text><rect x="228" y="68" width="78" height="22" rx="4" fill="var(--art-hi, #e4572e)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="237" y="83" font-size="11" font-family="inherit" fill="#fff">Ann</text>
+ </svg><figcaption><b>Figure 1.</b> A bracket as drawn by Cue Ball. Names are fictitious.</figcaption></figure>
+<p>We also present <a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Othello</a> [<a href="#r2">2</a>] and <a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Minesweeper</a> [<a href="#r3">3</a>], and a library of contest solutions [<a href="#r4">4</a>].</p>
+<h2 id="cv"><span class="n">2</span>Prior work</h2>
+<table class="cv"><tr><th>Year</th><th>Item</th></tr><tr><td>2025</td><td>ICPC regional bronze medal, and a national honorable mention</td></tr><tr><td>2023</td><td>Indian National Olympiad in Informatics silver medal, top 30 in India; national training camp</td></tr><tr><td>2024</td><td>MetaCTF, 5th place, Cybersports security contest</td></tr><tr><td>2025–2026</td><td>Software developer, Carleton College Academic Technologies</td></tr><tr><td>2025–now</td><td>Math tutor and physics problem-solving facilitator, Carleton College</td></tr><tr><td>2025–2026</td><td>ICPC competitor and organizer, Carleton College</td></tr><tr><td>2022–2023</td><td>Olympiad trainee and mentor, Chennai Mathematical Institute</td></tr><tr><td>expected 2028</td><td>B.A. in Mathematics and Physics</td></tr><tr><td>Fall 2026</td><td>Budapest Semesters in Mathematics, Highest Honors</td></tr></table>
+<h2 id="writing"><span class="n">3</span>Further reading</h2><p>The following are in preparation:<sup><a href="#fn2">2</a></sup> <i>What a pub league taught me about simple software</i>; <i>Undoing a result without rewriting the past</i>; <i>What makes a good contest problem</i>.</p>
+<h2><span class="n"></span>References</h2><ol class="refs">
+<li id="r1">S. Prasad, <i>Cue Ball</i>, <a href="https://github.com/saayan-prasad/cue-ball" target="_blank" rel="noopener">github.com/saayan-prasad/cue-ball</a>, 2026.</li><li id="r2">S. Prasad, <i>Othello</i>, <a href="https://github.com/saayan-prasad/othello-game" target="_blank" rel="noopener">github.com/saayan-prasad/othello-game</a>, 2026.</li>
+<li id="r3">S. Prasad, <i>Minesweeper</i>, <a href="https://github.com/saayan-prasad/minesweeper-game" target="_blank" rel="noopener">github.com/saayan-prasad/minesweeper-game</a>, 2026.</li><li id="r4">S. Prasad, <i>Competitive programming</i>, <a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">github.com/saayan-prasad/competitive-programming</a>.</li></ol>
+<div class="fn"></div><div class="fns"><p id="fn1"><sup>1</sup> Correspondence: <a href="#TODO-FILL-email" data-todo="1">email</a>; also <a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a>, <a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a>, <a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a>, <a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a>.</p><p id="fn2"><sup>2</sup> Sample titles, to be replaced by real posts.</p></div></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="17-index-table.html" title="Previous look (←)">←</a><b>18/69 · Math paper</b>
+<a href="../index.html#look-18" title="Back to the gallery">Gallery</a><a class="rv-next" href="19-blueprint.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+
+</body>
+</html>

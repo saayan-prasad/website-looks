@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/red-hat-display.css">
+<link rel="stylesheet" href="fonts/jetbrains-mono.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+:root{--ink:#16181d;--mut:#5f6673;--acc:#0e7c66;--line:#e7e9ee;--soft:#f5f7f9}
+body{background:#fff;color:var(--ink);font:16.5px/1.7 "Red Hat Display",system-ui,sans-serif}
+.hd{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:20px;padding:12px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.hd b{font-weight:800}.hd .v{font:12px/1 "JetBrains Mono",monospace;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--mut)}
+.hd input{margin-left:auto;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;width:240px;background:var(--soft)}
+.hd .gh{color:var(--ink);font-weight:600;font-size:14px}
+.lay{display:grid;grid-template-columns:250px 1fr 200px;max-width:1300px;margin:0 auto}
+.side{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow:auto;padding:26px 20px;border-right:1px solid var(--line);font-size:15px}
+.side h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 6px}.side a{display:block;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:6px}.side a:hover{background:var(--soft)}.side a.on{background:#e3f3ef;color:var(--acc);font-weight:700}
+.doc{padding:40px 54px 120px;min-width:0;max-width:820px}
+.crumb{font-size:14px;color:var(--mut)}.doc h1{font-size:44px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 14px}.doc .lead{font-size:20px;color:var(--mut);margin:0 0 26px}
+.doc h2{font-size:28px;letter-spacing:-.02em;margin:56px 0 12px;padding-top:10px;border-top:1px solid var(--line)}.doc h3{font-size:19px;margin:28px 0 6px}
+.doc h2 a.anchor{color:var(--line);text-decoration:none;margin-left:8px}.doc h2:hover a.anchor{color:var(--mut)}
+.doc a{color:var(--acc);font-weight:600}
+.callout{border:1px solid #bfe3d9;background:#effaf6;border-radius:10px;padding:12px 16px;margin:18px 0;display:flex;gap:12px}.callout b{color:var(--acc)}
+.callout.w{border-color:#f0d9a7;background:#fff9eb}.callout.w b{color:#a26a00}
+pre{background:#0f1720;color:#e6edf3;font:13.5px/1.7 "JetBrains Mono",monospace;padding:16px 18px;border-radius:10px;overflow:auto}pre .c{color:#7d8b99}pre .s{color:#9ee6a0}pre .k{color:#ff9e7a}
+code{font:13.5px "JetBrains Mono",monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.me{display:flex;gap:16px;align-items:center;margin:0 0 20px}.me .photo{width:64px;height:64px;border-radius:12px;background:var(--soft);color:#c2c8d0}.me .photo span{display:none}
+.btn{display:inline-block;background:var(--acc);color:#fff!important;text-decoration:none;padding:10px 18px;border-radius:8px}
+.doc .art{max-width:440px;margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:14px;--art-line:#9bb8b0;--art-box:#fff;--art-text:#16181d;--art-hi:#0e7c66}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.toc{position:sticky;top:56px;align-self:start;padding:40px 16px;font-size:13.5px}.toc b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.toc a{display:block;color:var(--mut);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--ink)}
+.hide{display:none}
+@media (max-width:1060px){.lay{grid-template-columns:220px 1fr}.toc{display:none}}@media (max-width:760px){.lay{grid-template-columns:1fr}.side{display:none}.doc{padding:28px 20px 110px}.hd input{width:140px}}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="hd"><b>saayan</b><span class="v">v2028.0</span><input type="search" placeholder="Search the docs…" aria-label="Search"><a class="gh" href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub ↗</a></header>
+<div class="lay"><aside class="side"><h4>Introduction</h4><a href="#start">Getting started</a><a href="#contact">Contact</a><h4>Reference</h4><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#writing">Writing</a></aside>
+<main class="doc"><div class="crumb">Docs / Introduction</div><h1 id="start">Getting started</h1>
+<div class="me"><div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div><p class="lead" style="margin:0">I study math and physics at Carleton College, and I like building things people actually use.</p></div>
+<p>Saayan Prasad is a math and physics major at Carleton College (class of 2028). Use for: software, contests, careful problem solving.</p>
+<div class="callout"><b>Note</b><span>Looking for a Summer 2027 internship in software, quant or machine learning.</span></div>
+<pre><span class="c"># the quickest way to get started</span>
+<span class="k">$</span> contact saayan --subject <span class="s">"Summer 2027"</span></pre>
+<a href="#TODO-FILL-email" class="btn" data-todo="1">Contact me</a>
+<h2 id="projects">Projects<a class="anchor" href="#projects">#</a></h2><h3>Cue Ball</h3><p>A tournament tracker for casual pool leagues: the organizer taps the winner, and every phone updates live.</p><svg class="art " viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  <rect x="4" y="7" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="22" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="4" y="51" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="66" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Bob</text><rect x="4" y="85" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="100" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Cat</text><rect x="4" y="129" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="144" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text>
+  <rect x="116" y="29" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="44" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="116" y="107" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="122" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text><rect x="228" y="68" width="78" height="22" rx="4" fill="var(--art-hi, #e4572e)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="237" y="83" font-size="11" font-family="inherit" fill="#fff">Ann</text>
+ </svg><p>The trackers my leagues used were either insecure or too complicated for an organizer who isn’t technical, so I built a simpler one. A league uses it every week.</p><ul><li>Double-elimination brackets that handle odd numbers of players without byes</li><li>Late arrivals, withdrawals, and undoing any result without changing games already played</li><li>Glicko-2 ratings, a big-screen view, share links with QR codes, and 11 color themes</li><li>Security rules on the server decide who can change what; tests run on every push</li></ul><p><a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/cue-ball" target="_blank" rel="noopener">Code</a></p>
+<table><tr><th>Project</th><th>What it does</th><th>Links</th></tr><tr><td><code>othello</code></td><td>Two-player Othello in the browser, with chess clocks, increments, undo and sound.</td><td><a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/othello-game" target="_blank" rel="noopener">Code</a></td></tr><tr><td><code>minesweeper</code></td><td>Classic Minesweeper with custom boards, chording, touch controls and a safe first click.</td><td><a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/minesweeper-game" target="_blank" rel="noopener">Code</a></td></tr><tr><td><code>cp-library</code></td><td>My algorithm library, 162 CSES problems, and past Indian olympiad problems, solved and organized.</td><td><a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">Code</a></td></tr></table>
+<h2 id="cv">CV<a class="anchor" href="#cv">#</a></h2><table><tr><th>When</th><th>What</th></tr><tr><td style="white-space:nowrap">2025</td><td>ICPC regional bronze medal, and a national honorable mention</td></tr><tr><td style="white-space:nowrap">2023</td><td>Indian National Olympiad in Informatics silver medal, top 30 in India; national training camp</td></tr><tr><td style="white-space:nowrap">2024</td><td>MetaCTF, 5th place, Cybersports security contest</td></tr><tr><td style="white-space:nowrap">2025–2026</td><td>Software developer, Carleton College Academic Technologies</td></tr><tr><td style="white-space:nowrap">2025–now</td><td>Math tutor and physics problem-solving facilitator, Carleton College</td></tr><tr><td style="white-space:nowrap">2025–2026</td><td>ICPC competitor and organizer, Carleton College</td></tr><tr><td style="white-space:nowrap">2022–2023</td><td>Olympiad trainee and mentor, Chennai Mathematical Institute</td></tr><tr><td style="white-space:nowrap">expected 2028</td><td>B.A. in Mathematics and Physics</td></tr><tr><td style="white-space:nowrap">Fall 2026</td><td>Budapest Semesters in Mathematics, Highest Honors</td></tr></table>
+<h2 id="writing">Writing<a class="anchor" href="#writing">#</a></h2><div class="callout w"><b>Coming soon</b><span>Sample titles: real posts coming.</span></div><ul><li>What a pub league taught me about simple software</li><li>Undoing a result without rewriting the past</li><li>What makes a good contest problem</li></ul>
+<h2 id="contact">Contact<a class="anchor" href="#contact">#</a></h2><p><a href="#TODO-FILL-email" data-todo="1">Email</a> is best. Also: <a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a>, <a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a>, <a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a>, <a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a>.</p></main>
+<nav class="toc"><b>On this page</b><a href="#start">Getting started</a><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="41-quiet-japanese.html" title="Previous look (←)">←</a><b>42/69 · Documentation</b>
+<a href="../index.html#look-42" title="Back to the gallery">Gallery</a><a class="rv-next" href="43-trading-card.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+<script>var L=[...document.querySelectorAll('.side a')],H=L.map(function(l){return document.querySelector(l.getAttribute('href'))});
+addEventListener('scroll',function(){var y=scrollY+120,on=0;H.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+scrollY<=y)on=i});L.forEach(function(l,i){l.classList.toggle('on',i===on)})},{passive:true});dispatchEvent(new Event('scroll'));
+var q=document.querySelector('.hd input'),B=[...document.querySelectorAll('.doc p,.doc li,.doc tr,.doc h3,.doc .art,.doc pre,.doc .callout')];
+q.oninput=function(){var s=q.value.trim().toLowerCase();B.forEach(function(b){b.classList.toggle('hide',!!s&&b.textContent.toLowerCase().indexOf(s)<0&&!b.querySelector('th'))})};</script>
+</body>
+</html>

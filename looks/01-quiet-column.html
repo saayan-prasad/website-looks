@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/newsreader.css">
+<link rel="stylesheet" href="fonts/ibm-plex-sans.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+body{background:#fbfaf7;color:#25231f;font:18px/1.65 Newsreader,Georgia,serif}
+.w{max-width:620px;margin:0 auto;padding:56px 24px 110px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:56px;font:500 14px/1 "IBM Plex Sans",sans-serif}
+header .nm{font-weight:600;color:#25231f;text-decoration:none}
+header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{color:#76716a;text-decoration:none}header nav a:hover{color:#25231f}
+.hello{display:flex;gap:22px;align-items:center;margin-bottom:28px}
+.hello .photo{width:72px;height:72px;border-radius:50%;background:#ebe7df;color:#9b958a;flex:none}.hello .photo span{display:none}
+h1{font:500 32px/1.2 Newsreader,serif;margin:0;letter-spacing:-.01em}
+p{margin:0 0 16px}a{color:inherit;text-decoration:underline;text-decoration-color:#c9c3b8;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:#25231f}
+.muted{color:#76716a}
+.btn{display:inline-block;margin-top:6px;font:500 14px/1 "IBM Plex Sans",sans-serif;text-decoration:none;color:#fbfaf7;background:#25231f;padding:11px 18px;border-radius:6px}
+.btn:hover{background:#45413a}
+h2{font:600 13px/1 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a39d92;margin:64px 0 20px}
+.it{display:block;padding:14px 0;border-top:1px solid #ebe7df}
+.it .t{display:flex;justify-content:space-between;gap:12px}.it .t b{font-weight:600}.it .t span{color:#a39d92;font-size:15px;white-space:nowrap}
+.it p{margin:2px 0 0;color:#5c5850}.it .l{font:14px/1.6 "IBM Plex Sans",sans-serif;color:#76716a}
+footer{margin-top:64px;font:14px/1.6 "IBM Plex Sans",sans-serif;color:#76716a;display:flex;gap:18px;flex-wrap:wrap}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="nm" href="#">Saayan Prasad</a><nav><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#TODO-FILL-email" data-todo="1">Contact</a></nav></header>
+<div class="hello"><div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div><h1>Hi, I’m Saayan.</h1></div>
+<p>I’m a math and physics major at Carleton College, class of 2028. I compete in programming contests, help other people get better at them, and build software for real people: my pool league uses a tournament tracker I wrote.</p>
+<p class="muted">Looking for a Summer 2027 internship in software, quant or machine learning.</p>
+<a href="#TODO-FILL-email" class="btn" data-todo="1">Contact me</a>
+<h2 id="projects">Projects</h2>
+<div class="it"><div class="t"><b>Cue Ball</b><span>2026</span></div><p>A tournament tracker for casual pool leagues: the organizer taps the winner, and every phone updates live.</p><div class="l"><a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/cue-ball" target="_blank" rel="noopener">Code</a></div></div><div class="it"><div class="t"><b>Othello</b><span>2026</span></div><p>Two-player Othello in the browser, with chess clocks, increments, undo and sound.</p><div class="l"><a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/othello-game" target="_blank" rel="noopener">Code</a></div></div><div class="it"><div class="t"><b>Minesweeper</b><span>2026</span></div><p>Classic Minesweeper with custom boards, chording, touch controls and a safe first click.</p><div class="l"><a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/minesweeper-game" target="_blank" rel="noopener">Code</a></div></div><div class="it"><div class="t"><b>Competitive programming</b><span>ongoing</span></div><p>My algorithm library, 162 CSES problems, and past Indian olympiad problems, solved and organized.</p><div class="l"><a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">Code</a></div></div>
+<h2 id="writing">Writing</h2>
+<div class="it"><div class="t"><b>What a pub league taught me about simple software</b><span>sample</span></div></div><div class="it"><div class="t"><b>Undoing a result without rewriting the past</b><span>sample</span></div></div><div class="it"><div class="t"><b>What makes a good contest problem</b><span>sample</span></div></div>
+<h2 id="cv">Experience</h2>
+<div class="it"><div class="t"><b>Software developer</b><span>2025–2026</span></div><p>Carleton College Academic Technologies</p></div><div class="it"><div class="t"><b>Math tutor and physics problem-solving facilitator</b><span>2025–now</span></div><p>Carleton College</p></div><div class="it"><div class="t"><b>ICPC competitor and organizer</b><span>2025–2026</span></div><p>Carleton College</p></div><div class="it"><div class="t"><b>Olympiad trainee and mentor</b><span>2022–2023</span></div><p>Chennai Mathematical Institute</p></div>
+<h2>Awards</h2>
+<div class="it"><div class="t"><b>ICPC regional bronze medal</b><span>2025</span></div><p>and a national honorable mention</p></div><div class="it"><div class="t"><b>Indian National Olympiad in Informatics silver medal</b><span>2023</span></div><p>top 30 in India; national training camp</p></div><div class="it"><div class="t"><b>MetaCTF, 5th place</b><span>2024</span></div><p>Cybersports security contest</p></div>
+<h2>Education</h2>
+<div class="it"><div class="t"><b>B.A. in Mathematics and Physics</b><span>expected 2028</span></div><p>Carleton College</p></div><div class="it"><div class="t"><b>Budapest Semesters in Mathematics, Highest Honors</b><span>Fall 2026</span></div><p>Budapest, Hungary</p></div>
+<footer><a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a><a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a><a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a><a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a></footer></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="69-spreadsheet.html" title="Previous look (←)">←</a><b>01/69 · Quiet column</b>
+<a href="../index.html#look-1" title="Back to the gallery">Gallery</a><a class="rv-next" href="02-side-rail.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+
+</body>
+</html>

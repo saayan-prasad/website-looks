@@ -1,0 +1,28 @@
+# 69 looks for Saayan’s site
+
+Open `index.html` (double-click it, or drag it into a browser). It shows every look as a preview.
+
+- Click a preview to open it full size. Inside a look, **←** and **→** go to the previous and next look, and **h** hides the dark bar at the bottom. The bar is only for choosing; it isn’t part of any design.
+- **Star** your favorites and type notes in the gallery. They’re saved in that browser. **My picks as text** gathers them so you can paste them to Claude.
+- **Phone size** shows every preview at phone width. To check a look properly on a phone, open it in the browser’s phone view (Ctrl+Shift+M in Firefox, or F12 then the phone icon in Chrome).
+
+Every look has the same content. Clicking a placeholder (the photo, email, LinkedIn, Codeforces) shows a note saying it comes later. The writing titles are samples. Research and the ML projects are left out on purpose.
+
+## Changing the content
+
+The text lives in one file, `src/content.mjs`. After changing it, rebuild every look with:
+
+```
+node src/build.mjs
+```
+
+The build also checks each look: no research terms, phone number or ML projects, every menu link has a target, and placeholders appear only where expected.
+`node src/checkjs.mjs` checks that each page’s scripts parse, and `node src/contrast.mjs` checks body text contrast.
+
+## Files
+
+- `src/content.mjs`: everything the looks say
+- `src/kit.mjs`: shared drawings (bracket, Othello, Minesweeper, pool balls, photo placeholder) and the page wrapper
+- `src/looks1.mjs` … `src/looks12.mjs`: the looks, about six at a time (47–69 each name, in their gallery note, the tutorial or write-up they came from)
+- `src/build.mjs`: builds `looks/` and the gallery `index.html`
+- `fonts/`: the fonts, downloaded from Google Fonts so everything works offline

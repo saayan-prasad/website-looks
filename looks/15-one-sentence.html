@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/bricolage-grotesque.css">
+<link rel="stylesheet" href="fonts/ibm-plex-mono.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+body{background:#efebe3;color:#191714;font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:34px 28px 110px}
+.top{display:flex;justify-content:space-between;font:500 13px/1 "IBM Plex Mono",monospace;color:#7a756b;gap:12px;flex-wrap:wrap}.top a{color:#7a756b}
+.big{font-size:clamp(34px,5.4vw,74px);line-height:1.12;letter-spacing:-.035em;font-weight:500;margin:12vh 0 12vh;max-width:1120px}
+.big a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--c,#ffcf33),var(--c,#ffcf33));background-size:100% .16em;background-position:0 88%;background-repeat:no-repeat;transition:background-size .25s}
+.big a:hover{background-size:100% 88%}
+.big .photo{display:inline-grid;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.16em;background:#d8d2c5;color:#a8a090;margin:0 .06em}.big .photo span{display:none}
+.big .dim{color:#8b857a}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1.5px solid #191714;padding-top:20px}
+.cols h2{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:#7a756b}
+.cols p{margin:0 0 12px;font-size:15.5px}.cols b{display:block;font-weight:600}.cols a{color:#191714}
+.cols span{color:#7a756b}
+.cols .art{max-width:220px;margin:4px 0 10px;--art-line:#191714;--art-box:#efebe3;--art-text:#191714;--art-hi:#191714}
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cols{grid-template-columns:1fr}.big{margin:8vh 0}}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w"><div class="top"><span>Saayan Prasad</span><span><a href="#projects">Projects</a> · <a href="#writing">Writing</a> · <a href="#cv">CV</a></span></div>
+<p class="big">Hi, I’m Saayan <div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div>. I study math and physics at Carleton College, I won <a href="#cv" style="--c:#ffcf33">a few medals</a> in programming contests, and I built <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener" style="--c:#9fe0b8">Cue Ball</a>, the tracker my pool league uses every week. <span class="dim">I’m looking for a Summer 2027 internship, so</span> <a href="#TODO-FILL-email" data-todo="1" style="--c:#ffb3a7">say hello</a>.</p>
+<div class="cols">
+<div id="projects"><h2>Projects</h2><svg class="art " viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  <rect x="4" y="7" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="22" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="4" y="51" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="66" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Bob</text><rect x="4" y="85" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="100" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Cat</text><rect x="4" y="129" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="144" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text>
+  <rect x="116" y="29" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="44" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="116" y="107" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="122" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text><rect x="228" y="68" width="78" height="22" rx="4" fill="var(--art-hi, #e4572e)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="237" y="83" font-size="11" font-family="inherit" fill="#fff">Ann</text>
+ </svg><p><b>Cue Ball</b>A tournament tracker for casual pool leagues: the organizer taps the winner, and every phone updates live. <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/cue-ball" target="_blank" rel="noopener">Code</a></p><p><b>Othello</b>Two-player Othello in the browser, with chess clocks, increments, undo and sound. <a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/othello-game" target="_blank" rel="noopener">Code</a></p><p><b>Minesweeper</b>Classic Minesweeper with custom boards, chording, touch controls and a safe first click. <a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Live</a> · <a href="https://github.com/saayan-prasad/minesweeper-game" target="_blank" rel="noopener">Code</a></p><p><b>Competitive programming</b>My algorithm library, 162 CSES problems, and past Indian olympiad problems, solved and organized. <a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">Code</a></p></div>
+<div id="cv"><h2>Experience</h2><p><b>Software developer</b><span>Carleton College Academic Technologies, 2025–2026</span></p><p><b>Math tutor and physics problem-solving facilitator</b><span>Carleton College, 2025–now</span></p><p><b>ICPC competitor and organizer</b><span>Carleton College, 2025–2026</span></p><p><b>Olympiad trainee and mentor</b><span>Chennai Mathematical Institute, 2022–2023</span></p></div>
+<div><h2>Awards &amp; study</h2><p><b>ICPC regional bronze medal</b><span>and a national honorable mention, 2025</span></p><p><b>Indian National Olympiad in Informatics silver medal</b><span>top 30 in India; national training camp, 2023</span></p><p><b>MetaCTF, 5th place</b><span>Cybersports security contest, 2024</span></p><p><b>B.A. in Mathematics and Physics</b><span>expected 2028</span></p><p><b>Budapest Semesters in Mathematics, Highest Honors</b><span>Fall 2026</span></p></div>
+<div id="writing"><h2>Writing</h2><p><b>What a pub league taught me about simple software</b><span>sample</span></p><p><b>Undoing a result without rewriting the past</b><span>sample</span></p><p><b>What makes a good contest problem</b><span>sample</span></p><h2 style="margin-top:28px">Elsewhere</h2><p><a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a><br><a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a><br><a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a><br><a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a></p></div>
+</div></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="14-timeline.html" title="Previous look (←)">←</a><b>15/69 · One big sentence</b>
+<a href="../index.html#look-15" title="Back to the gallery">Gallery</a><a class="rv-next" href="16-profile.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+
+</body>
+</html>

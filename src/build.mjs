@@ -1,0 +1,101 @@
+// Builds every look into looks/NN-slug.html and the gallery into index.html, then checks them.
+// Run from the website-looks folder: node src/build.mjs
+import { readdirSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
+import { page, esc } from './kit.mjs';
+
+const here = new URL('.', import.meta.url).pathname;
+const root = new URL('..', import.meta.url).pathname;
+const files = readdirSync(here).filter((f) => /^looks\d+\.mjs$/.test(f)).sort((x, y) => parseInt(x.slice(5)) - parseInt(y.slice(5)));
+const looks = [];
+for (const f of files) looks.push(...(await import('./' + f)).default);
+
+const out = root + 'looks/';
+if (existsSync(out)) rmSync(out, { recursive: true });
+mkdirSync(out);
+cpSync(root + 'fonts', out + 'fonts', { recursive: true }); // beside the pages, so opening a file directly still loads fonts in Firefox
+const total = looks.length;
+const file = (i) => `${String(i + 1).padStart(2, '0')}-${looks[i].slug}.html`;
+const problems = [];
+
+// Words that must never appear: research, the phone number, and the ML projects (not public yet).
+const privateList = here + 'private-words.mjs'; // git-ignored, so the list itself is never published
+const FORBIDDEN = existsSync(privateList) ? (await import(privateList)).default : [];
+if (!FORBIDDEN.length) console.warn('WARNING: src/private-words.mjs is missing, so private words were NOT checked.');
+
+looks.forEach((L, i) => {
+  const html = page({ n: i + 1, slug: L.slug, title: L.title, fonts: L.fonts, css: L.css, body: L.body(), js: L.js,
+    prev: file((i - 1 + total) % total), next: file((i + 1) % total), total, htmlClass: L.htmlClass });
+  writeFileSync(out + file(i), html);
+  const tag = `${file(i)}:`;
+  for (const re of FORBIDDEN) { const m = html.match(re); if (m) problems.push(`${tag} forbidden "${m[0]}"`); }
+  for (const id of ['projects', 'writing', 'cv']) if (!new RegExp(`id="${id}"`).test(html)) problems.push(`${tag} no #${id}`);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).filter((id) => !/^b[cs]\d+$/.test(id));
+  const dup = ids.filter((x, j) => ids.indexOf(x) !== j); if (dup.length) problems.push(`${tag} duplicate ids ${[...new Set(dup)]}`);
+  for (const m of html.matchAll(/href="#([^"]*)"/g)) if (m[1] && !m[1].startsWith('TODO-FILL') && !ids.includes(m[1]) && !m[1].startsWith('look-')) problems.push(`${tag} link to missing #${m[1]}`);
+  if (!/TODO-FILL-email/.test(html)) problems.push(`${tag} no contact button`);
+  const stray = html.replace(/TODO-FILL-(email|linkedin|codeforces)|\(TODO-FILL\)|@TODO-FILL|'#TODO-FILL-'|TODO-FILL\)/g, '').match(/.{0,30}TODO-FILL.{0,30}/);
+  if (stray) problems.push(`${tag} unexpected placeholder: ${stray[0]}`);
+  for (const f of L.fonts || []) if (!existsSync(root + 'fonts/' + f + '.css')) problems.push(`${tag} missing font ${f}`);
+  for (const [o, c] of [['<div', '</div>'], ['<section', '</section>'], ['<a ', '</a>'], ['<svg', '</svg>']]) {
+    const n1 = html.split(o).length - 1, n2 = html.split(c).length - 1; if (n1 !== n2) problems.push(`${tag} ${o}> opened ${n1}, closed ${n2}`);
+  }
+});
+
+// ───── Gallery
+const cards = looks.map((L, i) => `<article class="card" id="look-${i + 1}" data-n="${i + 1}" data-family="${esc(L.family)}">
+<div class="shot"><iframe src="looks/${file(i)}" loading="lazy" tabindex="-1" title="${esc(L.title)}"></iframe><a class="cover" href="looks/${file(i)}" aria-label="Open ${esc(L.title)}"></a></div>
+<div class="meta"><div class="ttl"><span class="num">${String(i + 1).padStart(2, '0')}</span><a href="looks/${file(i)}">${esc(L.title)}</a><span class="fam">${esc(L.family)}</span>
+<button class="star" aria-pressed="false" title="Star this look">☆</button></div><p>${esc(L.note)}</p><textarea placeholder="Notes: what you like or don’t…" rows="2"></textarea></div></article>`).join('\n');
+
+writeFileSync(root + 'index.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${total} looks for Saayan’s site</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3f1;color:#1b1b1a;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(243,243,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dcdcd8;padding:14px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0 auto 0 0}h1 small{font-weight:400;color:#777}
+button,.tg{font:inherit;border:1px solid #c9c9c4;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#1b1b1a;color:#fff;border-color:#1b1b1a}
+.help{max-width:1500px;margin:16px auto 0;padding:0 22px;color:#555}
+main{max-width:1500px;margin:0 auto;padding:18px 22px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #dcdcd8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.starred{outline:3px solid #e8a317}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9e9e6;border-bottom:1px solid #e3e3df}
+.shot iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+body.phone .shot{aspect-ratio:auto;height:420px;display:flex;justify-content:center}
+body.phone .shot iframe{width:390px;height:844px;left:50%;margin-left:calc(-390px * var(--s) / 2)}
+.cover{position:absolute;inset:0}
+.meta{padding:12px 14px 14px}.ttl{display:flex;align-items:center;gap:8px}.ttl a{font-weight:650;color:inherit;text-decoration:none;font-size:16px}.ttl a:hover{text-decoration:underline}
+.num{font:600 12px/1 ui-monospace,monospace;color:#888}.fam{font-size:12px;color:#777;background:#f0f0ed;border-radius:99px;padding:2px 8px}
+.star{margin-left:auto;font-size:18px;line-height:1;padding:4px 9px}.star[aria-pressed=true]{background:#e8a317;border-color:#e8a317}
+.meta p{margin:6px 0 8px;color:#555;font-size:14px}
+textarea{width:100%;font:inherit;font-size:13px;border:1px solid #dcdcd8;border-radius:6px;padding:6px 8px;resize:vertical}
+body.only .card:not(.starred){display:none}
+#out{position:fixed;inset:auto 20px 20px auto;max-width:520px;width:calc(100% - 40px);background:#fff;border:1px solid #c9c9c4;border-radius:10px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:none;z-index:9}
+#out.on{display:block}#out textarea{height:200px}
+</style></head><body>
+<header><h1>${total} looks <small>· same content, different design</small></h1>
+<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button></header>
+<p class="help">Click a preview to open it. Inside a look, <b>←</b> and <b>→</b> go to the previous and next look, and <b>h</b> hides the review bar.
+Star favorites and jot notes here: they stay in this browser. Previews are scaled down, so open a look to judge its text.
+Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
+<main>${cards}</main>
+<div id="out"><textarea readonly></textarea><button onclick="this.parentNode.classList.remove('on')">Close</button></div>
+<script>
+var K='saayan-looks-v1',st=JSON.parse(localStorage.getItem(K)||'{}');function save(){localStorage.setItem(K,JSON.stringify(st))}
+function fit(){document.querySelectorAll('.shot').forEach(function(s){var f=s.querySelector('iframe'),ph=document.body.classList.contains('phone');
+ var sc=ph?420/844:s.clientWidth/1280;f.style.transform='scale('+sc+')';s.style.setProperty('--s',sc)})}
+addEventListener('resize',fit);fit();
+document.querySelectorAll('.card').forEach(function(c){var n=c.dataset.n,o=st[n]||{},b=c.querySelector('.star'),t=c.querySelector('textarea');
+ function show(){b.setAttribute('aria-pressed',!!o.star);b.textContent=o.star?'★':'☆';c.classList.toggle('starred',!!o.star)}
+ t.value=o.note||'';show();b.onclick=function(){o.star=!o.star;st[n]=o;save();show()};t.oninput=function(){o.note=t.value;st[n]=o;save()}});
+function tog(id,cls,after){var b=document.getElementById(id);b.onclick=function(){var on=document.body.classList.toggle(cls);b.setAttribute('aria-pressed',on);if(after)after()}}
+tog('phone','phone',fit);tog('only','only');
+document.getElementById('copy').onclick=function(){var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
+ if(o.star||o.note)lines.push((o.star?'★ ':'  ')+c.dataset.n+' '+c.querySelector('.ttl a').textContent+(o.note?' — '+o.note:''))});
+ var w=document.getElementById('out');w.querySelector('textarea').value=lines.join('\\n')||'Nothing starred or noted yet.';w.classList.add('on');w.querySelector('textarea').select()};
+</script></body></html>
+`);
+
+console.log(`${total} looks built.`);
+if (problems.length) { console.log('PROBLEMS:\n' + problems.join('\n')); process.exitCode = 1; } else console.log('All checks passed.');

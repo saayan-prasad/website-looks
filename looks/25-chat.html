@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saayan Prasad</title>
+<meta name="description" content="I study math and physics at Carleton College, and I like building things people actually use.">
+<link rel="stylesheet" href="fonts/manrope.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}img,svg{max-width:100%}
+.art{display:block;width:100%;height:auto}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;cursor:help}
+.photo svg{width:72%;height:72%;margin-top:18%}
+.photo span{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+:root{--bg:#eef1f6;--me:#2b6ef2;--them:#fff;--ink:#141a24;--mut:#6b7486}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.5 Manrope,system-ui,sans-serif}
+.phone{max-width:720px;margin:0 auto;min-height:100vh;background:#f7f8fb;box-shadow:0 0 0 1px #dde2eb;display:flex;flex-direction:column}
+.hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(247,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e3e7ee}
+.hd .photo{width:44px;height:44px;border-radius:50%;background:#dfe5ef;color:#a8b3c6;flex:none}.hd .photo span{display:none}
+.hd b{display:block}.hd small{color:#20a35a;font-weight:600}.hd nav{margin-left:auto;display:flex;gap:4px}.hd nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px}.hd nav a:hover{background:#e8ecf3;color:var(--ink)}
+.log{padding:22px 18px 40px;display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;font-size:12px;font-weight:700;color:var(--mut);background:#e6eaf1;padding:4px 10px;border-radius:99px;margin:10px 0}
+.b{max-width:78%;padding:11px 15px;border-radius:20px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.b.in{opacity:1;transform:none}
+.q{align-self:flex-start;background:var(--them);border:1px solid #e3e7ee;border-bottom-left-radius:6px}
+.a{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px}.a+.a{margin-top:-2px}
+.a a{color:#fff;font-weight:700}.q a{color:var(--me);font-weight:700}
+.card{align-self:flex-end;max-width:78%;background:#fff;border:1px solid #e3e7ee;border-radius:18px;overflow:hidden;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.card.in{opacity:1;transform:none}
+.card .art{padding:16px;background:#f2f6ff;--art-line:#8aa6de;--art-box:#fff;--art-text:#141a24;--art-hi:#2b6ef2}
+.card div.t{padding:12px 16px}.card b{display:block}.card p{margin:2px 0 8px;color:var(--mut);font-size:15px}.card a{color:var(--me);font-weight:700;margin-right:12px}
+.sm{font-size:12px;color:var(--mut);margin:0 6px 8px}.sm.r{align-self:flex-end}
+.chips{position:sticky;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 70px;background:linear-gradient(transparent,#f7f8fb 30%)}
+.chips a{background:#fff;border:1.5px solid var(--me);color:var(--me);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px}.chips a:hover,.chips a.ct{background:var(--me);color:#fff}
+@media (max-width:560px){.b,.card{max-width:90%}.hd nav{display:none}}
+
+.rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
+ font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+ font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
+.rv-toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="phone"><div class="hd"><div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div><div><b>Saayan Prasad</b><small>● open to Summer 2027 internships</small></div><nav><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a></nav></div>
+<div class="log"><span class="day">Today</span>
+<div class="b q">Hi! Who are you?</div><div class="b a">Hi! I’m Saayan. I study math and physics at Carleton College, class of 2028.</div><div class="b a">I like building software people actually use, and I compete in programming contests.</div>
+<span id="projects"></span><div class="b q">What have you built?</div><div class="b a">My favorite is Cue Ball: a tournament tracker for casual pool leagues: the organizer taps the winner, and every phone updates live.</div>
+<div class="card"><svg class="art " viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
+  <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
+   <path d="M82 18 H100 V40 H116 M82 62 H100 V40"/><path d="M82 96 H100 V118 H116 M82 140 H100 V118"/>
+   <path d="M194 40 H212 V79 H228 M194 118 H212 V79"/></g>
+  <rect x="4" y="7" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="22" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="4" y="51" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="66" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Bob</text><rect x="4" y="85" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="100" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Cat</text><rect x="4" y="129" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="13" y="144" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text>
+  <rect x="116" y="29" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="44" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Ann</text><rect x="116" y="107" width="78" height="22" rx="4" fill="var(--art-box, transparent)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="125" y="122" font-size="11" font-family="inherit" fill="var(--art-text, currentColor)">Dan</text><rect x="228" y="68" width="78" height="22" rx="4" fill="var(--art-hi, #e4572e)" stroke="var(--art-line, currentColor)" stroke-width="1.4"/><text x="237" y="83" font-size="11" font-family="inherit" fill="#fff">Ann</text>
+ </svg><div class="t"><b>Cue Ball</b><p>The trackers my leagues used were either insecure or too complicated for an organizer who isn’t technical, so I built a simpler one. A league uses it every week.</p><a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener">Live</a><a href="https://github.com/saayan-prasad/cue-ball" target="_blank" rel="noopener">Code</a></div></div>
+<div class="b a">I’ve also made <a href="https://saayan-prasad.github.io/othello-game/" target="_blank" rel="noopener">Othello</a> and <a href="https://saayan-prasad.github.io/minesweeper-game/" target="_blank" rel="noopener">Minesweeper</a> for the browser, and my <a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">contest library</a> is public.</div>
+<span id="cv"></span><div class="b q">Any contests or awards?</div><div class="b a">Indian National Olympiad in Informatics silver medal in 2023 (top 30 in India), an ICPC regional bronze medal in 2025, and 5th place at MetaCTF in 2024.</div>
+<div class="b q">And work experience?</div><div class="b a"><b>Software developer</b>, Carleton College Academic Technologies (2025–2026). Helped design web apps for experiments run by the psychology department.</div><div class="b a"><b>Math tutor and physics problem-solving facilitator</b>, Carleton College (2025–now). Tutor students in introductory math and physics.</div><div class="b a"><b>ICPC competitor and organizer</b>, Carleton College (2025–2026). Ran team meetings, weekly practice contests and problem sets.</div><div class="b a"><b>Olympiad trainee and mentor</b>, Chennai Mathematical Institute (2022–2023). Helped prepare weekly contests on Codeforces and mentored students.</div><div class="b a">I also spent Fall 2026 at Budapest Semesters in Mathematics, with Highest Honors.</div>
+<span id="writing"></span><div class="b q">Do you write?</div><div class="b a">Starting to! Coming up: <i>What a pub league taught me about simple software</i>, <i>Undoing a result without rewriting the past</i>, <i>What makes a good contest problem</i>.</div>
+<div class="b q">How do I reach you?</div><div class="b a"><a href="#TODO-FILL-email" data-todo="1">Email me</a>, or find me on <a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a>, <a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a>, <a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a>, <a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a>.</div><span class="sm r">Read ✓✓</span></div>
+<div class="chips"><a href="#projects">Projects</a><a href="#cv">Awards &amp; work</a><a href="#writing">Writing</a><a href="#TODO-FILL-email" class="ct" data-todo="1">Contact me</a></div></div>
+<div class="rv-toast" role="status" aria-live="polite"></div>
+<nav class="rv-bar" aria-label="Choosing a look">
+<a class="rv-prev" href="24-transit-map.html" title="Previous look (←)">←</a><b>25/69 · Chat</b>
+<a href="../index.html#look-25" title="Back to the gallery">Gallery</a><a class="rv-next" href="26-hills.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+</nav>
+<script>
+(function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
+var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
+var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
+ var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
+ if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+<script>var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.b,.card').forEach(function(b){o.observe(b)});setTimeout(function(){document.querySelectorAll('.b,.card').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('in')})},50);</script>
+</body>
+</html>
