@@ -6,7 +6,7 @@ export default [
     'gallery-wall', 'transit-map', 'hills', 'thick-lines', 'product', 'dictionary', 'chalkboard',
     'color-bands', 'curve', 'quiet-japanese', 'docs', 'trading-card', 'book', 'theme-switcher', 'stickers',
     'contribution-graph', 'drag-timeline', 'halftone', 'case-study', 'isometric-room', 'three-panes',
-    'sidenotes', 'classic-landing', 'skim-tiles',
+    'sidenotes', 'classic-landing', 'skim-tiles', 'dusk-gallery',
   ] },
   { id: 'second', title: 'Second tier', slugs: [
     'mid-century', 'arcade', 'desktop', 'receipt',

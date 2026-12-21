@@ -1,4 +1,4 @@
-# 69 looks for Saayan’s site
+# 70 looks for Saayan’s site
 
 Open `index.html` (double-click it, or drag it into a browser). It shows every look as a preview.
 
@@ -25,7 +25,7 @@ The build also checks each look: no research terms, phone number or ML projects,
 
 - `src/content.mjs`: everything the looks say
 - `src/kit.mjs`: shared drawings (bracket, Othello, Minesweeper, pool balls, photo placeholder) and the page wrapper
-- `src/looks1.mjs` … `src/looks12.mjs`: the looks, about six at a time (47–69 each name, in their gallery note, the tutorial or write-up they came from)
+- `src/looks1.mjs` … `src/looks13.mjs`: the looks, about six at a time (47–69 each name, in their gallery note, the tutorial or write-up they came from; 70 combines two earlier looks)
 - `src/tiers.mjs`: which tier each look is in
 - `src/build.mjs`: builds `looks/`, the gallery `index.html` and the tiers page `tiers.html`
 - `fonts/`: the fonts, downloaded from Google Fonts so everything works offline
