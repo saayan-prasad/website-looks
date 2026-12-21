@@ -86,8 +86,13 @@ export function photo(cls = '', label = true) {
 
 // ---------- Page wrapper ----------
 // The review bar and placeholder notice are for choosing looks only; they're not part of the design.
-// Number keys: 1, 2, 3… follow the menu in content.mjs, then Contact. A new menu entry gets its number by itself.
-const JUMPS = [...C.nav, { label: 'Contact', href: '#contact' }].slice(0, 9);
+// Ratings, 1 to 5: shared by every look and the galleries. Saved in the browser with the notes.
+export const RATINGS = ['Remove', 'Between remove and fine', 'Doesn’t float my boat, but fine', 'Between fine and great', 'This could be your website for recruiters'];
+export const rateButtons = (cls = '') => RATINGS.map((t, i) => `<button type="button"${cls ? ` class="${cls}"` : ''} data-r="${i + 1}" aria-pressed="false" title="${i + 1}: ${t}">${i + 1}</button>`).join('');
+// Each friend sees the looks in their own order. It comes from a random seed kept in their browser, so it stays put,
+// and dropping a look later doesn't reshuffle the rest.
+export const ORDER_JS = `function seed(){try{var s=localStorage.getItem('saayan-looks-seed');if(!s){s=String(Math.random()).slice(2);localStorage.setItem('saayan-looks-seed',s)}return s}catch(e){return ''}}
+function place(s,n){if(!s)return +n;var t=s+':'+n+':'+s,h=2166136261;for(var i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return h>>>0}`;
 // The "Keys" panel, shared by every look and the gallery. The on/off choice is saved in the browser.
 export const KEYS_CSS = `
 .ky-p{position:fixed;left:50%;top:50px;transform:translateX(-50%);z-index:2147483002;display:none;width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#1b1b1a;border-radius:12px;padding:14px 16px;
@@ -96,18 +101,24 @@ export const KEYS_CSS = `
 .ky-p .ky-r{display:flex;align-items:center;gap:10px;margin:5px 0;color:#1b1b1a}.ky-p .ky-r i{all:unset;width:92px;flex:none;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#1b1b1a}
 .ky-p button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:12px;padding:9px;border-radius:8px;background:#e6e6e2;color:#1b1b1a;font:600 13px/1.2 system-ui,sans-serif}
 .ky-p button[aria-checked=true]{background:#1d7a46;color:#fff}.ky-p button:focus-visible{outline:2px solid #1b1b1a;outline-offset:2px}.ky-p small{display:block;color:#666;font:12px/1.35 system-ui,sans-serif;margin-top:8px}`;
-export const KEYS_HTML = `<div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim bindings</strong>${[['h / l', 'previous / next look'], ['j / k', 'scroll down / up'], [JUMPS.map((_, i) => i + 1).join(' '), JUMPS.map((x) => x.label).join(', ')], ['s', 'star the look'], ['n', 'write a note'], ['b', 'hide or show the bars, for every look'], ['Esc', 'back to the gallery']].map(([k, t]) => `<div class="ky-r"><i>${k}</i><span>${t}</span></div>`).join('')}<button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>`;
-export const KEYS_JS = `var KY='saayan-looks-keys',kp=document.getElementById('ky-p'),kt=kp.querySelector('.ky-t'),ko=document.querySelector('.ky-o'),kon=true;
-function kshow(){try{kon=localStorage.getItem(KY)!=='off'}catch(e){}kt.setAttribute('aria-checked',kon);kt.textContent=kon?'Keys are on':'Keys are off';ko.classList.toggle('ky-off',!kon)}
+export const KEYS_HTML = `<div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>vim bindings</strong>${[['h / l', 'previous / next look'], ['j / k', 'scroll down / up'], ['1 – 5', 'rate the look (again to clear)'], ['n', 'write a note'], ['b', 'hide or show the menu, for every look'], ['Esc', 'back to the gallery']].map(([k, t]) => `<div class="ky-r"><i>${k}</i><span>${t}</span></div>`).join('')}<button type="button" class="ky-t" role="switch" aria-checked="false">Off: click to turn on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>`;
+export const KEYS_JS = `var KY='saayan-looks-vim',kp=document.getElementById('ky-p'),kt=kp.querySelector('.ky-t'),ko=document.querySelector('.ky-o'),kon=false;
+function kdraw(){kt.setAttribute('aria-checked',kon);kt.textContent=kon?'On: click to turn off':'Off: click to turn on';ko.classList.toggle('ky-on',kon);document.documentElement.classList.toggle('rv-nokeys',!kon)}
+function kshow(){try{kon=localStorage.getItem(KY)==='on'}catch(e){}kdraw()}
 function kopen(on){kp.classList.toggle('on',on);ko.setAttribute('aria-expanded',on)}
 ko.addEventListener('click',function(){kopen(!kp.classList.contains('on'))});
-kt.addEventListener('click',function(){kon=!kon;var v=kon;try{localStorage.setItem(KY,v?'on':'off')}catch(e){}kshow();if(kon!==v){kon=v;kt.setAttribute('aria-checked',v);kt.textContent=v?'Keys are on':'Keys are off'}});
+kt.addEventListener('click',function(){kon=!kon;try{localStorage.setItem(KY,kon?'on':'off')}catch(e){}kdraw()});
 document.addEventListener('click',function(e){if(!e.target.closest('.ky-p,.ky-o'))kopen(false)});addEventListener('storage',kshow);addEventListener('pageshow',kshow);kshow();`;
 const REVIEW_CSS = `${KEYS_CSS}
-.rv-flash{outline:4px solid #ffb300!important;outline-offset:4px!important}
 .rv-keys{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000}
 .rv-keys button{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(20,20,22,.8);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);white-space:nowrap}
-.rv-keys button:hover{background:#000}.rv-keys button:focus-visible{outline:2px solid #fff}.rv-keys button.ky-off{opacity:.65;text-decoration:line-through}
+.rv-keys button:hover{background:#000}.rv-keys button:focus-visible{outline:2px solid #fff}.rv-keys button.ky-on{color:#8ff0b0}
+@media (max-width:760px),(hover:none){.rv-keys{display:none}}
+.rv-rate{position:fixed;left:8px;top:8px;z-index:2147483000;display:flex;align-items:center;gap:2px;background:rgba(20,20,22,.88);color:#fff;border-radius:999px;padding:4px 5px 4px 11px;font:500 12px/1 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);opacity:.72;transition:opacity .15s}
+.rv-rate:hover,.rv-rate:focus-within{opacity:1}@media (hover:none){.rv-rate{opacity:.92}}.rv-rate span{margin-right:4px}
+.rv-rate button{all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;border-radius:50%;text-align:center;font:600 13px/26px system-ui,sans-serif;color:#fff}.rv-rate button:hover{background:rgba(255,255,255,.22)}.rv-rate button:focus-visible{outline:2px solid #fff}.rv-rate button[aria-pressed=true]{background:#ffd54a;color:#1b1b1a}
+.rv-show{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;display:none}.rv-show button{all:unset;cursor:pointer;background:rgba(20,20,22,.7);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:999px}.rv-show button:focus-visible{outline:2px solid #fff}
+html.rv-hide.rv-nokeys:not(.rv-embed) .rv-show{display:block}html.rv-embed .rv-rate,html.rv-hide .rv-rate{display:none}
 html.rv-embed .rv-keys,html.rv-hide .rv-keys,html.rv-embed .ky-p,html.rv-hide .ky-p{display:none}
 .rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
  font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
@@ -138,20 +149,12 @@ document.addEventListener('keydown',function(e){if(e.altKey||e.metaKey||e.ctrlKe
  if(typing||(!kon&&!/^Arrow/.test(e.key)))return;
  var k={ArrowLeft:'.rv-prev',h:'.rv-prev',ArrowRight:'.rv-next',l:'.rv-next'}[e.key];if(k){if(!e.repeat)document.querySelector(k).click();return}
  if(e.key==='j'||e.key==='k'){e.preventDefault();move(e.key==='j'?1:-1,e.repeat);return}
- if(/^[1-9]$/.test(e.key)){var to=JSON.parse(bar.getAttribute('data-jumps'))[e.key-1];if(to&&!e.repeat){e.preventDefault();jump(to)}return}
- if(e.key==='b'){var hid=d.classList.toggle('rv-hide');try{localStorage.setItem(BK,hid?'hidden':'shown')}catch(x){}if(hid)kopen(false)}if(e.key==='s')star();if(e.key==='n'){e.preventDefault();panel(true)}});
-// b is remembered from look to look. If the keys are off, the bars always show, since b couldn't bring them back.
-var BK='saayan-looks-bars';function bars(){var h=false;try{h=localStorage.getItem(BK)==='hidden'}catch(x){}d.classList.toggle('rv-hide',h&&kon)}bars();addEventListener('pageshow',bars);addEventListener('storage',bars);
-// Jump to a section the way a visitor would: click the look's own menu link, or else use the address (#projects).
-function seen(x){return x.getClientRects().length>0&&getComputedStyle(x).visibility!=='hidden'}
-function mine(q){return [].filter.call(document.querySelectorAll(q),function(x){return !x.closest('.rv-bar,.rv-note,.ky-p')})}
-function press(x){if(x.click)x.click();else x.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}
-function toId(id){if(location.hash!=='#'+id)location.hash=id;else{dispatchEvent(new Event('hashchange'));var s=document.getElementById(id);if(s)s.scrollIntoView()}}
-function jump(h){var id=h.slice(1);if(document.getElementById(id)){var a=mine('a[href="'+h+'"]').filter(seen)[0];if(a)press(a);else toId(id);return}
- if(id!=='contact')return;var ms=mine('a[href="${C.email.href}"]');if(!ms.length)return;
- function pick(){var v=ms.filter(seen);return v.filter(function(x){return !x.closest('nav,header')})[0]||v[0]}
- function land(){var m=pick();if(!m)return;m.scrollIntoView({block:'center',inline:'center'});m.focus({preventScroll:true});m.classList.add('rv-flash');setTimeout(function(){m.classList.remove('rv-flash')},1600)}
- if(pick())land();else{var box=ms[0].parentNode.closest('[id]');if(box)toId(box.id);setTimeout(land,80)}}
+ if(/^[1-5]$/.test(e.key)){if(!e.repeat){e.preventDefault();rate(+e.key)}return}
+ if(e.key==='b')hide(!d.classList.contains('rv-hide'));if(e.key==='n'){e.preventDefault();panel(true)}});
+// Hiding the menu is remembered from look to look. With vim bindings off, a small Show menu button is left to bring it back.
+var BK='saayan-looks-bars';function bars(){var h=false;try{h=localStorage.getItem(BK)==='hidden'}catch(x){}d.classList.toggle('rv-hide',h)}bars();
+function hide(on){d.classList.toggle('rv-hide',on);try{localStorage.setItem(BK,on?'hidden':'shown')}catch(x){}if(on){kopen(false);box.classList.remove('on')}}
+document.querySelector('.rv-x').addEventListener('click',function(e){e.preventDefault();hide(true)});document.querySelector('.rv-show button').addEventListener('click',function(){hide(false)});addEventListener('pageshow',bars);addEventListener('storage',bars);
 // j and k scroll the page. If the page itself doesn't scroll, they scroll its biggest panel, or step sideways through slides.
 function move(dir,rep){var pg=document.scrollingElement||d,still=matchMedia('(prefers-reduced-motion: reduce)').matches,o={behavior:rep||still?'instant':'smooth'},by=dir*(rep?60:140);
  if(pg.scrollHeight>innerHeight+8&&getComputedStyle(document.body).overflowY!=='hidden'){o.top=by;scrollBy(o);return}
@@ -161,21 +164,26 @@ function move(dir,rep){var pg=document.scrollingElement||d,still=matchMedia('(pr
   if(v&&room&&/auto|scroll/.test(c.overflowY)&&a>ba){best=x;ba=a}if(w&&/auto|scroll/.test(c.overflowX)&&a>sa){side=x;sa=a}});
  if(best){o.top=by;best.scrollBy(o)}else if(side){var snap=/mandatory/.test(getComputedStyle(side).scrollSnapType);if(snap&&rep)return;o.left=snap?dir*side.clientWidth:by;side.scrollBy(o)}}
 if(d.classList.contains('rv-embed'))return;
-// Stars and notes: the same saved data the gallery uses. Always re-read before writing, so open tabs don't overwrite each other.
-var K='saayan-looks-v1',bar=document.querySelector('.rv-bar'),n=bar.getAttribute('data-n'),sb=bar.querySelector('.rv-star'),nb=bar.querySelector('.rv-nb'),box=document.querySelector('.rv-note'),ta=box.querySelector('textarea');
+// Ratings and notes: the same saved data the gallery uses. Always re-read before writing, so open tabs don't overwrite each other.
+var K='saayan-looks-v1',bar=document.querySelector('.rv-bar'),n=bar.getAttribute('data-n'),rb=[].slice.call(document.querySelectorAll('.rv-rate button')),nb=bar.querySelector('.rv-nb'),box=document.querySelector('.rv-note'),ta=box.querySelector('textarea');
+// Opened from the friends' page (?f): previous and next follow this friend's own order, and nothing mentions tiers.
+${ORDER_JS}
+if(/[?&]f(&|$)/.test(location.search)){var sd=seed(),fr=JSON.parse(bar.getAttribute('data-friends')).sort(function(x,y){return place(sd,x[0])-place(sd,y[0])||x[0]-y[0]}),at=fr.findIndex(function(x){return x[0]===+n});
+bar.querySelector('.rv-prev').href=fr[(Math.max(at,0)-1+fr.length)%fr.length][1]+'?f';bar.querySelector('.rv-next').href=fr[(at+1)%fr.length][1]+'?f';bar.querySelector('.rv-g').href='../index.html#look-'+n;
+bar.querySelector('b').innerHTML=(at<0?'':(at+1)+' of '+fr.length)+bar.querySelector('.rv-t').outerHTML}
 // Opened from tiers.html: previous, next and Gallery stay with this look's tier.
 var T=JSON.parse(bar.getAttribute('data-tier')||'null');if(T&&/[?&]tier(&|$)/.test(location.search)){bar.querySelector('.rv-prev').href=T.prev+'?tier';bar.querySelector('.rv-next').href=T.next+'?tier';bar.querySelector('.rv-g').href='../tiers.html#look-'+n;var tt=document.createElement('span');tt.className='rv-t';tt.textContent=' · '+T.title;bar.querySelector('b').appendChild(tt)}
 function all(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
 function put(f){var s=all(),o=s[n]||{};f(o);s[n]=o;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){say('This browser would not save that.')}show()}
-function show(){var o=all()[n]||{};sb.textContent=o.star?'★':'☆';sb.classList.toggle('rv-on',!!o.star);sb.setAttribute('aria-pressed',!!o.star);nb.classList.toggle('rv-on',!!o.note);if(document.activeElement!==ta)ta.value=o.note||''}
-function star(){put(function(o){o.star=!o.star});say((all()[n]||{}).star?'★ Starred':'Star removed')}
+function show(){var o=all()[n]||{};rb.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.r===o.rate)});nb.classList.toggle('rv-on',!!o.note);if(document.activeElement!==ta)ta.value=o.note||''}
+function rate(v){if((all()[n]||{}).rate===v)v=0;put(function(o){if(v)o.rate=v;else delete o.rate});say(v?rb[v-1].title:'Rating removed')}
 function panel(on){box.classList.toggle('on',on);nb.setAttribute('aria-expanded',on);if(on)ta.focus();else nb.focus()}
-sb.addEventListener('click',star);nb.addEventListener('click',function(){panel(!box.classList.contains('on'))});
+rb.forEach(function(b){b.addEventListener('click',function(){rate(+b.dataset.r)})});nb.addEventListener('click',function(){panel(!box.classList.contains('on'))});
 ta.addEventListener('input',function(){put(function(o){o.note=ta.value})});
 ta.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')panel(false)});
 addEventListener('storage',show);addEventListener('pageshow',show);show();})();`;
 
-export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en', tier = null }) {
+export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en', tier = null, friends = [] }) {
   const fontLinks = fonts.map((f) => `<link rel="stylesheet" href="fonts/${f}.css">`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${lang}"${htmlClass ? ` class="${htmlClass}"` : ''}>
@@ -202,11 +210,12 @@ ${REVIEW_CSS}
 <body>
 ${body}
 <div class="rv-toast" role="status" aria-live="polite"></div>
-<div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ nvim bindings</button></div>${KEYS_HTML}
+<div class="rv-rate" role="group" aria-label="Rate this look from 1 to 5"><span>Rate</span>${rateButtons()}</div><div class="rv-show"><button type="button">Show menu</button></div>
+<div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ vim bindings</button></div>${KEYS_HTML}
 <div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on ${String(n).padStart(2, '0')} · ${esc(title)}</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
-<nav class="rv-bar" data-n="${n}" data-jumps="${esc(JSON.stringify(JUMPS.map((x) => x.href)))}"${tier ? ` data-tier="${esc(JSON.stringify(tier))}"` : ''} aria-label="Choosing a look">
-<a class="rv-prev" href="${prev}" title="Previous look (← or h)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
-<a class="rv-g" href="../index.html#look-${n}" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="${next}" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
+<nav class="rv-bar" data-n="${n}" data-friends="${esc(JSON.stringify(friends))}"${tier ? ` data-tier="${esc(JSON.stringify(tier))}"` : ''} aria-label="Choosing a look">
+<a class="rv-prev" href="${prev}" title="Previous look (← or h)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
+<a class="rv-g" href="../all.html#look-${n}" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="${next}" title="Next look (→ or l)">→</a><a class="rv-x" href="#" title="Hide the menu (b)">✕</a>
 </nav>
 <script>${REVIEW_JS}</script>
 ${js ? `<script>${js}</script>` : ''}
