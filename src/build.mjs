@@ -76,7 +76,7 @@ body.only .card:not(.starred){display:none}
 </style></head><body>
 <header><h1>${total} looks <small>· same content, different design</small></h1>
 <button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button></header>
-<p class="help">Click a preview to open it. Inside a look, <b>←</b> and <b>→</b> go to the previous and next look, <b>s</b> stars it, <b>n</b> opens a note, and <b>h</b> hides the review bar.
+<p class="help">Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, <b>s</b> stars it, <b>n</b> opens a note, and <b>b</b> hides the review bar.
 Star favorites and write notes here or inside a look: they stay in this browser, so use My picks as text to share them. Previews are scaled down, so open a look to judge its text.
 Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
 <main>${cards}</main>
@@ -95,6 +95,7 @@ document.getElementById('cpy').onclick=function(){var b=this,x=document.querySel
  function done(ok){b.textContent=ok?'Copied ✓':'Press Ctrl+C or ⌘C';setTimeout(function(){b.textContent='Copy'},1800)}
  function old(){x.focus();x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x.value).then(function(){done(true)},old);else old()};
+addEventListener('keydown',function(e){if(e.target.closest('input,textarea')||e.altKey||e.metaKey||e.ctrlKey||(e.key!=='j'&&e.key!=='k'))return;e.preventDefault();scrollBy({top:(e.key==='j'?1:-1)*(e.repeat?60:140),behavior:e.repeat?'instant':'smooth'})});
 tog('phone','phone',fit);tog('only','only');
 document.getElementById('copy').onclick=function(){load();var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
  if(o.star||o.note)lines.push((o.star?'★ ':'  ')+c.dataset.n+' '+c.querySelector('.ttl a').textContent+(o.note?' — '+o.note:''))});

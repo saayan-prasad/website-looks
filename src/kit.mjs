@@ -110,10 +110,18 @@ var t;document.addEventListener('click',function(e){var el=e.target.closest('[da
 say('Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.')});
 function say(x){var m=document.querySelector('.rv-toast');m.textContent=x;m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)}
 document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
-document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
- var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
- if(e.altKey||e.metaKey||e.ctrlKey)return;
- if(e.key==='h')d.classList.toggle('rv-hide');if(e.key==='s')star();if(e.key==='n'){e.preventDefault();d.classList.remove('rv-hide');panel(true)}});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.metaKey||e.ctrlKey)return;
+ var k={ArrowLeft:'.rv-prev',h:'.rv-prev',ArrowRight:'.rv-next',l:'.rv-next'}[e.key];if(k){if(!e.repeat)document.querySelector(k).click();return}
+ if(e.key==='j'||e.key==='k'){e.preventDefault();move(e.key==='j'?1:-1,e.repeat);return}
+ if(e.key==='b')d.classList.toggle('rv-hide');if(e.key==='s')star();if(e.key==='n'){e.preventDefault();d.classList.remove('rv-hide');panel(true)}});
+// j and k scroll the page. If the page itself doesn't scroll, they scroll its biggest panel, or step sideways through slides.
+function move(dir,rep){var pg=document.scrollingElement||d,still=matchMedia('(prefers-reduced-motion: reduce)').matches,o={behavior:rep||still?'instant':'smooth'},by=dir*(rep?60:140);
+ if(pg.scrollHeight>innerHeight+8&&getComputedStyle(document.body).overflowY!=='hidden'){o.top=by;scrollBy(o);return}
+ var best=null,side=null,ba=0,sa=0;document.querySelectorAll('body *').forEach(function(x){var v=x.scrollHeight>x.clientHeight+8,w=x.scrollWidth>x.clientWidth+8;if(!v&&!w||x.closest('.rv-note,.rv-bar'))return;
+  var r=x.getBoundingClientRect(),c=getComputedStyle(x),a=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));
+  var room=dir>0?x.scrollTop+x.clientHeight<x.scrollHeight-2:x.scrollTop>2;
+  if(v&&room&&/auto|scroll/.test(c.overflowY)&&a>ba){best=x;ba=a}if(w&&/auto|scroll/.test(c.overflowX)&&a>sa){side=x;sa=a}});
+ if(best){o.top=by;best.scrollBy(o)}else if(side){var snap=/mandatory/.test(getComputedStyle(side).scrollSnapType);if(snap&&rep)return;o.left=snap?dir*side.clientWidth:by;side.scrollBy(o)}}
 if(d.classList.contains('rv-embed'))return;
 // Stars and notes: the same saved data the gallery uses. Always re-read before writing, so open tabs don't overwrite each other.
 var K='saayan-looks-v1',bar=document.querySelector('.rv-bar'),n=bar.getAttribute('data-n'),sb=bar.querySelector('.rv-star'),nb=bar.querySelector('.rv-nb'),box=document.querySelector('.rv-note'),ta=box.querySelector('textarea');
@@ -156,8 +164,8 @@ ${body}
 <div class="rv-toast" role="status" aria-live="polite"></div>
 <div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on ${String(n).padStart(2, '0')} · ${esc(title)}</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
 <nav class="rv-bar" data-n="${n}" aria-label="Choosing a look">
-<a class="rv-prev" href="${prev}" title="Previous look (←)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
-<a href="../index.html#look-${n}" title="Back to the gallery">Gallery</a><a class="rv-next" href="${next}" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
+<a class="rv-prev" href="${prev}" title="Previous look (← or h)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
+<a href="../index.html#look-${n}" title="Back to the gallery">Gallery</a><a class="rv-next" href="${next}" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
 </nav>
 <script>${REVIEW_JS}</script>
 ${js ? `<script>${js}</script>` : ''}
