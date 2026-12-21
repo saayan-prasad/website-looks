@@ -56,8 +56,16 @@ ul.ck li::after{content:"✓";position:absolute;left:4px;top:-6px;font-size:28px
  font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
  box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
 .rv-bar a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:999px}.rv-bar a:hover{background:rgba(255,255,255,.16)}
-.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.rv-bar .rv-x{opacity:.6}
-html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
+.rv-bar b{padding:0 6px;font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rv-bar button.rv-b{all:unset;box-sizing:border-box;cursor:pointer;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;flex:none}
+.rv-bar button.rv-b:hover{background:rgba(255,255,255,.16)}.rv-bar button.rv-b:focus-visible{outline:2px solid #fff}.rv-bar button.rv-on{color:#ffd54a}
+.rv-note{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:2147483000;width:min(380px,calc(100vw - 24px));display:none;
+ background:#fff;color:#1b1b1a;border-radius:12px;padding:12px;box-shadow:0 10px 36px rgba(0,0,0,.35);font:14px/1.45 system-ui,sans-serif;text-align:left;cursor:auto}
+.rv-note.on{display:block}.rv-note label{display:block;font:600 13px/1.3 system-ui,sans-serif;color:#1b1b1a;margin:0 0 6px}
+.rv-note textarea{display:block;width:100%;height:96px;box-sizing:border-box;resize:vertical;font:16px/1.4 system-ui,sans-serif;color:#1b1b1a;background:#fff;border:1px solid #bbb;border-radius:8px;padding:8px;margin:0}
+.rv-note small{display:block;color:#666;font:12px/1.3 system-ui,sans-serif;margin-top:6px}
+@media (max-width:560px){.rv-bar .rv-t,.rv-bar .rv-w{display:none}.rv-bar a,.rv-bar button.rv-b{padding:9px 9px}}.rv-bar .rv-x{opacity:.6}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note,html.rv-hide .rv-note{display:none}
 .rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
  font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
 .rv-toast.on{opacity:1}
@@ -85,18 +93,33 @@ html.rv-embed .rv-bar,html.rv-hide .rv-bar{display:none}
 <li>B.A. in Mathematics and Physics <span class="small">expected 2028</span></li><li>Budapest Semesters in Mathematics, Highest Honors <span class="small">Fall 2026</span></li></ul>
 <div class="foot"><a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a><a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a><a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a><a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a></div></div>
 <div class="rv-toast" role="status" aria-live="polite"></div>
-<nav class="rv-bar" aria-label="Choosing a look">
-<a class="rv-prev" href="06-pool-table.html" title="Previous look (←)">←</a><b>07/69 · Notebook</b>
+<div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on 07 · Notebook</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
+<nav class="rv-bar" data-n="7" aria-label="Choosing a look">
+<a class="rv-prev" href="06-pool-table.html" title="Previous look (←)">←</a><b>07/69<span class="rv-t"> · Notebook</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
 <a href="../index.html#look-7" title="Back to the gallery">Gallery</a><a class="rv-next" href="08-swiss.html" title="Next look (→)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide this bar (h)">✕</a>
 </nav>
 <script>
 (function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
 var t;document.addEventListener('click',function(e){var el=e.target.closest('[data-todo]');if(!el)return;e.preventDefault();
-var m=document.querySelector('.rv-toast');m.textContent='Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.';m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)});
+say('Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.')});
+function say(x){var m=document.querySelector('.rv-toast');m.textContent=x;m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)}
 document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
 document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,[contenteditable]'))return;
  var k={ArrowLeft:'.rv-prev',ArrowRight:'.rv-next'}[e.key];if(k&&!e.altKey&&!e.metaKey&&!e.ctrlKey){var l=document.querySelector(k);if(l)location.href=l.href}
- if(e.key==='h')d.classList.toggle('rv-hide')});})();</script>
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='h')d.classList.toggle('rv-hide');if(e.key==='s')star();if(e.key==='n'){e.preventDefault();d.classList.remove('rv-hide');panel(true)}});
+if(d.classList.contains('rv-embed'))return;
+// Stars and notes: the same saved data the gallery uses. Always re-read before writing, so open tabs don't overwrite each other.
+var K='saayan-looks-v1',bar=document.querySelector('.rv-bar'),n=bar.getAttribute('data-n'),sb=bar.querySelector('.rv-star'),nb=bar.querySelector('.rv-nb'),box=document.querySelector('.rv-note'),ta=box.querySelector('textarea');
+function all(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
+function put(f){var s=all(),o=s[n]||{};f(o);s[n]=o;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){say('This browser would not save that.')}show()}
+function show(){var o=all()[n]||{};sb.textContent=o.star?'★':'☆';sb.classList.toggle('rv-on',!!o.star);sb.setAttribute('aria-pressed',!!o.star);nb.classList.toggle('rv-on',!!o.note);if(document.activeElement!==ta)ta.value=o.note||''}
+function star(){put(function(o){o.star=!o.star});say((all()[n]||{}).star?'★ Starred':'Star removed')}
+function panel(on){box.classList.toggle('on',on);nb.setAttribute('aria-expanded',on);if(on)ta.focus();else nb.focus()}
+sb.addEventListener('click',star);nb.addEventListener('click',function(){panel(!box.classList.contains('on'))});
+ta.addEventListener('input',function(){put(function(o){o.note=ta.value})});
+ta.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')panel(false)});
+addEventListener('storage',show);addEventListener('pageshow',show);show();})();</script>
 
 </body>
 </html>

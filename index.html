@@ -27,8 +27,8 @@ body.only .card:not(.starred){display:none}
 </style></head><body>
 <header><h1>69 looks <small>· same content, different design</small></h1>
 <button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button></header>
-<p class="help">Click a preview to open it. Inside a look, <b>←</b> and <b>→</b> go to the previous and next look, and <b>h</b> hides the review bar.
-Star favorites and jot notes here: they stay in this browser. Previews are scaled down, so open a look to judge its text.
+<p class="help">Click a preview to open it. Inside a look, <b>←</b> and <b>→</b> go to the previous and next look, <b>s</b> stars it, <b>n</b> opens a note, and <b>h</b> hides the review bar.
+Star favorites and write notes here or inside a look: they stay in this browser, so use My picks as text to share them. Previews are scaled down, so open a look to judge its text.
 Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
 <main><article class="card" id="look-1" data-n="1" data-family="Minimal">
 <div class="shot"><iframe src="looks/01-quiet-column.html" loading="lazy" tabindex="-1" title="Quiet column"></iframe><a class="cover" href="looks/01-quiet-column.html" aria-label="Open Quiet column"></a></div>
@@ -306,18 +306,23 @@ Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
 <div class="shot"><iframe src="looks/69-spreadsheet.html" loading="lazy" tabindex="-1" title="Spreadsheet"></iframe><a class="cover" href="looks/69-spreadsheet.html" aria-label="Open Spreadsheet"></a></div>
 <div class="meta"><div class="ttl"><span class="num">69</span><a href="looks/69-spreadsheet.html">Spreadsheet</a><span class="fam">Themed</span>
 <button class="star" aria-pressed="false" title="Star this look">☆</button></div><p>A quant-flavored twist on the “show proof” advice: the site is a spreadsheet. Sheet tabs at the bottom switch sections, and clicking a cell shows its “formula” in the formula bar.</p><textarea placeholder="Notes: what you like or don’t…" rows="2"></textarea></div></article></main>
-<div id="out"><textarea readonly></textarea><button onclick="this.parentNode.classList.remove('on')">Close</button></div>
+<div id="out"><textarea readonly aria-label="My picks as text"></textarea><button id="cpy">Copy</button> <button onclick="this.parentNode.classList.remove('on')">Close</button></div>
 <script>
-var K='saayan-looks-v1',st=JSON.parse(localStorage.getItem(K)||'{}');function save(){localStorage.setItem(K,JSON.stringify(st))}
+var K='saayan-looks-v1',st={},shows=[];function load(){try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}}function put(n,f){load();var o=st[n]||{};f(o);st[n]=o;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function refresh(){load();shows.forEach(function(f){f()})}addEventListener('storage',refresh);addEventListener('pageshow',refresh);load();
 function fit(){document.querySelectorAll('.shot').forEach(function(s){var f=s.querySelector('iframe'),ph=document.body.classList.contains('phone');
  var sc=ph?420/844:s.clientWidth/1280;f.style.transform='scale('+sc+')';s.style.setProperty('--s',sc)})}
 addEventListener('resize',fit);fit();
-document.querySelectorAll('.card').forEach(function(c){var n=c.dataset.n,o=st[n]||{},b=c.querySelector('.star'),t=c.querySelector('textarea');
- function show(){b.setAttribute('aria-pressed',!!o.star);b.textContent=o.star?'★':'☆';c.classList.toggle('starred',!!o.star)}
- t.value=o.note||'';show();b.onclick=function(){o.star=!o.star;st[n]=o;save();show()};t.oninput=function(){o.note=t.value;st[n]=o;save()}});
+document.querySelectorAll('.card').forEach(function(c){var n=c.dataset.n,b=c.querySelector('.star'),t=c.querySelector('textarea');
+ function show(){var o=st[n]||{};if(document.activeElement!==t)t.value=o.note||'';b.setAttribute('aria-pressed',!!o.star);b.textContent=o.star?'★':'☆';c.classList.toggle('starred',!!o.star)}
+ shows.push(show);show();b.onclick=function(){put(n,function(o){o.star=!o.star});show()};t.oninput=function(){put(n,function(o){o.note=t.value})}});
 function tog(id,cls,after){var b=document.getElementById(id);b.onclick=function(){var on=document.body.classList.toggle(cls);b.setAttribute('aria-pressed',on);if(after)after()}}
+document.getElementById('cpy').onclick=function(){var b=this,x=document.querySelector('#out textarea');
+ function done(ok){b.textContent=ok?'Copied ✓':'Press Ctrl+C or ⌘C';setTimeout(function(){b.textContent='Copy'},1800)}
+ function old(){x.focus();x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x.value).then(function(){done(true)},old);else old()};
 tog('phone','phone',fit);tog('only','only');
-document.getElementById('copy').onclick=function(){var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
+document.getElementById('copy').onclick=function(){load();var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
  if(o.star||o.note)lines.push((o.star?'★ ':'  ')+c.dataset.n+' '+c.querySelector('.ttl a').textContent+(o.note?' — '+o.note:''))});
  var w=document.getElementById('out');w.querySelector('textarea').value=lines.join('\n')||'Nothing starred or noted yet.';w.classList.add('on');w.querySelector('textarea').select()};
 </script></body></html>
