@@ -46,6 +46,16 @@ h2{font-size:30px;letter-spacing:-.02em;margin:80px 0 16px}
 .soc{display:flex;gap:20px;flex-wrap:wrap;margin-top:50px}.soc a{color:var(--ink)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.tl::before{left:10px}.yr{text-align:left}.ev,.ev.l,.ev.r{width:auto;margin-left:34px}.ev.l::before,.ev.r::before{left:-31px;right:auto}.ws{grid-template-columns:1fr}}
 
+.ky-p{position:fixed;left:50%;top:50px;transform:translateX(-50%);z-index:2147483002;display:none;width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#1b1b1a;border-radius:12px;padding:14px 16px;
+ box-shadow:0 10px 36px rgba(0,0,0,.35);font:14px/1.4 system-ui,sans-serif;text-align:left;cursor:auto}.ky-p.on{display:block}
+.ky-p strong{display:block;font:600 14px/1.3 system-ui,sans-serif;color:#1b1b1a;margin:0 0 8px}
+.ky-p .ky-r{display:flex;align-items:center;gap:10px;margin:5px 0;color:#1b1b1a}.ky-p .ky-r i{all:unset;width:92px;flex:none;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#1b1b1a}
+.ky-p button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:12px;padding:9px;border-radius:8px;background:#e6e6e2;color:#1b1b1a;font:600 13px/1.2 system-ui,sans-serif}
+.ky-p button[aria-checked=true]{background:#1d7a46;color:#fff}.ky-p button:focus-visible{outline:2px solid #1b1b1a;outline-offset:2px}.ky-p small{display:block;color:#666;font:12px/1.35 system-ui,sans-serif;margin-top:8px}
+.rv-keys{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000}
+.rv-keys button{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(20,20,22,.8);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);white-space:nowrap}
+.rv-keys button:hover{background:#000}.rv-keys button:focus-visible{outline:2px solid #fff}.rv-keys button.ky-off{opacity:.65;text-decoration:line-through}
+html.rv-embed .rv-keys,html.rv-hide .rv-keys,html.rv-embed .ky-p,html.rv-hide .ky-p{display:none}
 .rv-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;display:flex;gap:4px;align-items:center;
  font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(20,20,22,.88);color:#fff;padding:5px;border-radius:999px;
  box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px);white-space:nowrap;max-width:calc(100vw - 16px)}
@@ -60,7 +70,7 @@ h2{font-size:30px;letter-spacing:-.02em;margin:80px 0 16px}
 .rv-note small{display:block;color:#666;font:12px/1.3 system-ui,sans-serif;margin-top:6px}
 @media (max-width:560px){.rv-bar .rv-t,.rv-bar .rv-w{display:none}.rv-bar a,.rv-bar button.rv-b{padding:9px 9px}}.rv-bar .rv-x{opacity:.6}
 html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note,html.rv-hide .rv-note{display:none}
-.rv-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
+.rv-toast{position:fixed;left:50%;top:46px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
  font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
 .rv-toast.on{opacity:1}
 </style>
@@ -79,10 +89,11 @@ html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note,html.rv-hide .
 <h2 id="writing">Writing</h2><div class="ws"><div><b>What a pub league taught me about simple software</b><span>sample</span></div><div><b>Undoing a result without rewriting the past</b><span>sample</span></div><div><b>What makes a good contest problem</b><span>sample</span></div></div>
 <div class="soc"><a href="https://github.com/saayan-prasad" target="_blank" rel="noopener">GitHub</a><a href="#TODO-FILL-linkedin" data-todo="1">LinkedIn</a><a href="https://atcoder.jp/users/saayan_007" target="_blank" rel="noopener">AtCoder</a><a href="#TODO-FILL-codeforces" data-todo="1">Codeforces</a> <a href="https://github.com/saayan-prasad/competitive-programming" target="_blank" rel="noopener">Competitive programming</a></div></div>
 <div class="rv-toast" role="status" aria-live="polite"></div>
+<div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></div><div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim-style keys</strong><div class="ky-r"><i>h / l</i><span>previous / next look</span></div><div class="ky-r"><i>j / k</i><span>scroll down / up</span></div><div class="ky-r"><i>s</i><span>star the look</span></div><div class="ky-r"><i>n</i><span>write a note</span></div><div class="ky-r"><i>b</i><span>hide or show the bars</span></div><div class="ky-r"><i>Esc</i><span>back to the gallery</span></div><button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>
 <div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on 14 · Timeline</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
 <nav class="rv-bar" data-n="14" aria-label="Choosing a look">
 <a class="rv-prev" href="13-bracket.html" title="Previous look (← or h)">←</a><b>14/69<span class="rv-t"> · Timeline</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
-<a href="../index.html#look-14" title="Back to the gallery">Gallery</a><a class="rv-next" href="15-one-sentence.html" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
+<a class="rv-g" href="../index.html#look-14" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="15-one-sentence.html" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
 </nav>
 <script>
 (function(){var d=document.documentElement;if(window.self!==window.top)d.classList.add('rv-embed');
@@ -90,7 +101,15 @@ var t;document.addEventListener('click',function(e){var el=e.target.closest('[da
 say('Placeholder: '+(el.getAttribute('title')||'this link')+' comes later.')});
 function say(x){var m=document.querySelector('.rv-toast');m.textContent=x;m.classList.add('on');clearTimeout(t);t=setTimeout(function(){m.classList.remove('on')},1800)}
 document.querySelectorAll('a[data-todo]').forEach(function(x){if(!x.title)x.title=(x.getAttribute('href')||'').replace('#TODO-FILL-','')+' (TODO-FILL)'});
-document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.metaKey||e.ctrlKey)return;
+var KY='saayan-looks-keys',kp=document.getElementById('ky-p'),kt=kp.querySelector('.ky-t'),ko=document.querySelector('.ky-o'),kon=true;
+function kshow(){try{kon=localStorage.getItem(KY)!=='off'}catch(e){}kt.setAttribute('aria-checked',kon);kt.textContent=kon?'Keys are on':'Keys are off';ko.classList.toggle('ky-off',!kon)}
+function kopen(on){kp.classList.toggle('on',on);ko.setAttribute('aria-expanded',on)}
+ko.addEventListener('click',function(){kopen(!kp.classList.contains('on'))});
+kt.addEventListener('click',function(){kon=!kon;var v=kon;try{localStorage.setItem(KY,v?'on':'off')}catch(e){}kshow();if(kon!==v){kon=v;kt.setAttribute('aria-checked',v);kt.textContent=v?'Keys are on':'Keys are off'}});
+document.addEventListener('click',function(e){if(!e.target.closest('.ky-p,.ky-o'))kopen(false)});addEventListener('storage',kshow);addEventListener('pageshow',kshow);kshow();
+document.addEventListener('keydown',function(e){if(e.altKey||e.metaKey||e.ctrlKey)return;var typing=e.target.closest('input,textarea,select,[contenteditable]');
+ if(e.key==='Escape'){if(kp.classList.contains('on')){kopen(false);return}if(box.classList.contains('on')){panel(false);return}if(!kon||e.repeat||e.defaultPrevented||document.querySelector('dialog[open]'))return;if(typing){e.target.blur();return}document.querySelector('.rv-g').click();return}
+ if(typing||(!kon&&!/^Arrow/.test(e.key)))return;
  var k={ArrowLeft:'.rv-prev',h:'.rv-prev',ArrowRight:'.rv-next',l:'.rv-next'}[e.key];if(k){if(!e.repeat)document.querySelector(k).click();return}
  if(e.key==='j'||e.key==='k'){e.preventDefault();move(e.key==='j'?1:-1,e.repeat);return}
  if(e.key==='b')d.classList.toggle('rv-hide');if(e.key==='s')star();if(e.key==='n'){e.preventDefault();d.classList.remove('rv-hide');panel(true)}});

@@ -2,7 +2,7 @@
 
 Open `index.html` (double-click it, or drag it into a browser). It shows every look as a preview.
 
-- Click a preview to open it full size. Inside a look, **h** and **l** (or **←** and **→**) go to the previous and next look, **j** and **k** scroll, and **b** hides the dark bar at the bottom. The bar is only for choosing; it isn’t part of any design.
+- Click a preview to open it full size. Inside a look, **h** and **l** (or **←** and **→**) go to the previous and next look, **j** and **k** scroll, **Esc** returns to the gallery, and **b** hides the dark bar at the bottom. The **⌨ Keys** button at the top lists the keys and turns them on or off. The bar is only for choosing; it isn’t part of any design.
 - **Star** favorites and write notes in the gallery, or inside any look with the ☆ and ✎ buttons in the dark bar (keys **s** and **n**). Both places share the same stars and notes, saved in that browser. **My picks as text** gathers them so you can paste them to Claude.
 - **Phone size** shows every preview at phone width. To check a look properly on a phone, open it in the browser’s phone view (Ctrl+Shift+M in Firefox, or F12 then the phone icon in Chrome).
 

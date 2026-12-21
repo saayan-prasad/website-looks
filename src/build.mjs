@@ -1,7 +1,7 @@
 // Builds every look into looks/NN-slug.html and the gallery into index.html, then checks them.
 // Run from the website-looks folder: node src/build.mjs
 import { readdirSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
-import { page, esc } from './kit.mjs';
+import { page, esc, KEYS_CSS, KEYS_HTML, KEYS_JS } from './kit.mjs';
 
 const here = new URL('.', import.meta.url).pathname;
 const root = new URL('..', import.meta.url).pathname;
@@ -72,11 +72,13 @@ body.phone .shot iframe{width:390px;height:844px;left:50%;margin-left:calc(-390p
 textarea{width:100%;font:inherit;font-size:13px;border:1px solid #dcdcd8;border-radius:6px;padding:6px 8px;resize:vertical}
 body.only .card:not(.starred){display:none}
 #out{position:fixed;inset:auto 20px 20px auto;max-width:520px;width:calc(100% - 40px);background:#fff;border:1px solid #c9c9c4;border-radius:10px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:none;z-index:9}
+${KEYS_CSS}
+.ky-p{top:70px}.ky-o.ky-off{text-decoration:line-through;opacity:.65}.card{scroll-margin-top:90px}
 #out.on{display:block}#out textarea{height:200px}
 </style></head><body>
 <header><h1>${total} looks <small>· same content, different design</small></h1>
-<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button></header>
-<p class="help">Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, <b>s</b> stars it, <b>n</b> opens a note, and <b>b</b> hides the review bar.
+<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></header>${KEYS_HTML}
+<p class="help">Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides the review bar, and <b>Esc</b> comes back here. The <b>⌨ Keys</b> button lists these and can turn them off.
 Star favorites and write notes here or inside a look: they stay in this browser, so use My picks as text to share them. Previews are scaled down, so open a look to judge its text.
 Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
 <main>${cards}</main>
@@ -95,7 +97,8 @@ document.getElementById('cpy').onclick=function(){var b=this,x=document.querySel
  function done(ok){b.textContent=ok?'Copied ✓':'Press Ctrl+C or ⌘C';setTimeout(function(){b.textContent='Copy'},1800)}
  function old(){x.focus();x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x.value).then(function(){done(true)},old);else old()};
-addEventListener('keydown',function(e){if(e.target.closest('input,textarea')||e.altKey||e.metaKey||e.ctrlKey||(e.key!=='j'&&e.key!=='k'))return;e.preventDefault();scrollBy({top:(e.key==='j'?1:-1)*(e.repeat?60:140),behavior:e.repeat?'instant':'smooth'})});
+${KEYS_JS}
+addEventListener('keydown',function(e){if(e.key==='Escape'){kopen(false);document.getElementById('out').classList.remove('on');return}if(!kon||e.target.closest('input,textarea')||e.altKey||e.metaKey||e.ctrlKey||(e.key!=='j'&&e.key!=='k'))return;e.preventDefault();scrollBy({top:(e.key==='j'?1:-1)*(e.repeat?60:140),behavior:e.repeat?'instant':'smooth'})});
 tog('phone','phone',fit);tog('only','only');
 document.getElementById('copy').onclick=function(){load();var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
  if(o.star||o.note)lines.push((o.star?'★ ':'  ')+c.dataset.n+' '+c.querySelector('.ttl a').textContent+(o.note?' — '+o.note:''))});
