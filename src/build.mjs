@@ -90,7 +90,7 @@ ${KEYS_CSS}
 ${css}</style></head><body>
 <header><h1>${heading}</h1>
 ${tabs}<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></header>${KEYS_HTML}
-<p class="help">${help}Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, the number keys jump to a section, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides the review bar, and <b>Esc</b> comes back here. The <b>⌨ Keys</b> button lists these and can turn them off.
+<p class="help">${help}Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, the number keys jump to a section, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides or shows the review bar for every look, and <b>Esc</b> comes back here. The <b>⌨ Keys</b> button lists these and can turn them off.
 Star favorites and write notes here or inside a look: they stay in this browser, so use My picks as text to share them. Previews are scaled down, so open a look to judge its text.
 Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
 ${main}

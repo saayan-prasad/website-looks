@@ -96,7 +96,7 @@ export const KEYS_CSS = `
 .ky-p .ky-r{display:flex;align-items:center;gap:10px;margin:5px 0;color:#1b1b1a}.ky-p .ky-r i{all:unset;width:92px;flex:none;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#1b1b1a}
 .ky-p button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:12px;padding:9px;border-radius:8px;background:#e6e6e2;color:#1b1b1a;font:600 13px/1.2 system-ui,sans-serif}
 .ky-p button[aria-checked=true]{background:#1d7a46;color:#fff}.ky-p button:focus-visible{outline:2px solid #1b1b1a;outline-offset:2px}.ky-p small{display:block;color:#666;font:12px/1.35 system-ui,sans-serif;margin-top:8px}`;
-export const KEYS_HTML = `<div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim-style keys</strong>${[['h / l', 'previous / next look'], ['j / k', 'scroll down / up'], [JUMPS.map((_, i) => i + 1).join(' '), JUMPS.map((x) => x.label).join(', ')], ['s', 'star the look'], ['n', 'write a note'], ['b', 'hide or show the bars'], ['Esc', 'back to the gallery']].map(([k, t]) => `<div class="ky-r"><i>${k}</i><span>${t}</span></div>`).join('')}<button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>`;
+export const KEYS_HTML = `<div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim-style keys</strong>${[['h / l', 'previous / next look'], ['j / k', 'scroll down / up'], [JUMPS.map((_, i) => i + 1).join(' '), JUMPS.map((x) => x.label).join(', ')], ['s', 'star the look'], ['n', 'write a note'], ['b', 'hide or show the bars, for every look'], ['Esc', 'back to the gallery']].map(([k, t]) => `<div class="ky-r"><i>${k}</i><span>${t}</span></div>`).join('')}<button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>`;
 export const KEYS_JS = `var KY='saayan-looks-keys',kp=document.getElementById('ky-p'),kt=kp.querySelector('.ky-t'),ko=document.querySelector('.ky-o'),kon=true;
 function kshow(){try{kon=localStorage.getItem(KY)!=='off'}catch(e){}kt.setAttribute('aria-checked',kon);kt.textContent=kon?'Keys are on':'Keys are off';ko.classList.toggle('ky-off',!kon)}
 function kopen(on){kp.classList.toggle('on',on);ko.setAttribute('aria-expanded',on)}
@@ -122,7 +122,7 @@ html.rv-embed .rv-keys,html.rv-hide .rv-keys,html.rv-embed .ky-p,html.rv-hide .k
 .rv-note textarea{display:block;width:100%;height:96px;box-sizing:border-box;resize:vertical;font:16px/1.4 system-ui,sans-serif;color:#1b1b1a;background:#fff;border:1px solid #bbb;border-radius:8px;padding:8px;margin:0}
 .rv-note small{display:block;color:#666;font:12px/1.3 system-ui,sans-serif;margin-top:6px}
 @media (max-width:560px){.rv-bar .rv-t,.rv-bar .rv-w{display:none}.rv-bar a,.rv-bar button.rv-b{padding:9px 9px}}.rv-bar .rv-x{opacity:.6}
-html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note,html.rv-hide .rv-note{display:none}
+html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note{display:none}
 .rv-toast{position:fixed;left:50%;top:46px;transform:translateX(-50%);z-index:2147483001;background:#fff6d6;color:#3d2f00;border:1px solid #e6c65c;
  font:500 13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:opacity .2s;pointer-events:none}
 .rv-toast.on{opacity:1}`;
@@ -139,7 +139,9 @@ document.addEventListener('keydown',function(e){if(e.altKey||e.metaKey||e.ctrlKe
  var k={ArrowLeft:'.rv-prev',h:'.rv-prev',ArrowRight:'.rv-next',l:'.rv-next'}[e.key];if(k){if(!e.repeat)document.querySelector(k).click();return}
  if(e.key==='j'||e.key==='k'){e.preventDefault();move(e.key==='j'?1:-1,e.repeat);return}
  if(/^[1-9]$/.test(e.key)){var to=JSON.parse(bar.getAttribute('data-jumps'))[e.key-1];if(to&&!e.repeat){e.preventDefault();jump(to)}return}
- if(e.key==='b')d.classList.toggle('rv-hide');if(e.key==='s')star();if(e.key==='n'){e.preventDefault();d.classList.remove('rv-hide');panel(true)}});
+ if(e.key==='b'){var hid=d.classList.toggle('rv-hide');try{localStorage.setItem(BK,hid?'hidden':'shown')}catch(x){}if(hid)kopen(false)}if(e.key==='s')star();if(e.key==='n'){e.preventDefault();panel(true)}});
+// b is remembered from look to look. If the keys are off, the bars always show, since b couldn't bring them back.
+var BK='saayan-looks-bars';function bars(){var h=false;try{h=localStorage.getItem(BK)==='hidden'}catch(x){}d.classList.toggle('rv-hide',h&&kon)}bars();addEventListener('pageshow',bars);addEventListener('storage',bars);
 // Jump to a section the way a visitor would: click the look's own menu link, or else use the address (#projects).
 function seen(x){return x.getClientRects().length>0&&getComputedStyle(x).visibility!=='hidden'}
 function mine(q){return [].filter.call(document.querySelectorAll(q),function(x){return !x.closest('.rv-bar,.rv-note,.ky-p')})}
