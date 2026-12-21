@@ -7,7 +7,7 @@ export default [
 // ───────────────────────────── 43. Trading card
 {
   slug: 'trading-card', title: 'Trading card', family: 'Themed',
-  note: 'You as a collectible card with a shiny surface that tilts toward the mouse. Click to flip it over for the details.',
+  note: 'You as a collectible card with a shiny surface that tilts toward the mouse. It lifts, spins and lands on its back when the page opens, then turns over again; click it (or the button) to flip it yourself.',
   fonts: ['gabarito', 'ibm-plex-mono'],
   css: `
 :root{--bg:#14121f;--tx:#f1eefc;--mut:#a59fc4}
@@ -15,9 +15,10 @@ body{background:radial-gradient(900px 600px at 50% 10%,#2b2547,#14121f);color:va
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 30px;font-weight:600}.top nav{display:flex;gap:20px}.top a{color:var(--tx);text-decoration:none}.top a:hover{color:#ffd76a}
 .stage{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;max-width:1100px;margin:30px auto 0;padding:0 26px}
 .card3d{width:340px;aspect-ratio:63/88;perspective:1200px;cursor:pointer}
-.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
-.card3d.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;overflow:hidden;padding:14px;background:linear-gradient(145deg,#ffd76a,#f2a541 40%,#e46b9a);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tilt{width:100%;height:100%;transform-style:preserve-3d;transition:transform .25s ease-out}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d}.card3d .photo{cursor:pointer}
+.turning .face::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);animation:shine .95s ease-in-out both}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.face{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;padding:14px;background:linear-gradient(145deg,#ffd76a,#f2a541 40%,#e46b9a);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .face .in{height:100%;border-radius:10px;background:#1d1a30;display:flex;flex-direction:column;padding:14px;position:relative}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) calc(var(--gx,50%)),transparent 70%);mix-blend-mode:overlay}
 .nm{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px}.nm span{font:500 12px/1 "IBM Plex Mono";color:#ffd76a}
@@ -29,7 +30,7 @@ body{background:radial-gradient(900px 600px at 50% 10%,#2b2547,#14121f);color:va
 .side h1{font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px}.side h1 span{background:linear-gradient(90deg,#ffd76a,#e46b9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .side p{color:#cfc9ea;max-width:520px;margin:0 0 10px}
 .btn{display:inline-block;margin-top:12px;background:#ffd76a;color:#1d1a30;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:12px}.btn:hover{background:#fff}
-.hint{font:500 12px/1 "IBM Plex Mono";color:var(--mut);margin-top:14px}
+.flipb{font:700 16px/1 Gabarito,sans-serif;color:var(--tx);background:none;border:1.5px solid #5a5288;border-radius:12px;padding:12px 20px;margin-left:10px;cursor:pointer}.flipb:hover{border-color:#ffd76a;color:#ffd76a}
 .w{max-width:1100px;margin:0 auto;padding:0 26px 110px}
 h2{font-size:34px;letter-spacing:-.02em;margin:90px 0 22px}
 .deck{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -40,20 +41,29 @@ h2{font-size:34px;letter-spacing:-.02em;margin:90px 0 22px}
 @media (max-width:860px){.stage{grid-template-columns:1fr;gap:30px;justify-items:center;text-align:center}.side p{margin-left:auto;margin-right:auto}.card3d{width:min(320px,86vw)}.deck{grid-template-columns:1fr 1fr}.r{flex-direction:column;gap:0}}
 @media (max-width:520px){.deck{grid-template-columns:1fr}}`,
   body: () => `<div class="top"><span>${me.name}</span><nav>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</nav></div>
-<section class="stage"><div class="card3d" role="button" tabindex="0" aria-label="Flip the card"><div class="inner">
-<div class="face front"><div class="in"><div class="nm">${me.name}<span>★ 2028</span></div><div class="pic">${photo()}</div><div class="ty">Math · Physics · Software</div>
+<section class="stage"><div class="card3d" role="button" tabindex="0" aria-label="Flip the card"><div class="tilt"><div class="inner">
+<div class="face front"><div class="in"><div class="nm">${me.name}<span>★ 2028</span></div><div class="pic">${photo().replace(' data-todo="1"', '')}</div><div class="ty">Math · Physics · Software</div>
 <div class="stat"><div><b>4</b><small>Projects</small></div><div><b>2</b><small>Medals</small></div><div><b>4</b><small>Languages</small></div></div><div class="fl"><span>Carleton College</span><span>#001</span></div></div></div>
-<div class="face back"><div class="in"><h3>Abilities</h3><p>Builds software people use. Solves contest problems fast. Explains math to others.</p><h3>Best move</h3><p>${F.name}: ${F.line}</p><h3>Trophies</h3><p>${A.map((x) => `${x.short} ${x.year}`).join(' · ')}</p><h3>Plays for</h3><p>${me.looking}</p></div></div></div></div>
-<div class="side"><h1>Hi, I’m <span>${me.first}</span>.</h1><p>${me.long}</p>${mail('Contact me', 'btn')}<p class="hint">↖ click the card to flip it</p></div></section>
+<div class="face back"><div class="in"><h3>Abilities</h3><p>Builds software people use. Solves contest problems fast. Explains math to others.</p><h3>Best move</h3><p>${F.name}: ${F.line}</p><h3>Trophies</h3><p>${A.map((x) => `${x.short} ${x.year}`).join(' · ')}</p><h3>Plays for</h3><p>${me.looking}</p></div></div></div></div></div>
+<div class="side"><h1>Hi, I’m <span>${me.first}</span>.</h1><p>${me.long}</p>${mail('Contact me', 'btn')}<button class="flipb" type="button">↻ Flip the card</button></div></section>
 <div class="w"><h2 id="projects">The deck</h2><div class="deck">${[F, ...P].map((p, i) => `<div class="mc" style="--a:${['#ffd76a', '#7ee0c3', '#8fb0ff', '#e46b9a'][i]};--b:${['#e46b9a', '#4f9fd6', '#b78cff', '#f2a541'][i]}"><div class="in">${artFor(p.key)}<b>${p.name}</b><p>${p.line}</p>${liveCode(p, '')}</div></div>`).join('')}</div>
 <h2 id="cv">Stats</h2>${cvRows().map(([y, t]) => `<div class="r"><b style="font-weight:500">${t}</b><span>${y}</span></div>`).join('')}
 <h2 id="writing">Card text</h2>${W.map((w) => `<div class="r"><b style="font-weight:500">${w.title}</b><span>${w.date}</span></div>`).join('')}
 <p style="margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">${socials()}</p></div>`,
-  js: `var c=document.querySelector('.card3d'),inn=c.querySelector('.inner'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-c.addEventListener('click',function(e){if(e.target.closest('a,[data-todo]'))return;c.classList.toggle('flip')});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('flip')}});
-if(!still)c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-inn.style.transform=(c.classList.contains('flip')?'rotateY(180deg) ':'')+'rotateX('+(-y*14)+'deg) rotateY('+(x*18)+'deg)';c.querySelectorAll('.face').forEach(function(f){f.style.setProperty('--gx',(x+.5)*100+'%')})});
-c.addEventListener('pointerleave',function(){inn.style.transform=''});`,
+  js: `var c=document.querySelector('.card3d'),tl=c.querySelector('.tilt'),inn=c.querySelector('.inner'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,turn=0,run=null,demo=[];
+// Tilt (follows the mouse) and flip (always turns the same way) are on separate layers, so they never fight.
+function flip(){var a=turn*180,b=++turn*180;c.classList.toggle('flip',turn%2===1);inn.style.transform='rotateY('+b+'deg)';if(still||!inn.animate)return;if(run)run.cancel();
+c.classList.remove('turning');void c.offsetWidth;c.classList.add('turning');
+var m=run=inn.animate([{transform:'translateZ(0px) rotateY('+a+'deg)'},{transform:'translateZ(150px) rotateY('+(a+90)+'deg)',offset:.45},{transform:'translateZ(30px) rotateY('+(b+10)+'deg)',offset:.82},{transform:'translateZ(0px) rotateY('+b+'deg)'}],{duration:950,easing:'ease-in-out'});
+m.onfinish=function(){c.classList.remove('turning')}}
+function mine(){demo.forEach(clearTimeout);demo=[];flip()}
+c.addEventListener('click',mine);document.querySelector('.flipb').addEventListener('click',mine);
+c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();mine()}});
+if(!still){c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+tl.style.transform='rotateX('+(-y*14)+'deg) rotateY('+(x*18)+'deg)';c.querySelectorAll('.face').forEach(function(f){f.style.setProperty('--gx',(x+.5)*100+'%')})});
+c.addEventListener('pointerleave',function(){tl.style.transform=''});
+// Once, when the page opens: show the back, then return to the front. Any click or key flip takes over.
+if(window.self===window.top)demo=[setTimeout(flip,900),setTimeout(flip,4300)]}`,
 },
 
 // ───────────────────────────── 44. Periodic table
