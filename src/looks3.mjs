@@ -6,59 +6,54 @@ export default [
 // ───────────────────────────── 13. Bracket
 {
   slug: 'bracket', title: 'Bracket', family: 'Themed',
-  note: 'The menu is a tournament bracket that ends with your name as the winner. Below it, everything is a match card.',
+  note: 'A tournament run: you beat math, then physics, then software engineering, and come out as champion. Below it, everything is a match card.',
   fonts: ['outfit', 'ibm-plex-mono'],
   css: `
-:root{--bg:#101418;--card:#182028;--ln:#33404d;--tx:#e8edf2;--mut:#8a98a8;--acc:#ff8a3d;--win:#ffcf4a}
+:root{--bg:#101418;--card:#182028;--ln:#33404d;--tx:#e8edf2;--mut:#98a6b5;--acc:#ff8a3d;--win:#ffcf4a}
 body{background:var(--bg);color:var(--tx);font:16.5px/1.6 Outfit,system-ui,sans-serif}
 .w{max-width:1120px;margin:0 auto;padding:34px 22px 110px}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 13px/1 "IBM Plex Mono",monospace;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
-.hd b{color:var(--tx)}
-.scroll{overflow-x:auto;margin:36px 0 10px;padding-bottom:6px}
-.br{position:relative;min-width:760px;aspect-ratio:1000/400}
-.br svg.l{position:absolute;inset:0;width:100%;height:100%}
-.m{position:absolute;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:0 16px;height:14%;
- color:var(--tx);text-decoration:none;font-weight:600;font-size:clamp(14px,1.7vw,19px);transition:border-color .2s,transform .2s}
-a.m:hover{border-color:var(--acc);transform:translateX(3px)}
-.m i{font:500 11px/1 "IBM Plex Mono",monospace;color:var(--mut);font-style:normal}
-.r1{left:0;width:23%}.r2{left:33%;width:23%}.fin{left:66%;width:34%;height:30%;top:35%;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;border:2px solid var(--win);background:linear-gradient(135deg,#2a2410,#182028)}
-.fin small{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--win)}
-.fin b{font-size:clamp(22px,3vw,36px);line-height:1}.fin span{color:var(--mut);font-weight:400;font-size:clamp(12px,1.3vw,15px);line-height:1.35}
-.intro{display:grid;grid-template-columns:120px 1fr auto;gap:26px;align-items:center;margin:34px 0 0;padding:24px;border:1px solid var(--ln);border-radius:14px;background:var(--card)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600}.hd nav{display:flex;gap:22px}.hd a{color:var(--mut);text-decoration:none}.hd a:hover{color:var(--acc)}
+h1{font-size:clamp(36px,5.4vw,66px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:900px;margin:64px 0 36px}h1 em{font-style:normal;color:var(--win)}
+.run{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:36px;align-items:start}
+.run li{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:12px}
+.run li:nth-child(1){margin-top:84px}.run li:nth-child(2){margin-top:56px}.run li:nth-child(3){margin-top:28px}
+.run li:not(:last-child)::after{content:"";position:absolute;left:100%;top:62px;width:37px;height:2px;background:var(--win)}
+.run small{display:block;font:500 11.5px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:12px 16px;border-bottom:1px solid var(--ln)}
+.run .p{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;font-weight:600}.run .p.a{color:var(--win);background:rgba(255,207,74,.07)}.run .p.b{color:var(--mut);border-top:1px solid var(--ln)}
+.run p{margin:0;padding:10px 16px 14px;border-top:1px solid var(--ln);color:#c6d0da;font-size:15px;line-height:1.45}
+.run .ch{border:2px solid var(--win);background:linear-gradient(135deg,#2a2410,#182028);padding:22px 20px}.run .ch small{border:0;padding:0;color:var(--win)}.run .ch b{display:block;font-size:32px;line-height:1.05;margin:10px 0 8px}.run .ch p{border:0;padding:0}
+.intro{display:grid;grid-template-columns:120px 1fr auto;gap:26px;align-items:center;margin:44px 0 0;padding:24px;border:1px solid var(--ln);border-radius:14px;background:var(--card)}
 .intro .photo{width:120px;height:120px;border-radius:50%;background:#22303c;color:#4a5b6c}.intro .photo span{display:none}
 .intro p{margin:0;color:#c6d0da}.intro p b{color:var(--tx)}
 .btn{background:var(--acc);color:#1a1008;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:10px;white-space:nowrap}.btn:hover{background:var(--win)}
 h2{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:76px 0 20px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .mc{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
-.mc .top{display:flex;justify-content:space-between;font:500 11px/1 "IBM Plex Mono",monospace;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-bottom:1px solid var(--ln)}
-.mc .row{display:flex;justify-content:space-between;gap:16px;padding:12px 16px}.mc .row+.row{border-top:1px solid var(--ln)}
+.mc .top{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.3 "IBM Plex Mono",monospace;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-bottom:1px solid var(--ln)}
+.mc .row{display:flex;justify-content:space-between;gap:16px;padding:12px 16px}
 .mc .row.w{background:rgba(255,207,74,.07)}.mc .row.w b{color:var(--win)}
 .mc .row span{color:var(--mut);text-align:right}
 .mc p{margin:0;padding:12px 16px;color:#c6d0da;border-top:1px solid var(--ln)}
 .mc .lk{padding:0 16px 14px;display:flex;gap:16px}.mc .lk a{color:var(--acc);font-weight:600}
-.feat{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr}.feat .art{padding:18px;--art-line:#4a5b6c;--art-box:#101418;--art-text:#e8edf2;--art-hi:#ff8a3d}
+.feat{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr}.feat .art{padding:18px;--art-line:#4a5b6c;--art-box:#101418;--art-text:#e8edf2;--art-hi:#c9601c}
 .soc{margin-top:60px;display:flex;gap:20px;flex-wrap:wrap}.soc a{color:var(--mut)}
+@media (max-width:860px){.run{grid-template-columns:1fr;gap:26px}.run li:nth-child(n){margin-top:0}.run li:not(:last-child)::after{left:28px;top:100%;width:2px;height:27px}h1{margin:44px 0 28px}}
 @media (max-width:760px){.intro{grid-template-columns:1fr}.cards,.feat{grid-template-columns:1fr}.feat{grid-column:auto}}`,
   body: () => {
-    const ys = [6, 29, 57, 80];
-    const r1 = [['Projects', '#projects', '01'], ['Writing', '#writing', '02'], ['CV', '#cv', '03'], ['Contact', C.email.href, '04']];
-    const lines = `<svg class="l" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#33404d" stroke-width="2">
-<path d="M230 52H280V118H330M230 144H280V118"/><path d="M230 256H280V282H330M230 348H280V282"/><path d="M560 118H610V200H660M560 282H610V200"/></g></svg>`;
-    return `<div class="w"><div class="hd"><b>${me.name}</b><span>Double elimination · Class of 2028</span></div>
-<div class="scroll"><div class="br">${lines}
-${r1.map(([t, h, n], i) => a(h, `<i>${n}</i>${t}`, 'm r1', `style="top:${ys[i]}%"`)).join('')}
-<div class="m r2" style="top:22.5%"><i>SF</i>Builds things</div><div class="m r2" style="top:63.5%"><i>SF</i>Competes</div>
-<div class="m fin"><small>Winner</small><b>${me.name}</b><span>Math + physics, ${me.school}</span></div></div></div>
+    const m = (round, foe, why) => `<li><small>${round}</small><div class="p a"><span>${me.first}</span><span>Won</span></div><div class="p b"><span>${foe}</span><span>Out</span></div><p>${why}</p></li>`;
+    return `<div class="w"><div class="hd"><span>${me.name}</span><nav>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}${mail('Contact')}</nav></div>
+<h1>${me.first} conquered <em>math</em>, <em>physics</em> and <em>software engineering</em>.</h1>
+<ol class="run">${m('Round 1', 'Math', 'Highest Honors at Budapest Semesters in Mathematics.')}${m('Semifinal', 'Physics', 'My other major, and I help teach problem solving in it.')}${m('Final', 'Software engineering', 'Built Cue Ball, which a pool league uses every week.')}
+<li class="ch"><small>Champion</small><b>${me.name}</b><p>${me.school}, class of 2028</p></li></ol>
 <div class="intro">${photo()}<p><b>${me.short}</b> ${me.looking}</p>${mail('Contact me', 'btn')}</div>
 <h2 id="projects">Projects</h2><div class="cards">
 <div class="mc feat"><div><div class="top"><span>Featured</span><span>${F.year}</span></div><div class="row w"><b>${F.name}</b><span>${F.kicker}</span></div><p>${F.line}</p><p>${F.why}</p><div class="lk">${liveCode(F, '')}</div></div>${bracket()}</div>
-${P.map((p) => `<div class="mc"><div class="top"><span>${p.tags.join(' · ')}</span><span>${p.year}</span></div><div class="row w"><b>${p.name}</b><span></span></div><p>${p.line}</p><div class="lk">${liveCode(p, '')}</div></div>`).join('')}</div>
+${P.map((p) => `<div class="mc"><div class="top"><span>${p.tags.join(' · ')}</span><span>${p.year}</span></div><div class="row w"><b>${p.name}</b></div><p>${p.line}</p><div class="lk">${liveCode(p, '')}</div></div>`).join('')}</div>
 <h2 id="cv">Results</h2><div class="cards">
 ${A.map((x) => `<div class="mc"><div class="top"><span>Contest</span><span>${x.year}</span></div><div class="row w"><b>${x.short}</b><span>${x.detail}</span></div></div>`).join('')}
-${X.map((x) => `<div class="mc"><div class="top"><span>${x.org}</span><span>${x.when}</span></div><div class="row"><b>${x.role}</b><span></span></div></div>`).join('')}
+${X.map((x) => `<div class="mc"><div class="top"><span>${x.org}</span><span>${x.when}</span></div><div class="row"><b>${x.role}</b></div></div>`).join('')}
 ${E.map((x) => `<div class="mc"><div class="top"><span>Education</span><span>${x.when}</span></div><div class="row"><b>${x.what}</b><span>${x.where}</span></div></div>`).join('')}</div>
-<h2 id="writing">Writing</h2><div class="cards">${W.map((w) => `<div class="mc"><div class="top"><span>Post</span><span>${w.date}</span></div><div class="row"><b>${w.title}</b><span></span></div></div>`).join('')}</div>
+<h2 id="writing">Writing</h2><div class="cards">${W.map((w) => `<div class="mc"><div class="top"><span>Post</span><span>${w.date}</span></div><div class="row"><b>${w.title}</b></div></div>`).join('')}</div>
 <div class="soc">${socials()}</div></div>`;
   },
 },
@@ -66,7 +61,7 @@ ${E.map((x) => `<div class="mc"><div class="top"><span>Education</span><span>${x
 // ───────────────────────────── 14. Timeline
 {
   slug: 'timeline', title: 'Timeline', family: 'Story',
-  note: 'Your story as a timeline from 2022 to now, ending with an open slot for Summer 2027. Color shows the kind of thing.',
+  note: 'Your story as a timeline from 2022 to now, with both sides of the line filled, ending with an open slot for Summer 2027. Color shows the kind of thing. Blog posts could join the line later.',
   fonts: ['bricolage-grotesque'],
   css: `
 :root{--bg:#f6f5f1;--ink:#1d1c1a;--mut:#6f6c66;--build:#2f6fde;--win:#e0861a;--work:#1f9d6b;--study:#9a4fd1}
@@ -84,74 +79,75 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",s
 .key .build[aria-pressed=true]{background:var(--build);border-color:var(--build)}.key .win[aria-pressed=true]{background:var(--win);border-color:var(--win)}.key .work[aria-pressed=true]{background:var(--work);border-color:var(--work)}.key .study[aria-pressed=true]{background:var(--study);border-color:var(--study)}
 .tl{position:relative;margin-top:30px}.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#d9d6ce;transform:translateX(-1px)}
 .yr{position:relative;text-align:center;margin:40px 0 18px}.yr span{display:inline-block;background:var(--bg);padding:6px 16px;font-weight:700;font-size:26px;letter-spacing:-.02em;border:2px solid #d9d6ce;border-radius:99px}
-.ev{position:relative;width:calc(50% - 34px);background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:16px;border-top:4px solid var(--c);box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.ev.l{margin-right:auto}.ev.r{margin-left:auto}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px 68px}
+.ev{position:relative;background:#fff;border-radius:14px;padding:18px 22px;border-top:4px solid var(--c);box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .ev::before{content:"";position:absolute;top:18px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
-.ev.l::before{right:-43px}.ev.r::before{left:-43px}
+.g>:nth-child(odd)::before{right:-41px}.g>:nth-child(even)::before{left:-41px}
+.fact{position:relative;align-self:center;padding:8px 6px;color:var(--mut);font-size:18px;line-height:1.35}.fact b{display:block;color:var(--ink);font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-.035em;margin-bottom:6px}.g>.fact:nth-child(odd){text-align:right}
 .ev small{font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.08em;font-size:12px}.ev b{display:block;font-size:19px;line-height:1.25;margin:2px 0}.ev p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
-.ev a{color:var(--c);font-weight:600}.ev .art{max-width:300px;margin:10px 0 4px;--art-line:#9bb5e6;--art-box:#fff;--art-text:#1d1c1a;--art-hi:#2f6fde}
+.ev a{color:var(--c);font-weight:600}.ev .art{max-width:300px;max-height:150px;margin:10px 0 6px;--art-line:#9bb5e6;--art-box:#fff;--art-text:#1d1c1a;--art-hi:#2f6fde}
 .ev.build{--c:var(--build)}.ev.win{--c:var(--win)}.ev.work{--c:var(--work)}.ev.study{--c:var(--study)}
 .ev.next{--c:#1d1c1a;border:2px dashed #b9b5ab;border-top:4px solid #1d1c1a;background:transparent}
-.hide{display:none}
+.hide{display:none!important}
+.tl.one::before{left:10px}.one .yr{text-align:left}.one .g{grid-template-columns:1fr;margin-left:38px}.one .ev:nth-child(n)::before{left:-35px;right:auto}
 h2{font-size:30px;letter-spacing:-.02em;margin:80px 0 16px}
 .ws{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ws div{background:#fff;border-radius:14px;padding:18px}.ws b{display:block;line-height:1.3}.ws span{color:var(--mut);font-size:14px}
 .soc{display:flex;gap:20px;flex-wrap:wrap;margin-top:50px}.soc a{color:var(--ink)}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.tl::before{left:10px}.yr{text-align:left}.ev,.ev.l,.ev.r{width:auto;margin-left:34px}.ev.l::before,.ev.r::before{left:-31px;right:auto}.ws{grid-template-columns:1fr}}`,
+@media (max-width:760px){.hero{grid-template-columns:1fr}.tl::before{left:10px}.yr{text-align:left}.g{grid-template-columns:1fr;margin-left:38px}.g>.ev:nth-child(n)::before{left:-35px;right:auto}.g>.fact:nth-child(n){text-align:left}.ws{grid-template-columns:1fr}}`,
   body: () => {
-    const ev = [
-      ['2022', 'work', 'Teaching', 'Olympiad trainee and mentor', 'Chennai Mathematical Institute. Helped prepare weekly contests on Codeforces and mentored students.'],
-      ['2023', 'win', 'Olympiad', 'INOI silver medal', 'Indian National Olympiad in Informatics: top 30 in India, selected for the national training camp.'],
-      ['2024', 'win', 'Contest', 'MetaCTF: 5th place', 'Cybersports security contest.'],
-      ['2024', 'study', 'Study', `Started at ${me.school}`, 'Mathematics and physics major, class of 2028.'],
-      ['2025', 'work', 'Work', 'Software developer, Academic Technologies', 'Helped design web apps for psychology experiments (2025–2026).'],
-      ['2025', 'work', 'Teaching', 'Math tutor and physics facilitator', 'Tutoring introductory math and physics, ongoing.'],
-      ['2025', 'win', 'Contest', 'ICPC regional bronze medal', 'And a national honorable mention. I also organized the team’s practice.'],
-      ['2026', 'build', 'Built', F.name, F.line + ' ' + liveCode(F), true],
-      ['2026', 'build', 'Built', 'Othello and Minesweeper', 'Browser games with clocks, custom boards and tests. ' + a(P[0].live, 'Othello') + ' · ' + a(P[1].live, 'Minesweeper')],
-      ['2026', 'study', 'Study', 'Budapest Semesters in Mathematics', 'Fall 2026, Highest Honors.'],
+    const ev = (k, lab, t, d, art = '') => `<div class="ev ${k}" data-k="${k}"><small>${lab}</small><b>${t}</b>${art}<p>${d}</p></div>`;
+    const fact = (big, t) => `<div class="fact"><b>${big}</b>${t}</div>`;
+    const proj = (p, art) => ev('build', 'Built', p.name, `${p.line} ${liveCode(p)}`, art);
+    const years = [
+      ['2022', ev('work', 'Teaching', X[3].role, `${X[3].org}. ${X[3].line}`), fact('Weekly', 'contests on Codeforces that I helped prepare')],
+      ['2023', fact('Top 30', 'in India, and a place at the national training camp'), ev('win', 'Olympiad', 'INOI silver medal', 'Indian National Olympiad in Informatics.')],
+      ['2024', ev('win', 'Contest', 'MetaCTF: 5th place', 'Cybersports security contest.'), ev('study', 'Study', `Started at ${me.school}`, 'Mathematics and physics major, class of 2028.')],
+      ['2025', ev('work', 'Work', 'Software developer, Academic Technologies', `${X[0].line} (${X[0].when})`), ev('win', 'Contest', 'ICPC regional bronze medal', 'And a national honorable mention.'),
+        ev('work', 'Teaching', 'Math tutor and physics facilitator', `${X[1].line} Ongoing.`), ev('work', 'Teaching', 'ICPC practice organizer', X[2].line)],
+      ['2026', ev('build', 'Built', F.name, `${F.line} ${liveCode(F)}`, bracket()), fact('Every week', 'a pool league runs its tournament on Cue Ball'),
+        proj(P[0], othello()), proj(P[1], mines()), ev('study', 'Study', 'Budapest Semesters in Mathematics', 'Fall 2026, Highest Honors.'), proj(P[2], '')],
+      ['2027', fact('Open', 'Summer 2027 is still free'), `<div class="ev next"><small>Next</small><b>Summer internship</b><p>Your team? ${mail('Get in touch')}.</p></div>`],
     ];
-    let html = '', last = '', side = 0;
-    for (const [y, k, lab, t, d, feat] of ev) {
-      if (y !== last) { html += `<div class="yr"><span>${y}</span></div>`; last = y; }
-      html += `<div class="ev ${k} ${side++ % 2 ? 'r' : 'l'}" data-k="${k}"><small>${lab}</small><b>${t}</b><p>${d}</p>${feat ? bracket() : ''}</div>`;
-    }
-    html += `<div class="yr"><span>2027</span></div><div class="ev next ${side % 2 ? 'r' : 'l'}"><small>Next</small><b>Summer internship</b><p>Your team? ${mail('Get in touch')}.</p></div>`;
+    const html = years.map(([y, ...cells]) => `<div class="yb"><div class="yr"><span>${y}</span></div><div class="g">${cells.join('')}</div></div>`).join('');
     return `<div class="w"><div class="top"><span>${me.name}</span><nav>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</nav></div>
 <div class="hero"><div><h1>Math, physics, and things I’ve built along the way.</h1><p>${me.short}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div>${photo()}</div>
 <div id="projects"></div><div class="key" role="group" aria-label="Show only"><button class="build" aria-pressed="false" data-k="build">Built</button><button class="win" aria-pressed="false" data-k="win">Contests</button><button class="work" aria-pressed="false" data-k="work">Work and teaching</button><button class="study" aria-pressed="false" data-k="study">Study</button></div>
 <div class="tl" id="cv">${html}</div>
 <h2 id="writing">Writing</h2><div class="ws">${W.map((w) => `<div><b>${w.title}</b><span>${w.date}</span></div>`).join('')}</div>
-<div class="soc">${socials()} ${a(P[2].code, 'Competitive programming')}</div></div>`;
+<div class="soc">${socials()}</div></div>`;
   },
   js: `var B=[...document.querySelectorAll('.key button')],E=[...document.querySelectorAll('.ev[data-k]')];
 B.forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';B.forEach(function(x){x.setAttribute('aria-pressed','false')});if(on)b.setAttribute('aria-pressed','true');
-E.forEach(function(e){e.classList.toggle('hide',on&&e.dataset.k!==b.dataset.k)})}});
+E.forEach(function(e){e.classList.toggle('hide',on&&e.dataset.k!==b.dataset.k)});
+document.querySelector('.tl').classList.toggle('one',on);document.querySelectorAll('.yb').forEach(function(y){y.classList.toggle('hide',on&&!y.querySelector('.ev[data-k]:not(.hide)'))});document.querySelectorAll('.fact').forEach(function(x){x.classList.toggle('hide',on)})}});
 if(location.hash==='#projects'){document.querySelector('.key .build').click()}
 addEventListener('hashchange',function(){if(location.hash==='#projects'){var b=document.querySelector('.key .build');if(b.getAttribute('aria-pressed')!=='true')b.click()}});`,
 },
 
 // ───────────────────────────── 15. One sentence
 {
-  slug: 'one-sentence', title: 'One big sentence', family: 'Typographic',
-  note: 'The home page is a single large paragraph about you, and the links are words in it. Details follow in small type.',
+  slug: 'one-sentence', title: 'Big introduction', family: 'Typographic',
+  note: 'A short introduction in very large type with your photo sitting in the line, then one normal paragraph and buttons. Details follow in small type.',
   fonts: ['bricolage-grotesque', 'ibm-plex-mono'],
   css: `
 body{background:#efebe3;color:#191714;font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 .w{max-width:1180px;margin:0 auto;padding:34px 28px 110px}
 .top{display:flex;justify-content:space-between;font:500 13px/1 "IBM Plex Mono",monospace;color:#7a756b;gap:12px;flex-wrap:wrap}.top a{color:#7a756b}
-.big{font-size:clamp(34px,5.4vw,74px);line-height:1.12;letter-spacing:-.035em;font-weight:500;margin:12vh 0 12vh;max-width:1120px}
+.big{font-size:clamp(34px,5.4vw,74px);line-height:1.12;letter-spacing:-.035em;font-weight:500;margin:11vh 0 26px;max-width:1040px}
 .big a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--c,#ffcf33),var(--c,#ffcf33));background-size:100% .16em;background-position:0 88%;background-repeat:no-repeat;transition:background-size .25s}
 .big a:hover{background-size:100% 88%}
 .big .photo{display:inline-grid;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.16em;background:#d8d2c5;color:#a8a090;margin:0 .06em}.big .photo span{display:none}
-.big .dim{color:#8b857a}
+.sub{max-width:640px;font-size:20px;color:#4d483f;margin:0 0 22px}.btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:11vh}.btn{background:#191714;color:#efebe3;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px}.btn:hover{background:#4d483f}.btn.o{background:none;color:#191714;box-shadow:inset 0 0 0 1.5px #191714}.btn.o:hover{background:#e2dccf}
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1.5px solid #191714;padding-top:20px}
 .cols h2{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:#7a756b}
 .cols p{margin:0 0 12px;font-size:15.5px}.cols b{display:block;font-weight:600}.cols a{color:#191714}
 .cols span{color:#7a756b}
 .cols .art{max-width:220px;margin:4px 0 10px;--art-line:#191714;--art-box:#efebe3;--art-text:#191714;--art-hi:#191714}
-@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cols{grid-template-columns:1fr}.big{margin:8vh 0}}`,
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cols{grid-template-columns:1fr}.big{margin:8vh 0 22px}}`,
   body: () => `<div class="w"><div class="top"><span>${me.name}</span><span>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join(' · ')}</span></div>
-<p class="big">Hi, I’m ${me.first} ${photo()}. I study math and physics at ${me.school}, I won ${a('#cv', 'a few medals', '', 'style="--c:#ffcf33"')} in programming contests, and I built ${a(F.live, 'Cue Ball', '', 'style="--c:#9fe0b8"')}, the tracker my pool league uses every week. <span class="dim">I’m looking for a Summer 2027 internship, so</span> ${a(C.email.href, 'say hello', '', 'style="--c:#ffb3a7"')}.</p>
+<div class="big">Hi, I’m ${me.first} ${photo()}. I study math and physics, and I build ${a('#projects', 'software people use', '', 'style="--c:#9fe0b8"')}.</div>
+<p class="sub">I’m at ${me.school}, class of 2028. My pool league runs on ${a(F.live, 'a tournament tracker I wrote', '', 'style="color:inherit"')}, and I’ve won ${a('#cv', 'a few contest medals', '', 'style="color:inherit"')}. ${me.looking}</p>
+<div class="btns">${mail('Contact me', 'btn')}<a class="btn o" href="#projects">See my projects</a></div>
 <div class="cols">
 <div id="projects"><h2>Projects</h2>${bracket()}<p><b>${F.name}</b>${F.line} ${liveCode(F)}</p>${P.map((p) => `<p><b>${p.name}</b>${p.line} ${liveCode(p)}</p>`).join('')}</div>
 <div id="cv"><h2>Experience</h2>${X.map((x) => `<p><b>${x.role}</b><span>${x.org}, ${x.when}</span></p>`).join('')}</div>

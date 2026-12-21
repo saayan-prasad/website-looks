@@ -18,7 +18,6 @@ const pt = (x, y, z) => iso(x, y, z).split(',');
 
 function room() {
   const wood = ['#d9a066', '#b97f48', '#c88e55'], white = ['#ffffff', '#e4e0f0', '#efebf7'];
-  const lab = (x, y, z, t) => { const [sx, sy] = pt(x, y, z); return `<g class="lab"><rect x="${sx - 4}" y="${sy - 18}" width="${t.length * 7.2 + 16}" height="22" rx="11" fill="#2b2140"/><text x="${+sx + 4}" y="${sy - 3}" fill="#fff" font-size="12" font-weight="700">${t}</text></g>`; };
   let s = '';
   // floor and walls
   s += quad([[0, 0, 0], [300, 0, 0], [300, 300, 0], [0, 300, 0]], '#f3e6d8');
@@ -33,18 +32,18 @@ function room() {
   let poster = quad([[170, 1, 118], [280, 1, 118], [280, 1, 200], [170, 1, 200]], '#2b2140');
   [[182, 186], [182, 160], [182, 145], [182, 135]].forEach(([x, z], i) => { poster += quad([[x, 1, z], [x + 28, 1, z], [x + 28, 1, z + 7], [x, 1, z + 7]], i === 0 ? '#f2c12e' : '#8f7bd6'); });
   poster += quad([[222, 1, 160], [252, 1, 160], [252, 1, 167], [222, 1, 167]], '#f2c12e') + quad([[256, 1, 150], [272, 1, 150], [272, 1, 157], [256, 1, 157]], '#e4572e');
-  s += a('#projects', `<g class="hot"><title>Cue Ball poster: projects</title>${poster}${lab(235, 1, 206, 'Cue Ball')}</g>`);
+  s += a('#cueball', `<g class="hot"><title>Cue Ball poster</title>${poster}</g>`);
   // trophy shelf on the back wall
   let tro = box(20, 2, 150, 110, 24, 5, wood);
   [['#cd7f32', 32], ['#c0c0c0', 66], ['#5aa9e6', 100]].forEach(([c, x]) => {
     tro += box(x, 8, 155, 16, 14, 5, ['#6b5a4a', '#584a3c', '#62513f']) + box(x + 3, 11, 160, 10, 8, 16, [c, c, c]);
     tro += quad([[x + 1, 19, 176], [x + 15, 19, 176], [x + 15, 19, 179], [x + 1, 19, 179]], c);
   });
-  s += a('#cv', `<g class="hot"><title>Trophies: awards and CV</title>${tro}${lab(70, 2, 190, 'Awards & CV')}</g>`);
+  s += a('#cv', `<g class="hot o-cv"><title>Trophies: awards and CV</title>${tro}</g>`);
   // bookshelf on the left wall: writing
   let bk = box(2, 60, 95, 34, 110, 5, wood);
   ['#e4572e', '#3a86ff', '#2a9d8f', '#f2c12e', '#8f7bd6', '#ef476f', '#264653'].forEach((c, i) => { bk += box(5, 64 + i * 15, 100, 26, 12, 26 + (i % 3) * 5, [c, c, c]); });
-  s += a('#writing', `<g class="hot"><title>Books: writing</title>${bk}${lab(10, 110, 150, 'Writing')}</g>`);
+  s += a('#writing', `<g class="hot o-wr"><title>Books: writing</title>${bk}</g>`);
   // desk with legs
   s += box(150, 12, 0, 8, 56, 62, wood) + box(262, 12, 0, 8, 56, 62, wood);
   s += box(140, 8, 62, 132, 66, 8, wood);
@@ -53,20 +52,24 @@ function room() {
   lap += quad([[176, 23, 73], [232, 23, 73], [232, 15, 112], [176, 15, 112]], '#3d3360');
   lap += quad([[181, 22, 77], [227, 22, 77], [227, 15.6, 108], [181, 15.6, 108]], '#7ee0c3');
   [[186, 100], [186, 94], [192, 88], [186, 82]].forEach(([x, z], i) => { lap += quad([[x, 19, z], [x + 20 + i * 6, 19, z], [x + 20 + i * 6, 19, z + 2.5], [x, 19, z + 2.5]], '#2b2140'); });
-  s += a('#projects', `<g class="hot"><title>Laptop: projects</title>${lap}${lab(205, 20, 122, 'Projects')}</g>`);
+  s += a('#projects', `<g class="hot o-pr"><title>Laptop: projects</title>${lap}</g>`);
   // mug
   s += box(244, 50, 70, 13, 13, 15, ['#7a2a1c', '#d33b2c', '#e04a3a']);
   // envelope: contact
   let env = box(148, 44, 70, 30, 20, 2, white) + `<polyline points="${[[148, 44, 72], [163, 54, 72], [178, 44, 72]].map((p) => iso(...p)).join(' ')}" fill="none" stroke="#8f7bd6" stroke-width="1.5"/>`;
-  s += mail(`<g class="hot"><title>Envelope: contact me</title>${env}${lab(150, 70, 80, 'Contact me')}</g>`);
+  s += mail(`<g class="hot o-me"><title>Envelope: contact me</title>${env}</g>`);
   // small pool table on the rug
   let pool = box(140, 175, 0, 8, 8, 30, ['#5b3a1e', '#4a2f18', '#56371c']) + box(242, 175, 0, 8, 8, 30, ['#5b3a1e', '#4a2f18', '#56371c']) +
     box(140, 245, 0, 8, 8, 30, ['#5b3a1e', '#4a2f18', '#56371c']) + box(242, 245, 0, 8, 8, 30, ['#5b3a1e', '#4a2f18', '#56371c']);
   pool += box(132, 168, 30, 126, 92, 9, ['#6b4423', '#5b3a1e', '#62401f']);
   pool += quad([[140, 176, 39.2], [250, 176, 39.2], [250, 252, 39.2], [140, 252, 39.2]], '#1d7a46');
   [[170, 200, '#f2c12e'], [200, 215, '#d33b2c'], [215, 196, '#1f4fb4'], [225, 230, '#151515'], [160, 235, '#fff']].forEach(([x, y, c]) => { const [sx, sy] = pt(x, y, 42); pool += `<circle cx="${sx}" cy="${sy}" r="4.5" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`; });
-  s += a('#projects', `<g class="hot"><title>Pool table: Cue Ball, the tournament tracker</title>${pool}${lab(195, 210, 70, 'Cue Ball')}</g>`);
-  return `<svg class="room" viewBox="-270 -240 540 560" role="img" aria-label="A drawing of my room. Click things in it to jump to that part of the page.">${s}</svg>`;
+  s += a('#cueball', `<g class="hot o-cb"><title>Pool table: Cue Ball, the tournament tracker</title>${pool}</g>`);
+  // Signs: drawn last so nothing covers them. Always visible, each pointing at its object.
+  const sign = (key, href, t, x, y, tx, ty) => { const w = t.length * 8.8 + 26; return a(href, `<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle class="ping" cx="${tx}" cy="${ty}" r="5"/><circle cx="${tx}" cy="${ty}" r="4.5"/><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15"/><text x="${x}" y="${y + 5.5}" text-anchor="middle">${t}</text>`, `sign s-${key}`, 'tabindex="-1" aria-hidden="true"'); };
+  s += sign('cv', '#cv', 'Awards + CV', 75, -184, 58, -142) + sign('wr', '#writing', 'Writing', -118, -126, -100, -84) + sign('pr', '#projects', 'Projects', 230, 30, 172, 20)
+    + sign('me', C.email.href, 'Contact me', 8, 6, 88, 36) + sign('cb', '#cueball', 'Cue Ball', -122, 116, -45, 160);
+  return `<svg class="room" viewBox="-270 -240 540 560" role="img" aria-label="A drawing of my room. It is a menu: click a sign or an object to jump to that part of the page.">${s}</svg>`;
 }
 
 export default [
@@ -126,7 +129,7 @@ addEventListener('mousemove',function(e){fl.style.left=e.clientX+'px';fl.style.t
 // ───────────────────────────── 60. Isometric room
 {
   slug: 'isometric-room', title: 'Isometric room', family: 'Themed',
-  note: 'From Bruno Simon’s explorable portfolio (an Awwwards site of the month), done flat instead of 3D: a drawing of a room where the laptop, trophies, books, pool table and envelope are the menu.',
+  note: 'From Bruno Simon’s explorable portfolio (an Awwwards site of the month), done flat instead of 3D: a drawing of a room that is the menu. Every object has a sign saying where it leads, and a line above the room says to click.',
   fonts: ['nunito'],
   css: `
 :root{--bg:#fff4ec;--ink:#2b2140;--mut:#6f6584;--ac:#8f5bd6}
@@ -137,10 +140,11 @@ body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans
 .hero h1{font-size:clamp(40px,5vw,62px);line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:0 0 14px}.hero h1 span{color:var(--ac)}
 .hero p{color:#4b4163;margin:0 0 10px}
 .btn{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:14px}.btn:hover{background:var(--ac)}
-.tip{font-size:14px;color:var(--mut);margin-top:16px;display:flex;gap:8px;align-items:center}.tip b{background:#fff;border-radius:8px;padding:1px 8px;box-shadow:0 2px 0 #e7d6cb}
 .room{width:100%;height:auto;font-family:Nunito,sans-serif;overflow:visible}
 .room .hot{cursor:pointer;transition:transform .2s}.room a:hover .hot,.room a:focus .hot{transform:translateY(-6px)}
-.room .lab{opacity:0;transition:opacity .2s;pointer-events:none}.room a:hover .lab,.room a:focus .lab{opacity:1}
+.sign{cursor:pointer}.sign rect{fill:#2b2140;transition:fill .2s}.sign text{fill:#fff;font-size:16px;font-weight:800}.sign line{stroke:#2b2140;stroke-width:2}.sign circle{fill:#fff;stroke:#2b2140;stroke-width:2}.sign .ping{fill:none;stroke:var(--ac);transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}@keyframes ping{to{transform:scale(3.4);opacity:0}}
+.sign:hover rect{fill:var(--ac)}${['cv', 'wr', 'pr', 'me', 'cb'].map((k) => `.room:has(.s-${k}:hover) .o-${k}{transform:translateY(-6px)}.room:has(.o-${k}:hover) .s-${k} rect,.room:has(a:focus-visible .o-${k}) .s-${k} rect{fill:var(--ac)}`).join('')}
+.how{text-align:center;margin:0 0 4px!important;font-weight:800;font-size:18px;color:var(--ink)!important}
 .room a:focus{outline:none}.room a:focus-visible polygon{stroke:#2b2140;stroke-width:.8}
 .w{max-width:1100px;margin:0 auto;padding:0 26px 120px}
 h2{font-size:32px;font-weight:900;margin:70px 0 20px;display:flex;align-items:center;gap:12px}h2 i{font-style:normal;font-size:14px;font-weight:800;color:var(--ac);background:#fff;border-radius:999px;padding:3px 12px}
@@ -149,11 +153,10 @@ h2{font-size:32px;font-weight:900;margin:70px 0 20px;display:flex;align-items:ce
 .c .art{height:100px;width:auto;margin-bottom:10px;--art-hi:#8f5bd6}.c b{font-size:19px}.c p{margin:4px 0 8px;color:#4b4163}.c a{color:var(--ac);font-weight:800;margin-right:12px}
 .r{display:flex;justify-content:space-between;gap:20px;padding:13px 18px;background:#fff;border-radius:14px;margin-bottom:8px}.r span{color:var(--mut);white-space:nowrap;font-weight:700}
 .foot{margin-top:40px;display:flex;gap:18px;flex-wrap:wrap;font-weight:700}.foot a{color:var(--ink)}
-@media (max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.r{flex-direction:column;gap:0}.room .lab{opacity:1}}`,
+@media (max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.r{flex-direction:column;gap:0}}`,
   body: () => `<div class="top"><span>${me.name}</span><nav>${navL()}</nav></div>
-<section class="hero"><div><h1>Come in, <span>look around</span>.</h1><p>${me.long}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}
-<p class="tip">Try the room: <b>laptop</b> <b>pool table</b> <b>trophies</b> <b>books</b> <b>envelope</b></p></div>${room()}</section>
-<div class="w"><h2 id="projects">Projects <i>the laptop and pool table</i></h2><div class="grid">${ALL.map((p) => `<div class="c">${artFor(p.key)}<b>${p.name}</b><p>${p.line}</p>${liveCode(p, '')}</div>`).join('')}</div>
+<section class="hero"><div><h1>Come in, <span>look around</span>.</h1><p>${me.long}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div><div><p class="how">This room is the menu. Click anything with a sign.</p>${room()}</div></section>
+<div class="w"><h2 id="projects">Projects <i>the laptop and pool table</i></h2><div class="grid">${ALL.map((p, i) => `<div class="c"${i ? '' : ' id="cueball"'}>${artFor(p.key)}<b>${p.name}</b><p>${p.line}</p>${liveCode(p, '')}</div>`).join('')}</div>
 <h2 id="cv">Awards and experience <i>the trophy shelf</i></h2>${cvRows().map(([y, t]) => `<div class="r"><div>${t}</div><span>${y}</span></div>`).join('')}
 <h2 id="writing">Writing <i>the bookshelf</i></h2>${W.map((w) => `<div class="r"><div>${w.title}</div><span>${w.date}</span></div>`).join('')}
 <p class="foot">${socials()}</p></div>`,
@@ -314,7 +317,7 @@ ${['github', 'linkedin', 'atcoder', 'codeforces'].map((k) => link(k, `<i style="
 // ───────────────────────────── 64. Classic landing page
 {
   slug: 'classic-landing', title: 'Classic landing page', family: 'Modern',
-  note: 'From Kevin Powell’s “Build and deploy your portfolio” course and the freeCodeCamp tutorials: the classic structure (intro with photo, “what I do” services, a portfolio grid, a contact band) and a hamburger menu on phones.',
+  note: 'From Kevin Powell’s “Build and deploy your portfolio” course and the freeCodeCamp tutorials: the classic structure (intro with photo, a portfolio grid, a contact band), with “One person, six hats” in place of the usual list of services.',
   fonts: ['young-serif', 'public-sans'],
   css: `
 :root{--dk:#1f2233;--ac:#ff8c42;--lt:#f5f4f0;--mut:#6b6e80}
@@ -335,7 +338,7 @@ header{background:var(--dk);color:#fff;position:sticky;top:0;z-index:4}
 h2{font:400 38px "Young Serif",serif;text-align:center;margin:0 0 6px}h2::after{content:"";display:block;width:60px;height:4px;background:var(--ac);margin:14px auto 0}
 .lede{text-align:center;color:var(--mut);margin:0 0 40px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.three div{background:#fff;padding:30px 26px;border-bottom:4px solid var(--ac)}.three h3{font:400 22px "Young Serif",serif;margin:12px 0 8px}.three p{margin:0;color:var(--mut)}
+.three div{background:#fff;padding:26px 24px;border-bottom:4px solid var(--ac)}.three h3{font:400 22px "Young Serif",serif;margin:12px 0 8px}.three p{margin:0;color:var(--mut)}
 .three svg{width:44px;height:44px}
 .btn{display:inline-block;background:var(--ac);color:var(--dk);text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:14px 26px;font-size:14px}.btn:hover{background:#fff}
 .port{padding:80px 24px}
@@ -357,10 +360,13 @@ footer{background:var(--dk);color:#fff;text-align:center;padding:30px 24px 90px}
     return `<header><div class="hd"><a class="logo" href="#top">saayan<span>.</span></a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="menu">${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}${mail('Contact')}</nav></div></header>
 <section class="intro" id="top"><div class="in"><div><h1>Hi, I am <strong>${me.name}</strong></h1><span class="sub">Math, physics and software</span><p>${me.long}</p></div>${photo('', true)}</div></section>
-<section class="svc"><div class="sw"><h2>What I do</h2><p class="lede">${me.looking}</p><div class="three">
-<div>${ic('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>')}<h3>Build software</h3><p>Web apps people use every week, with tests and security rules done properly.</p></div>
-<div>${ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>')}<h3>Solve hard problems</h3><p>Contest programming: ICPC regional bronze and an INOI silver medal.</p></div>
-<div>${ic('<path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5"/>')}<h3>Teach</h3><p>Tutoring math and physics, and preparing practice contests for others.</p></div></div>
+<section class="svc"><div class="sw"><h2>One person, six hats</h2><p class="lede">${me.looking}</p><div class="three">
+${[['<path d="M14 7l3-3 3 3-3 3M4 20l9-9M13 7l4 4"/>', 'Builder', 'Cue Ball, a tournament tracker a pool league uses every week, plus browser games.'],
+  ['<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>', 'Competitor', 'ICPC regional bronze, INOI silver and 5th place at MetaCTF.'],
+  ['<path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5"/>', 'Teacher', 'Math tutoring and physics problem solving at Carleton.'],
+  ['<path d="M4 5h16v14H4zM4 9h16M9 13h6"/>', 'Organizer', 'Team meetings, weekly practice contests and problem sets for ICPC.'],
+  ['<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/>', 'Student', 'Math and physics, with Highest Honors for a semester in Budapest.'],
+  ['<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>', 'Developer', 'Web apps for the college’s psychology experiments.']].map(([d, t, x]) => `<div>${ic(d)}<h3>${t}</h3><p>${x}</p></div>`).join('')}</div>
 <p style="text-align:center;margin-top:40px">${a('#projects', 'My work', 'btn')}</p></div></section>
 <section class="port" id="projects"><h2>My work</h2><p class="lede">Hover a project for details</p><div class="pg">${ALL.map((p, i) => `<div class="pi" style="--c:${['#e9e6ff', '#ffe7d6', '#dff3ea', '#e4eefb'][i]}">${artFor(p.key)}<div class="ov"><b>${p.name}</b><p>${p.line}</p><div>${liveCode(p, '')}</div></div></div>`).join('')}</div></section>
 <section class="cv" id="cv"><div class="sw"><h2>Experience</h2><p class="lede">Awards, jobs and school</p>${cvRows().map(([y, t]) => `<div class="r"><div>${t}</div><span>${y}</span></div>`).join('')}</div></section>

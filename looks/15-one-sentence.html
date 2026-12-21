@@ -21,17 +21,17 @@ body{margin:0}img,svg{max-width:100%}
 body{background:#efebe3;color:#191714;font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 .w{max-width:1180px;margin:0 auto;padding:34px 28px 110px}
 .top{display:flex;justify-content:space-between;font:500 13px/1 "IBM Plex Mono",monospace;color:#7a756b;gap:12px;flex-wrap:wrap}.top a{color:#7a756b}
-.big{font-size:clamp(34px,5.4vw,74px);line-height:1.12;letter-spacing:-.035em;font-weight:500;margin:12vh 0 12vh;max-width:1120px}
+.big{font-size:clamp(34px,5.4vw,74px);line-height:1.12;letter-spacing:-.035em;font-weight:500;margin:11vh 0 26px;max-width:1040px}
 .big a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--c,#ffcf33),var(--c,#ffcf33));background-size:100% .16em;background-position:0 88%;background-repeat:no-repeat;transition:background-size .25s}
 .big a:hover{background-size:100% 88%}
 .big .photo{display:inline-grid;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.16em;background:#d8d2c5;color:#a8a090;margin:0 .06em}.big .photo span{display:none}
-.big .dim{color:#8b857a}
+.sub{max-width:640px;font-size:20px;color:#4d483f;margin:0 0 22px}.btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:11vh}.btn{background:#191714;color:#efebe3;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px}.btn:hover{background:#4d483f}.btn.o{background:none;color:#191714;box-shadow:inset 0 0 0 1.5px #191714}.btn.o:hover{background:#e2dccf}
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1.5px solid #191714;padding-top:20px}
 .cols h2{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:#7a756b}
 .cols p{margin:0 0 12px;font-size:15.5px}.cols b{display:block;font-weight:600}.cols a{color:#191714}
 .cols span{color:#7a756b}
 .cols .art{max-width:220px;margin:4px 0 10px;--art-line:#191714;--art-box:#efebe3;--art-text:#191714;--art-hi:#191714}
-@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cols{grid-template-columns:1fr}.big{margin:8vh 0}}
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cols{grid-template-columns:1fr}.big{margin:8vh 0 22px}}
 
 .ky-p{position:fixed;left:50%;top:50px;transform:translateX(-50%);z-index:2147483002;display:none;width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#1b1b1a;border-radius:12px;padding:14px 16px;
  box-shadow:0 10px 36px rgba(0,0,0,.35);font:14px/1.4 system-ui,sans-serif;text-align:left;cursor:auto}.ky-p.on{display:block}
@@ -65,7 +65,9 @@ html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note,html.rv-hide .
 </head>
 <body>
 <div class="w"><div class="top"><span>Saayan Prasad</span><span><a href="#projects">Projects</a> · <a href="#writing">Writing</a> · <a href="#cv">CV</a></span></div>
-<p class="big">Hi, I’m Saayan <div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div>. I study math and physics at Carleton College, I won <a href="#cv" style="--c:#ffcf33">a few medals</a> in programming contests, and I built <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener" style="--c:#9fe0b8">Cue Ball</a>, the tracker my pool league uses every week. <span class="dim">I’m looking for a Summer 2027 internship, so</span> <a href="#TODO-FILL-email" data-todo="1" style="--c:#ffb3a7">say hello</a>.</p>
+<div class="big">Hi, I’m Saayan <div class="photo " data-todo="1" title="Photo still to come (TODO-FILL)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="currentColor" opacity=".55"/><path d="M18 92c4-20 17-30 32-30s28 10 32 30" fill="currentColor" opacity=".55"/></svg><span>photo</span></div>. I study math and physics, and I build <a href="#projects" style="--c:#9fe0b8">software people use</a>.</div>
+<p class="sub">I’m at Carleton College, class of 2028. My pool league runs on <a href="https://cueball-tuesdays.web.app" target="_blank" rel="noopener" style="color:inherit">a tournament tracker I wrote</a>, and I’ve won <a href="#cv" style="color:inherit">a few contest medals</a>. Looking for a Summer 2027 internship in software, quant or machine learning.</p>
+<div class="btns"><a href="#TODO-FILL-email" class="btn" data-todo="1">Contact me</a><a class="btn o" href="#projects">See my projects</a></div>
 <div class="cols">
 <div id="projects"><h2>Projects</h2><svg class="art " viewBox="0 0 330 150" role="img" aria-label="A small tournament bracket">
   <g fill="none" stroke="var(--art-line, currentColor)" stroke-width="1.4">
@@ -80,9 +82,9 @@ html.rv-embed .rv-bar,html.rv-hide .rv-bar,html.rv-embed .rv-note,html.rv-hide .
 </div></div>
 <div class="rv-toast" role="status" aria-live="polite"></div>
 <div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></div><div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim-style keys</strong><div class="ky-r"><i>h / l</i><span>previous / next look</span></div><div class="ky-r"><i>j / k</i><span>scroll down / up</span></div><div class="ky-r"><i>1 2 3 4</i><span>Projects, Writing, CV, Contact</span></div><div class="ky-r"><i>s</i><span>star the look</span></div><div class="ky-r"><i>n</i><span>write a note</span></div><div class="ky-r"><i>b</i><span>hide or show the bars</span></div><div class="ky-r"><i>Esc</i><span>back to the gallery</span></div><button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>
-<div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on 15 · One big sentence</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
-<nav class="rv-bar" data-n="15" data-jumps="[&quot;#projects&quot;,&quot;#writing&quot;,&quot;#cv&quot;,&quot;#contact&quot;]" aria-label="Choosing a look">
-<a class="rv-prev" href="14-timeline.html" title="Previous look (← or h)">←</a><b>15/69<span class="rv-t"> · One big sentence</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
+<div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on 15 · Big introduction</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
+<nav class="rv-bar" data-n="15" data-jumps="[&quot;#projects&quot;,&quot;#writing&quot;,&quot;#cv&quot;,&quot;#contact&quot;]" data-tier="{&quot;title&quot;:&quot;First tier&quot;,&quot;prev&quot;:&quot;14-timeline.html&quot;,&quot;next&quot;:&quot;16-profile.html&quot;}" aria-label="Choosing a look">
+<a class="rv-prev" href="14-timeline.html" title="Previous look (← or h)">←</a><b>15/69<span class="rv-t"> · Big introduction</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
 <a class="rv-g" href="../index.html#look-15" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="16-profile.html" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
 </nav>
 <script>
@@ -125,6 +127,8 @@ function move(dir,rep){var pg=document.scrollingElement||d,still=matchMedia('(pr
 if(d.classList.contains('rv-embed'))return;
 // Stars and notes: the same saved data the gallery uses. Always re-read before writing, so open tabs don't overwrite each other.
 var K='saayan-looks-v1',bar=document.querySelector('.rv-bar'),n=bar.getAttribute('data-n'),sb=bar.querySelector('.rv-star'),nb=bar.querySelector('.rv-nb'),box=document.querySelector('.rv-note'),ta=box.querySelector('textarea');
+// Opened from tiers.html: previous, next and Gallery stay with this look's tier.
+var T=JSON.parse(bar.getAttribute('data-tier')||'null');if(T&&/[?&]tier(&|$)/.test(location.search)){bar.querySelector('.rv-prev').href=T.prev+'?tier';bar.querySelector('.rv-next').href=T.next+'?tier';bar.querySelector('.rv-g').href='../tiers.html#look-'+n;var tt=document.createElement('span');tt.className='rv-t';tt.textContent=' · '+T.title;bar.querySelector('b').appendChild(tt)}
 function all(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
 function put(f){var s=all(),o=s[n]||{};f(o);s[n]=o;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){say('This browser would not save that.')}show()}
 function show(){var o=all()[n]||{};sb.textContent=o.star?'★':'☆';sb.classList.toggle('rv-on',!!o.star);sb.setAttribute('aria-pressed',!!o.star);nb.classList.toggle('rv-on',!!o.note);if(document.activeElement!==ta)ta.value=o.note||''}

@@ -113,38 +113,66 @@ function fromHash(){var m={'#projects':0,'#cv':4,'#writing':13}[location.hash];i
 // ───────────────────────────── 45. Book
 {
   slug: 'book', title: 'Book', family: 'Editorial',
-  note: 'An open book: the title page on the left, the contents on the right. The chapters follow as pages.',
+  note: 'A flipbook: click the cover to open it, then click a page (or the arrows) to turn it. The menu flips straight to a chapter. On a phone, the pages are stacked to scroll.',
   fonts: ['young-serif', 'literata'],
   css: `
-body{background:#5b4636;background-image:radial-gradient(circle at 50% 0,#7a5f49,#4a382b);color:#2a241d;font:18px/1.7 Literata,Georgia,serif;padding:40px 16px 120px}
-.spread{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:6px;overflow:hidden}
-.pg{background:#fbf6ea;padding:60px 56px;min-height:640px;position:relative}
-.pg.l{background:linear-gradient(90deg,#fbf6ea 85%,#e9e0cc);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.pg.r{background:linear-gradient(90deg,#e6dcc6,#fbf6ea 12%)}
-.pg .photo{width:150px;height:190px;background:#efe7d4;color:#cdbf9f;border:1px solid #d8ccb0;margin:0 auto 30px}
-.pg.l small{font-variant:small-caps;letter-spacing:.18em;color:#8a7b62}.pg.l h1{font:400 clamp(40px,4.6vw,58px)/1.05 "Young Serif",serif;margin:12px 0 14px}
-.orn{color:#a0794a;font-size:22px;margin:10px 0}.pg.l p{max-width:360px;margin:0 auto 6px;font-style:italic;color:#5c5243}
-.pg.r h2{font:400 30px/1 "Young Serif";margin:0 0 30px;text-align:center}
-.toc a{display:flex;align-items:baseline;gap:8px;color:#2a241d;text-decoration:none;padding:9px 0;font-size:19px}
-.toc a .d{flex:1;border-bottom:2px dotted #c7b99c;transform:translateY(-5px)}.toc a:hover{color:#8c3b1e}.toc a .n{font-variant:small-caps;color:#8a7b62;min-width:70px}
-.pn{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:14px;color:#8a7b62}
-.ch{max-width:720px;margin:60px auto 0;background:#fbf6ea;padding:66px 70px 70px;box-shadow:0 20px 40px rgba(0,0,0,.35);border-radius:4px;position:relative}
-.ch .k{font-variant:small-caps;letter-spacing:.18em;color:#8a7b62;text-align:center;display:block}.ch h2{font:400 38px/1.1 "Young Serif";text-align:center;margin:8px 0 30px}
-.ch p{margin:0 0 14px;text-align:justify;hyphens:auto}.ch>p:first-of-type::first-letter{float:left;font:400 66px/.8 "Young Serif";padding:8px 10px 0 0;color:#8c3b1e}
-.ch a{color:#8c3b1e}.ch .art{max-width:420px;margin:22px auto;--art-line:#7a6a50;--art-box:#fbf6ea;--art-text:#2a241d;--art-hi:#8c3b1e}
-.ch figcaption{text-align:center;font-style:italic;font-size:15px;color:#7a6a50;margin-top:-8px}
-.ch .r{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #e6dcc6}.ch .r span{color:#8a7b62;white-space:nowrap;font-size:16px}
-.btn{display:inline-block;margin-top:18px;background:#2a241d;color:#fbf6ea;text-decoration:none;padding:12px 20px;font-variant:small-caps;letter-spacing:.12em}.btn:hover{background:#8c3b1e}
-@media (max-width:820px){.spread{grid-template-columns:1fr}.pg{padding:40px 28px;min-height:0}.pg.l{background:#fbf6ea}.ch{padding:40px 26px;margin-top:30px}.ch .r{flex-direction:column;gap:0}}`,
-  body: () => `<div class="spread"><div class="pg l">${photo()}<small>The collected works of</small><h1>${me.name}</h1><div class="orn">❦</div><p>${me.short}</p>${mail('Contact the author', 'btn')}<span class="pn">i</span></div>
-<div class="pg r"><h2>Contents</h2><nav class="toc"><a href="#projects"><span class="n">Chapter I</span>Things I built<span class="d"></span>1</a><a href="#cv"><span class="n">Chapter II</span>Contests and work<span class="d"></span>2</a><a href="#writing"><span class="n">Chapter III</span>Writing<span class="d"></span>3</a>${a(C.email.href, '<span class="n">Afterword</span>Contact<span class="d"></span>4')}</nav>
-<p style="margin-top:36px;font-style:italic;color:#5c5243">${me.looking}</p><span class="pn">ii</span></div></div>
-<article class="ch" id="projects"><span class="k">Chapter I</span><h2>Things I built</h2><p>${F.why} So I built ${a(F.live, F.name)}: ${F.line.charAt(0).toLowerCase() + F.line.slice(1)}</p>
-<figure>${bracket()}<figcaption>A bracket from Cue Ball, with invented names.</figcaption></figure>
-<p>${F.points.slice(0, 2).join('. ')}. The code is ${a(F.code, 'on GitHub')}.</p><p>Before that came ${a(P[0].live, 'Othello')} and ${a(P[1].live, 'Minesweeper')}, both played in the browser and both tested, and ${a(P[2].code, 'my library of contest solutions')}.</p><span class="pn">1</span></article>
-<article class="ch" id="cv"><span class="k">Chapter II</span><h2>Contests and work</h2>${cvRows().map(([y, t]) => `<div class="r"><span style="color:inherit;white-space:normal;font-size:inherit">${t}</span><span>${y}</span></div>`).join('')}<span class="pn">2</span></article>
-<article class="ch" id="writing"><span class="k">Chapter III</span><h2>Writing</h2><p style="text-align:center;font-style:italic">${C.writingNote}</p>${W.map((w) => `<div class="r"><span style="color:inherit;white-space:normal;font-size:inherit">${w.title}</span><span>${w.date}</span></div>`).join('')}<span class="pn">3</span></article>
-<article class="ch"><span class="k">Afterword</span><h2>Contact</h2><p style="text-align:center">${me.looking}</p><p style="text-align:center">${mail('Email me', 'btn')}</p><p style="text-align:center">${socials('', ' · ')}</p><span class="pn">4</span></article>`,
+body{background:#5b4636;background-image:radial-gradient(circle at 50% 0,#7a5f49,#4a382b);color:#2a241d;font:17px/1.6 Literata,Georgia,serif;padding:56px 16px 120px;overflow-x:hidden}
+.nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:0 0 26px}.nav a{color:#f3e8d3;text-underline-offset:4px}
+.book{max-width:560px;margin:0 auto}
+.pg{background:#fbf6ea;padding:44px 46px 54px;margin-bottom:22px;box-shadow:0 14px 30px rgba(0,0,0,.35);border-radius:4px;position:relative}
+.pg.cov{background:#7c2f1b linear-gradient(100deg,rgba(0,0,0,.28),transparent 9%);color:#f6e6c8;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:460px}
+.cov h1{font:400 clamp(42px,5vw,60px)/1.05 "Young Serif",serif;margin:14px 0}.cov .fr{border:2px solid #d9b36c;border-radius:4px;padding:48px 30px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}.cov .op{margin-top:34px;font-style:italic}
+.mid{text-align:center}.pg .photo{width:130px;height:160px;background:#efe7d4;color:#cdbf9f;border:1px solid #d8ccb0;margin:0 auto 22px}
+.k{display:block;text-align:center;font-variant:small-caps;letter-spacing:.16em;color:#7d6e55}.pg h2{font:400 31px/1.15 "Young Serif",serif;text-align:center;margin:4px 0 20px}.pg h3{font:400 20px/1.2 "Young Serif",serif;margin:0 0 2px}
+.pg p{margin:0 0 12px}.pg:not(.cov) a{color:#8c3b1e}
+.toc a{display:flex;align-items:baseline;gap:8px;color:#2a241d!important;text-decoration:none;padding:10px 0;font-size:18px}.toc a:hover{color:#8c3b1e!important}.toc i{flex:1;border-bottom:2px dotted #c7b99c;transform:translateY(-5px)}
+.pg .art{max-width:330px;margin:14px auto;--art-line:#7a6a50;--art-box:#fbf6ea;--art-text:#2a241d;--art-hi:#8c3b1e}
+.r{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #e6dcc6;line-height:1.4}.r span{color:#7d6e55;white-space:nowrap;font-size:15.5px}.r small{display:block;color:#7d6e55;font-size:14.5px}
+.pn{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:#7d6e55}
+.btn{display:inline-block;margin-top:10px;background:#2a241d;color:#fbf6ea!important;text-decoration:none;padding:11px 20px}.btn:hover{background:#8c3b1e}
+.turn{display:none}
+.flip .book{position:relative;width:min(1100px,calc(100vw - 130px));height:clamp(480px,calc(100vh - 210px),660px);max-width:none;transition:transform .8s;outline-offset:14px}.flip .book:focus-visible{outline:2px solid #f3e8d3}
+.flip .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;transform:perspective(2400px) rotateY(0deg);z-index:var(--z);transition:transform .85s cubic-bezier(.4,.1,.3,1) var(--d,0s),z-index 0s linear calc(.4s + var(--d,0s))}
+.flip .leaf.t{transform:perspective(2400px) rotateY(-180deg)}
+.flip .pg{position:absolute;inset:0;margin:0;overflow:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.35);scrollbar-width:thin}
+.flip .pg:not(.cov){display:flex;flex-direction:column}.flip .pg>*{flex-shrink:0}.flip .pg>.btn{align-self:center}.flip .pg .art{width:100%}.flip .pn{position:static;margin-top:auto;padding-top:14px}.flip .pg:not(.cov){padding-bottom:18px}
+.flip .pg:nth-child(1){border-radius:2px 8px 8px 2px}.flip .pg:nth-child(1):not(.cov){background:linear-gradient(90deg,#e6dcc6,#fbf6ea 9%)}
+.flip .pg:nth-child(2){transform:rotateY(180deg);border-radius:8px 2px 2px 8px}.flip .pg:nth-child(2):not(.cov){background:linear-gradient(270deg,#e6dcc6,#fbf6ea 9%)}
+.flip .book.shut{transform:translateX(-25%)}.flip .book.end{transform:translateX(25%)}
+.flip .turn{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px;color:#f3e8d3}.turn button{font:inherit;color:#f3e8d3;background:rgba(0,0,0,.22);border:1px solid rgba(243,232,211,.5);border-radius:99px;padding:8px 18px;cursor:pointer}.turn button:hover{background:rgba(0,0,0,.4)}.turn button:disabled{opacity:.35;cursor:default}.turn span{min-width:130px;text-align:center}
+@media (max-width:600px){.pg{padding:32px 24px 50px}}`,
+  body: () => {
+    const row = (y, t, d) => `<div class="r"><div>${t}${d ? `<small>${d}</small>` : ''}</div><span>${y}</span></div>`;
+    const ch = (k, t) => `<span class="k">${k}</span><h2>${t}</h2>`;
+    const pages = [
+      ['', 'cov', `<div class="fr"><span class="k" style="color:#e8cf9d">The collected works of</span><h1>${me.name}</h1><div>Math · Physics · Software</div><div class="op">Open the book →</div></div>`],
+      ['about', 'mid', `${photo()}<h2>Hi, I’m ${me.first}.</h2><p>${me.long}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}`],
+      ['', '', `${ch('', 'Contents')}<nav class="toc"><a href="#projects">Things I built<i></i>3</a><a href="#cv">Contests, study and work<i></i>5</a><a href="#writing">Writing<i></i>7</a><a href="#contact">Contact<i></i>8</a></nav>`],
+      ['projects', '', `${ch('Chapter I', F.name)}<p>${F.line}</p>${bracket()}<p>${F.why}</p><p>${liveCode(F)}</p>`],
+      ['', '', `${ch('Chapter I, continued', 'Also by the author')}${P.map((p) => `<h3>${p.name}</h3><p>${p.line} ${liveCode(p)}</p>`).join('')}`],
+      ['cv', '', `${ch('Chapter II', 'Contests and study')}${A.map((x) => row(x.year, x.what, x.detail)).join('')}${E.map((x) => row(x.when, x.what)).join('')}`],
+      ['', '', `${ch('Chapter II, continued', 'Work and teaching')}${X.map((x) => row(x.when, x.role, x.org)).join('')}`],
+      ['writing', '', `${ch('Chapter III', 'Writing')}<p style="text-align:center"><i>${C.writingNote}</i></p>${W.map((w) => `<h3>${w.title}</h3><p>${w.blurb}</p>`).join('')}`],
+      ['contact', 'mid', `${ch('Afterword', 'Let’s talk')}<p>${me.looking}</p><p>${mail('Email me', 'btn')}</p><p>${socials('', ' · ')}</p>`],
+      ['', 'cov', `<div class="fr"><div style="font-size:26px">The end, for now.</div><div class="op">Thanks for reading.</div></div>`],
+    ];
+    const pg = ([id, cls, html], i) => `<section class="pg${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''} data-p="${i}">${html}${cls === 'cov' ? '' : `<span class="pn">${i}</span>`}</section>`;
+    let leaves = ''; for (let i = 0; i < pages.length; i += 2) leaves += `<div class="leaf">${pg(pages[i], i)}${pg(pages[i + 1], i + 1)}</div>`;
+    return `<nav class="nav"><a href="#about">About</a>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}<a href="#contact">Contact</a></nav>
+<div class="book shut" tabindex="0" aria-label="A book. Click a page to turn it.">${leaves}</div>
+<div class="turn"><button class="pv">← Back</button><span role="status"></span><button class="nx">Next →</button></div>`;
+  },
+  js: `var H=document.documentElement,bk=document.querySelector('.book'),V=[].slice.call(bk.querySelectorAll('.leaf')),G=[].slice.call(bk.querySelectorAll('.pg')),pv=document.querySelector('.pv'),nx=document.querySelector('.nx'),lab=document.querySelector('.turn span'),k=0,wide=matchMedia('(min-width:900px)');
+function draw(was){var flip=H.classList.contains('flip'),n=0;V.forEach(function(v,i){v.classList.toggle('t',i<k);v.style.setProperty('--z',i<k?i+1:V.length-i);var moved=was!==undefined&&(i<k)!==(i<was);v.style.setProperty('--d',moved?(k>was?i-was:was-1-i)*.09+'s':'0s')});
+G.forEach(function(g,p){g.inert=flip&&p!==2*k-1&&p!==2*k});bk.classList.toggle('shut',k===0);bk.classList.toggle('end',k===V.length);pv.disabled=k===0;nx.disabled=k===V.length;lab.textContent=k===0?'Cover':k===V.length?'Back cover':'Pages '+(2*k-1)+'–'+2*k}
+function go(n){var was=k;k=Math.max(0,Math.min(V.length,n));draw(was)}
+function to(id){var g=document.getElementById(id);if(g&&g.dataset.p)go(Math.ceil(+g.dataset.p/2))}
+function mode(){H.classList.toggle('flip',wide.matches);draw()}mode();if(wide.addEventListener)wide.addEventListener('change',mode);
+pv.onclick=function(){go(k-1)};nx.onclick=function(){go(k+1)};
+bk.addEventListener('click',function(e){if(!H.classList.contains('flip')||e.target.closest('a,[data-todo]')||String(getSelection()))return;var g=e.target.closest('.pg');if(g)go(+g.dataset.p%2?k-1:k+1)});
+document.addEventListener('click',function(e){var l=e.target.closest('a[href^="#"]');if(!l||!H.classList.contains('flip')||l.hasAttribute('data-todo')||l.closest('.rv-bar'))return;var id=l.getAttribute('href').slice(1);if(!document.getElementById(id))return;e.preventDefault();history.replaceState(null,'','#'+id);to(id)});
+addEventListener('hashchange',function(){to(location.hash.slice(1))});if(location.hash)to(location.hash.slice(1));
+addEventListener('keydown',function(e){if(document.activeElement!==bk||!H.classList.contains('flip')||e.altKey||e.metaKey||e.ctrlKey)return;var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();go(k+d)}},true);`,
 },
 
 // ───────────────────────────── 46. Departures board

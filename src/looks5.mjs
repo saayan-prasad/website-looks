@@ -219,40 +219,40 @@ ol.sn>li::before{content:counter(s);position:absolute;left:0;top:0;font:700 22px
 // ───────────────────────────── 30. Chalkboard
 {
   slug: 'chalkboard', title: 'Chalkboard', family: 'Handmade',
-  note: 'A classroom chalkboard: chalk lettering, a few equations in the margins and a wooden ledge at the bottom.',
+  note: 'A classroom chalkboard with a thin wooden frame: chalk headings, plain rows and plenty of space, with one equation in the corner.',
   fonts: ['cabin-sketch', 'patrick-hand'],
   css: `
 :root{--board:#2f3f39;--chalk:#f2f0e6;--y:#f6e08a;--pk:#f4a9b8;--bl:#a9d3f4}
-body{background:#2a1f16;color:var(--chalk);font:21px/1.55 "Patrick Hand",cursive}
-.board{position:relative;max-width:1160px;margin:22px auto 0;background:var(--board);border:18px solid #6b4a2e;border-radius:6px;box-shadow:inset 0 0 120px rgba(0,0,0,.45),0 20px 40px rgba(0,0,0,.5);padding:46px 56px 70px;overflow:hidden}
-.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:#2a1f16;color:var(--chalk);font:20px/1.5 "Patrick Hand",cursive;padding:22px 14px 0}
+.board{position:relative;max-width:1060px;margin:0 auto;background:var(--board);border:10px solid #6b4a2e;border-radius:8px;box-shadow:inset 0 0 120px rgba(0,0,0,.45),0 20px 40px rgba(0,0,0,.5);padding:34px 60px 64px;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .eq{position:absolute;font:400 22px/1.2 "Cabin Sketch",cursive;color:rgba(242,240,230,.28);white-space:nowrap}
-h1,h2,h3{font-family:"Cabin Sketch",cursive;font-weight:700;margin:0}
+h1,h2{font-family:"Cabin Sketch",cursive;font-weight:700;margin:0}h3{font-weight:400;margin:0;line-height:1.2}p{margin:0 0 12px}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}.top nav{display:flex;gap:22px}.top a{color:var(--chalk)}
-h1{font-size:clamp(50px,7.6vw,96px);line-height:1;margin:40px 0 14px;position:relative}
+h1{font-size:clamp(46px,6.4vw,78px);line-height:1;margin:40px 0 14px;position:relative}
 .u{display:inline-block;border-bottom:3px solid var(--y);border-radius:0 0 50% 50%/0 0 8px 8px}
-.intro{display:grid;grid-template-columns:1fr 210px;gap:40px;align-items:start;position:relative}
-.intro .photo{aspect-ratio:1;border:3px dashed rgba(242,240,230,.7);border-radius:50%;color:rgba(242,240,230,.4);background:transparent}
-.btn{display:inline-block;margin-top:14px;color:var(--y);font:700 28px/1 "Cabin Sketch",cursive;text-decoration:none;border:3px solid var(--y);border-radius:12px 20px 14px 22px;padding:10px 20px}.btn:hover{background:rgba(246,224,138,.12)}
-h2{font-size:46px;color:var(--y);margin:64px 0 18px;position:relative}
+.intro{margin-top:26px;display:grid;grid-template-columns:1fr 200px;gap:40px;align-items:start;position:relative}
+.intro .photo{aspect-ratio:1;border:2px solid rgba(242,240,230,.5);border-radius:50%;color:rgba(242,240,230,.4);background:transparent}
+.btn{display:inline-block;margin-top:14px;color:var(--y);font-size:22px;line-height:1;text-decoration:none;border:2px solid var(--y);border-radius:10px;padding:12px 20px}.btn:hover{background:rgba(246,224,138,.12)}
+h2{font-size:38px;color:var(--y);margin:60px 0 18px;padding-top:26px;border-top:1px solid rgba(242,240,230,.2);position:relative}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;position:relative}
-.feat h3,.pr h3{font-size:34px;color:var(--pk)}.feat .art{--art-line:#f2f0e6;--art-box:transparent;--art-text:#f2f0e6;--art-hi:#f4a9b8}
-.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px;position:relative}.pr h3{font-size:28px;color:var(--bl)}.pr p{margin:6px 0}
+.feat h3,.pr h3{font-size:30px;color:var(--pk)}.feat .art{--art-line:#f2f0e6;--art-box:transparent;--art-text:#f2f0e6;--art-hi:#f4a9b8}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px;position:relative}.pr h3{font-size:25px;color:var(--bl)}.pr p{margin:6px 0}
 .pr .art{width:70px;margin-bottom:8px;opacity:.9;--art-board:transparent;--art-dark:#f2f0e6;--art-light:transparent;--art-grid:rgba(242,240,230,.55);--art-cover:rgba(242,240,230,.18);--art-open:transparent;--art-line:#f2f0e6;--art-hi:#f4a9b8}
 a{color:var(--bl)}
-ul{list-style:none;padding:0;margin:0;position:relative}ul li{padding-left:30px;position:relative;margin:8px 0}ul li::before{content:"→";position:absolute;left:0;color:var(--y)}
-ul li span{color:rgba(242,240,230,.65)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative}
-.ledge{max-width:1196px;margin:0 auto 110px;height:26px;background:linear-gradient(#8a623f,#5a3d24);border-radius:0 0 8px 8px;position:relative}
-.ledge i{position:absolute;top:-8px;height:10px;border-radius:3px}
-@media (max-width:820px){.board{padding:30px 22px 50px;border-width:12px}.eq{display:none}.intro,.feat,.pr,.two{grid-template-columns:1fr}.intro .photo{max-width:170px}}`,
-  body: () => `<div class="board"><span class="eq" style="right:4%;top:6%">e<sup>iπ</sup> + 1 = 0</span><span class="eq" style="right:9%;top:40%">Σ 1/n² = π²/6</span><span class="eq" style="left:46%;top:82%">F = ma</span><span class="eq" style="right:3%;top:70%">∇·E = ρ/ε₀</span>
+ul{list-style:none;padding:0;margin:0;position:relative}ul li{display:flex;justify-content:space-between;gap:20px;padding:7px 0}ul li span{color:rgba(242,240,230,.72);white-space:nowrap}
+.soc{display:flex;gap:24px;flex-wrap:wrap;align-items:center;position:relative}.soc .btn{margin:0}
+.ledge{max-width:1080px;margin:0 auto 110px;height:14px;background:linear-gradient(#8a623f,#5a3d24);border-radius:0 0 6px 6px;position:relative}
+.ledge i{position:absolute;top:-6px;height:7px;border-radius:3px}
+@media (max-width:820px){.board{padding:26px 20px 44px;border-width:8px}ul li{flex-direction:column;gap:0}.eq{display:none}.intro,.feat,.pr{grid-template-columns:1fr}.intro .photo{max-width:170px}}`,
+  body: () => `<div class="board"><span class="eq" style="right:5%;top:92px">e<sup>iπ</sup> + 1 = 0</span>
 <div class="top"><span>${me.name}</span><nav>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</nav></div>
 <div class="intro"><div><h1>Hi, I’m <span class="u">${me.first}</span>.</h1><p>${me.long}</p><p>${me.looking}</p>${mail('Contact me!', 'btn')}</div>${photo()}</div>
-<h2 id="projects">Today’s lesson: things I built</h2><div class="feat"><div><h3>${F.name}</h3><p>${F.line}</p><p>${F.why}</p><p>${liveCode(F)}</p></div>${bracket()}</div>
+<h2 id="projects">Things I built</h2><div class="feat"><div><h3>${F.name}</h3><p>${F.line}</p><p>${F.why}</p><p>${liveCode(F)}</p></div>${bracket()}</div>
 <div class="pr">${P.map((p) => `<div>${artFor(p.key)}<h3>${p.name}</h3><p>${p.line}</p><p>${liveCode(p)}</p></div>`).join('')}</div>
-<div class="two"><div><h2 id="cv">Homework I’ve done</h2><ul>${A.map((x) => `<li>${x.what} <span>(${x.year})</span></li>`).join('')}${X.map((x) => `<li>${x.role} <span>(${x.when})</span></li>`).join('')}${E.map((x) => `<li>${x.what} <span>(${x.when})</span></li>`).join('')}</ul></div>
-<div><h2 id="writing">Reading list</h2><ul>${W.map((w) => `<li>${w.title} <span>(${w.date})</span></li>`).join('')}</ul><h2>Office hours</h2><ul><li>${mail('Email me')}</li>${['github', 'linkedin', 'atcoder', 'codeforces'].map((k) => `<li>${link(k)}</li>`).join('')}</ul></div></div></div>
-<div class="ledge"><i style="left:12%;width:60px;background:#f2f0e6"></i><i style="left:20%;width:46px;background:#f4a9b8"></i><i style="left:72%;width:90px;height:18px;top:-16px;background:#c9b18c;border-radius:4px"></i></div>`,
+<h2 id="cv">Contests, work and study</h2><ul>${A.map((x) => `<li>${x.what} <span>${x.year}</span></li>`).join('')}${X.map((x) => `<li>${x.role} <span>${x.when}</span></li>`).join('')}${E.map((x) => `<li>${x.what} <span>${x.when}</span></li>`).join('')}</ul>
+<h2 id="writing">Writing</h2><ul>${W.map((w) => `<li>${w.title} <span>${w.date}</span></li>`).join('')}</ul>
+<h2>Say hello</h2><div class="soc">${mail('Email me', 'btn')}${socials()}</div></div>
+<div class="ledge"><i style="left:12%;width:46px;background:#f2f0e6"></i><i style="left:18%;width:34px;background:#f4a9b8"></i></div>`,
 },
 ];

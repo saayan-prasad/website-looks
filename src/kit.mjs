@@ -161,6 +161,8 @@ function move(dir,rep){var pg=document.scrollingElement||d,still=matchMedia('(pr
 if(d.classList.contains('rv-embed'))return;
 // Stars and notes: the same saved data the gallery uses. Always re-read before writing, so open tabs don't overwrite each other.
 var K='saayan-looks-v1',bar=document.querySelector('.rv-bar'),n=bar.getAttribute('data-n'),sb=bar.querySelector('.rv-star'),nb=bar.querySelector('.rv-nb'),box=document.querySelector('.rv-note'),ta=box.querySelector('textarea');
+// Opened from tiers.html: previous, next and Gallery stay with this look's tier.
+var T=JSON.parse(bar.getAttribute('data-tier')||'null');if(T&&/[?&]tier(&|$)/.test(location.search)){bar.querySelector('.rv-prev').href=T.prev+'?tier';bar.querySelector('.rv-next').href=T.next+'?tier';bar.querySelector('.rv-g').href='../tiers.html#look-'+n;var tt=document.createElement('span');tt.className='rv-t';tt.textContent=' · '+T.title;bar.querySelector('b').appendChild(tt)}
 function all(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
 function put(f){var s=all(),o=s[n]||{};f(o);s[n]=o;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){say('This browser would not save that.')}show()}
 function show(){var o=all()[n]||{};sb.textContent=o.star?'★':'☆';sb.classList.toggle('rv-on',!!o.star);sb.setAttribute('aria-pressed',!!o.star);nb.classList.toggle('rv-on',!!o.note);if(document.activeElement!==ta)ta.value=o.note||''}
@@ -171,7 +173,7 @@ ta.addEventListener('input',function(){put(function(o){o.note=ta.value})});
 ta.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')panel(false)});
 addEventListener('storage',show);addEventListener('pageshow',show);show();})();`;
 
-export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en' }) {
+export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en', tier = null }) {
   const fontLinks = fonts.map((f) => `<link rel="stylesheet" href="fonts/${f}.css">`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${lang}"${htmlClass ? ` class="${htmlClass}"` : ''}>
@@ -200,7 +202,7 @@ ${body}
 <div class="rv-toast" role="status" aria-live="polite"></div>
 <div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></div>${KEYS_HTML}
 <div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on ${String(n).padStart(2, '0')} · ${esc(title)}</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
-<nav class="rv-bar" data-n="${n}" data-jumps="${esc(JSON.stringify(JUMPS.map((x) => x.href)))}" aria-label="Choosing a look">
+<nav class="rv-bar" data-n="${n}" data-jumps="${esc(JSON.stringify(JUMPS.map((x) => x.href)))}"${tier ? ` data-tier="${esc(JSON.stringify(tier))}"` : ''} aria-label="Choosing a look">
 <a class="rv-prev" href="${prev}" title="Previous look (← or h)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
 <a class="rv-g" href="../index.html#look-${n}" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="${next}" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
 </nav>

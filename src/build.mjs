@@ -2,6 +2,7 @@
 // Run from the website-looks folder: node src/build.mjs
 import { readdirSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
 import { page, esc, KEYS_CSS, KEYS_HTML, KEYS_JS } from './kit.mjs';
+import tiers from './tiers.mjs';
 
 const here = new URL('.', import.meta.url).pathname;
 const root = new URL('..', import.meta.url).pathname;
@@ -22,9 +23,19 @@ const privateList = here + 'private-words.mjs'; // git-ignored, so the list itse
 const FORBIDDEN = existsSync(privateList) ? (await import(privateList)).default : [];
 if (!FORBIDDEN.length) console.warn('WARNING: src/private-words.mjs is missing, so private words were NOT checked.');
 
+// Every look must be in exactly one tier. Inside a look opened from tiers.html (?tier), h and l stay within its tier.
+const tierOf = looks.map((L) => tiers.filter((t) => t.slugs.includes(L.slug)));
+tierOf.forEach((t, i) => { if (t.length !== 1) problems.push(`${looks[i].slug} is in ${t.length} tiers`); });
+for (const t of tiers) for (const s of t.slugs) if (!looks.some((L) => L.slug === s)) problems.push(`tier ${t.id}: no look called ${s}`);
+const tierInfo = (i) => {
+  const t = tierOf[i][0]; if (!t) return null;
+  const all = looks.map((_, j) => j).filter((j) => tierOf[j][0] === t), k = all.indexOf(i);
+  return { title: t.title, prev: file(all[(k - 1 + all.length) % all.length]), next: file(all[(k + 1) % all.length]) };
+};
+
 looks.forEach((L, i) => {
   const html = page({ n: i + 1, slug: L.slug, title: L.title, fonts: L.fonts, css: L.css, body: L.body(), js: L.js,
-    prev: file((i - 1 + total) % total), next: file((i + 1) % total), total, htmlClass: L.htmlClass });
+    prev: file((i - 1 + total) % total), next: file((i + 1) % total), total, htmlClass: L.htmlClass, tier: tierInfo(i) });
   writeFileSync(out + file(i), html);
   const tag = `${file(i)}:`;
   for (const re of FORBIDDEN) { const m = html.match(re); if (m) problems.push(`${tag} forbidden "${m[0]}"`); }
@@ -42,14 +53,15 @@ looks.forEach((L, i) => {
 });
 
 // ───── Gallery
-const cards = looks.map((L, i) => `<article class="card" id="look-${i + 1}" data-n="${i + 1}" data-family="${esc(L.family)}">
-<div class="shot"><iframe src="looks/${file(i)}" loading="lazy" tabindex="-1" title="${esc(L.title)}"></iframe><a class="cover" href="looks/${file(i)}" aria-label="Open ${esc(L.title)}"></a></div>
-<div class="meta"><div class="ttl"><span class="num">${String(i + 1).padStart(2, '0')}</span><a href="looks/${file(i)}">${esc(L.title)}</a><span class="fam">${esc(L.family)}</span>
-<button class="star" aria-pressed="false" title="Star this look">☆</button></div><p>${esc(L.note)}</p><textarea placeholder="Notes: what you like or don’t…" rows="2"></textarea></div></article>`).join('\n');
+const card = (i, q = '') => { const L = looks[i]; return `<article class="card" id="look-${i + 1}" data-n="${i + 1}" data-family="${esc(L.family)}">
+<div class="shot"><iframe src="looks/${file(i)}" loading="lazy" tabindex="-1" title="${esc(L.title)}"></iframe><a class="cover" href="looks/${file(i)}${q}" aria-label="Open ${esc(L.title)}"></a></div>
+<div class="meta"><div class="ttl"><span class="num">${String(i + 1).padStart(2, '0')}</span><a href="looks/${file(i)}${q}">${esc(L.title)}</a><span class="fam">${esc(L.family)}</span>
+<button class="star" aria-pressed="false" title="Star this look">☆</button></div><p>${esc(L.note)}</p><textarea placeholder="Notes: what you like or don’t…" rows="2"></textarea></div></article>`; };
 
-writeFileSync(root + 'index.html', `<!DOCTYPE html>
+// tabs is only for tiers.html: extra CSS, tab buttons, the grouped galleries and the script that switches them.
+const gallery = ({ title, heading, help = '', main, css = '', tabs = '', js = '' }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${total} looks for Saayan’s site</title>
+<title>${title}</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f3f1;color:#1b1b1a;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:5;background:rgba(243,243,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dcdcd8;padding:14px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -75,13 +87,13 @@ body.only .card:not(.starred){display:none}
 ${KEYS_CSS}
 .ky-p{top:70px}.ky-o.ky-off{text-decoration:line-through;opacity:.65}.card{scroll-margin-top:90px}
 #out.on{display:block}#out textarea{height:200px}
-</style></head><body>
-<header><h1>${total} looks <small>· same content, different design</small></h1>
-<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></header>${KEYS_HTML}
-<p class="help">Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, the number keys jump to a section, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides the review bar, and <b>Esc</b> comes back here. The <b>⌨ Keys</b> button lists these and can turn them off.
+${css}</style></head><body>
+<header><h1>${heading}</h1>
+${tabs}<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></header>${KEYS_HTML}
+<p class="help">${help}Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, the number keys jump to a section, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides the review bar, and <b>Esc</b> comes back here. The <b>⌨ Keys</b> button lists these and can turn them off.
 Star favorites and write notes here or inside a look: they stay in this browser, so use My picks as text to share them. Previews are scaled down, so open a look to judge its text.
 Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
-<main>${cards}</main>
+${main}
 <div id="out"><textarea readonly aria-label="My picks as text"></textarea><button id="cpy">Copy</button> <button onclick="this.parentNode.classList.remove('on')">Close</button></div>
 <script>
 var K='saayan-looks-v1',st={},shows=[];function load(){try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}}function put(n,f){load();var o=st[n]||{};f(o);st[n]=o;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
@@ -103,8 +115,26 @@ tog('phone','phone',fit);tog('only','only');
 document.getElementById('copy').onclick=function(){load();var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
  if(o.star||o.note)lines.push((o.star?'★ ':'  ')+c.dataset.n+' '+c.querySelector('.ttl a').textContent+(o.note?' — '+o.note:''))});
  var w=document.getElementById('out');w.querySelector('textarea').value=lines.join('\\n')||'Nothing starred or noted yet.';w.classList.add('on');w.querySelector('textarea').select()};
-</script></body></html>
-`);
+${js}</script></body></html>
+`;
+writeFileSync(root + 'index.html', gallery({
+  title: `${total} looks for Saayan’s site`, heading: `${total} looks <small>· same content, different design</small>`,
+  main: `<main>${looks.map((_, i) => card(i)).join('\n')}</main>`,
+}));
+
+// ───── The same looks sorted into tiers: one gallery per tier, one shown at a time
+writeFileSync(root + 'tiers.html', gallery({
+  title: 'Looks by tier', heading: 'Looks by tier',
+  help: `The three tabs are separate galleries. In a look opened from here, the previous and next keys stay in its tier. <a href="index.html">All ${total} looks</a> are still on one page. `,
+  css: `.tier[hidden]{display:none}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button small{opacity:.7}.card{scroll-margin-top:120px}\n`,
+  tabs: `<div class="tabs" role="tablist" aria-label="Tiers">${tiers.map((t, k) => `<button role="tab" id="tab-${t.id}" data-t="${t.id}" aria-controls="${t.id}" aria-selected="${!k}" aria-pressed="${!k}">${t.title} <small>${t.slugs.length}</small></button>`).join('')}</div>\n`,
+  main: tiers.map((t, k) => `<main class="tier" id="${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}"${k ? ' hidden' : ''}>${looks.map((_, i) => i).filter((i) => tierOf[i][0] === t).map((i) => card(i, '?tier')).join('\n')}</main>`).join('\n'),
+  js: `var TB=[].slice.call(document.querySelectorAll('.tabs button'));
+function tier(id){TB.forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on);document.getElementById(b.dataset.t).hidden=!on});fit()}
+function fromHash(){var id=location.hash.slice(1),x=id&&document.getElementById(id),m=x&&x.closest('.tier');if(!m)return;tier(m.id);if(x===m)scrollTo(0,0);else x.scrollIntoView()}
+TB.forEach(function(b){b.onclick=function(){tier(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t);scrollTo(0,0)}});addEventListener('hashchange',fromHash);fromHash();
+`,
+}));
 
 console.log(`${total} looks built.`);
 if (problems.length) { console.log('PROBLEMS:\n' + problems.join('\n')); process.exitCode = 1; } else console.log('All checks passed.');

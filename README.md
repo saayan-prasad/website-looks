@@ -2,6 +2,8 @@
 
 Open `index.html` (double-click it, or drag it into a browser). It shows every look as a preview.
 
+Open `tiers.html` for the same looks sorted into three galleries: First tier, Second tier and Discarded. In a look opened from there, **h** and **l** stay within its tier and **Esc** returns to that tier. To move a look to another tier, move its name in `src/tiers.mjs` and rebuild. Stars and notes are shared by both pages.
+
 - Click a preview to open it full size. Inside a look, **h** and **l** (or **←** and **→**) go to the previous and next look, **j** and **k** scroll, **1**, **2**, **3**… jump to the sections in menu order (`nav` in `src/content.mjs`) and then Contact, **Esc** returns to the gallery, and **b** hides the dark bar at the bottom. The **⌨ Keys** button at the top lists the keys and turns them on or off. The bar is only for choosing; it isn’t part of any design.
 - **Star** favorites and write notes in the gallery, or inside any look with the ☆ and ✎ buttons in the dark bar (keys **s** and **n**). Both places share the same stars and notes, saved in that browser. **My picks as text** gathers them so you can paste them to Claude.
 - **Phone size** shows every preview at phone width. To check a look properly on a phone, open it in the browser’s phone view (Ctrl+Shift+M in Firefox, or F12 then the phone icon in Chrome).
@@ -24,5 +26,6 @@ The build also checks each look: no research terms, phone number or ML projects,
 - `src/content.mjs`: everything the looks say
 - `src/kit.mjs`: shared drawings (bracket, Othello, Minesweeper, pool balls, photo placeholder) and the page wrapper
 - `src/looks1.mjs` … `src/looks12.mjs`: the looks, about six at a time (47–69 each name, in their gallery note, the tutorial or write-up they came from)
-- `src/build.mjs`: builds `looks/` and the gallery `index.html`
+- `src/tiers.mjs`: which tier each look is in
+- `src/build.mjs`: builds `looks/`, the gallery `index.html` and the tiers page `tiers.html`
 - `fonts/`: the fonts, downloaded from Google Fonts so everything works offline

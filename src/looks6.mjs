@@ -211,7 +211,7 @@ a{color:var(--rust);font-weight:700}
 // ───────────────────────────── 36. Arcade
 {
   slug: 'arcade', title: 'Arcade', family: 'Themed',
-  note: 'A retro arcade title screen. The menu is a game menu you can use with the arrow keys, and awards are the high-score table.',
+  note: 'A retro arcade title screen. Press start (click it, or hit Enter) to jump to the projects. The menu works with the arrow keys, and awards are the high-score table.',
   fonts: ['silkscreen', 'vt323'],
   css: `
 :root{--bg:#0b0820;--c1:#ff5ca8;--c2:#4cf2ff;--c3:#ffe34d;--g:#62ff7a;--tx:#e9e6ff}
@@ -222,7 +222,7 @@ body{background:var(--bg);color:var(--tx);font:24px/1.35 VT323,monospace;
 .ttl small{font:400 14px/1 Silkscreen,monospace;letter-spacing:.2em;color:var(--c2)}
 .ttl h1{font:700 clamp(40px,8vw,88px)/1 Silkscreen,monospace;margin:18px 0 10px;color:var(--c3);text-shadow:4px 4px 0 var(--c1),8px 8px 0 #3b1d7a}
 .ttl p{margin:0;color:#b9b3e6}
-.blink{animation:bk 1s steps(1) infinite;color:var(--c1);font:400 18px/1 Silkscreen;display:inline-block;margin-top:26px}@keyframes bk{50%{opacity:0}}
+.start{display:inline-block;margin-top:14px;padding:12px 20px;text-decoration:none}.start:hover .blink{animation:none;color:var(--c3)}.blink{animation:bk 1s steps(1) infinite;color:var(--c1);font:400 18px/1 Silkscreen;display:inline-block}@keyframes bk{50%{opacity:0}}
 .hero{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center;margin:40px auto 0;max-width:760px}
 .hero .photo{aspect-ratio:1;background:#1c1547;color:#4c3d9a;border:4px solid var(--c2);image-rendering:pixelated;box-shadow:6px 6px 0 var(--c1)}.hero .photo span{font:400 10px Silkscreen}
 .menu{list-style:none;padding:0;margin:0}.menu li a{display:block;color:var(--tx);text-decoration:none;font:400 22px/1 Silkscreen,monospace;padding:12px 14px 12px 44px;position:relative}
@@ -242,7 +242,7 @@ table.hs{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-
 .go{text-align:center;margin-top:90px}.go a.btn{display:inline-block;font:700 22px/1 Silkscreen;background:var(--c1);color:var(--bg);padding:16px 26px;text-decoration:none;box-shadow:6px 6px 0 var(--c3)}.go a.btn:hover{background:var(--c3)}
 .go p{color:#8a83c2}
 @media (max-width:760px){.hero,.lv,.gr{grid-template-columns:1fr}.hero .photo{max-width:160px;margin:0 auto}.lst .r{flex-direction:column;gap:0}}`,
-  body: () => `<div class="cab"><div class="ttl"><small>Carleton · class of 2028 · 1 player</small><h1>SAAYAN<br>PRASAD</h1><p>Math + physics · builds software · competes</p><span class="blink">Press start</span></div>
+  body: () => `<div class="cab"><div class="ttl"><small>Carleton · class of 2028 · 1 player</small><h1>SAAYAN<br>PRASAD</h1><p>Math + physics · builds software · competes</p><a class="start" href="#projects"><span class="blink">Press start</span></a></div>
 <div class="hero">${photo()}<div><ul class="menu">${C.nav.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}<li>${mail('Contact')}</li></ul><p class="hint">↑ ↓ to choose · Enter to select</p></div></div>
 <h2 id="projects">World 1: Projects</h2><div class="lv"><div><h3>${F.name}</h3><p>${F.line}</p><p>${F.why}</p><p>${liveCode(F)}</p></div>${bracket()}</div>
 <div class="gr">${P.map((p, i) => `<div>${artFor(p.key)}<b>1-${i + 2} ${p.name}</b><p>${p.line}</p>${liveCode(p)}</div>`).join('')}</div>
@@ -251,7 +251,7 @@ table.hs{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-
 <h2 id="writing">Lore</h2><div class="lst">${W.map((w) => `<div class="r"><b style="font-weight:400">${w.title}</b><span>${w.date}</span></div>`).join('')}</div>
 <div class="go"><p>${me.looking}</p>${mail('Insert coin: contact me', 'btn')}<p style="margin-top:26px">${socials('', ' · ')}</p></div></div>`,
   js: `var L=[...document.querySelectorAll('.menu a')],k=0;L[0].classList.add('on');
-document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(scrollY>innerHeight)return;e.preventDefault();L[k].classList.remove('on');k=(k+(e.key==='ArrowDown'?1:L.length-1))%L.length;L[k].classList.add('on');L[k].focus()}});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea'))return;if(e.key==='Enter'&&!e.repeat&&!e.target.closest('a,button')&&scrollY<innerHeight){e.preventDefault();document.querySelector('.start').click();return}if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(scrollY>innerHeight)return;e.preventDefault();L[k].classList.remove('on');k=(k+(e.key==='ArrowDown'?1:L.length-1))%L.length;L[k].classList.add('on');L[k].focus()}});
 L.forEach(function(l,i){l.addEventListener('mouseenter',function(){L[k].classList.remove('on');k=i;l.classList.add('on')})});`,
 },
 ];

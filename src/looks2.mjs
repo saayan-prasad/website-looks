@@ -163,51 +163,48 @@ ${E.map((x) => `<div class="brief"><b>${x.what}</b><span>${x.where}, ${x.when}.<
 // ───────────────────────────── 10. Terminal
 {
   slug: 'terminal', title: 'Terminal', family: 'Technical',
-  note: 'A calm terminal window. The output is already printed, and you can type help, projects, cv or contact.',
-  fonts: ['jetbrains-mono'],
+  note: 'A calm terminal window for people who never use one: plain tabs, one section at a time, and readable cards. Typing commands is an optional extra.',
+  fonts: ['jetbrains-mono', 'ibm-plex-sans'],
+  htmlClass: 'nojs',
   css: `
-:root{--bg:#16161e;--win:#1a1b26;--bar:#24283b;--tx:#c0caf5;--mut:#737aa2;--g:#9ece6a;--b:#7aa2f7;--y:#e0af68;--p:#bb9af7;--r:#f7768e}
-body{background:var(--bg);color:var(--tx);font:15.5px/1.7 "JetBrains Mono",ui-monospace,monospace;padding:34px 18px 100px}
-.win{max-width:960px;margin:0 auto;background:var(--win);border:1px solid #2f3349;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;background:var(--bar);padding:10px 14px;flex-wrap:wrap}
-.bar i{width:12px;height:12px;border-radius:50%;display:block}.bar .t{margin:0 auto;color:var(--mut);font-size:13px}
-.tabs{display:flex;gap:2px}.tabs a{color:var(--mut);text-decoration:none;font-size:13px;padding:4px 10px;border-radius:6px}.tabs a:hover{background:#2f3349;color:var(--tx)}
-.sc{padding:22px 26px 26px}
-.pr{color:var(--g)}.pr b{color:var(--b);font-weight:500}.cm{color:var(--tx)}
-.o{margin:2px 0 22px;white-space:normal}
-.o a{color:var(--b);text-decoration:none;border-bottom:1px dotted var(--b)}.o a:hover{color:var(--y);border-color:var(--y)}
-.h{color:var(--y)}.m{color:var(--mut)}.pp{color:var(--p)}.rd{color:var(--r)}
-.fig{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:start;margin-bottom:18px}
-.fig .photo{width:90px;height:90px;border:1px dashed #3b4261;color:#3b4261;border-radius:6px}.fig .photo span{font-size:9px}
-table{border-collapse:collapse;width:100%}td{padding:2px 18px 2px 0;vertical-align:top}td:first-child{white-space:nowrap}
-.cb .art{max-width:330px;margin:8px 0;--art-line:#3b4261;--art-box:#1f2335;--art-text:#c0caf5;--art-hi:#e0af68}
-.in{display:flex;gap:10px;align-items:center}.in input{flex:1;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;caret-color:var(--g)}
-.cur{display:inline-block;width:9px;height:18px;background:var(--g);vertical-align:-3px;animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.hint{color:var(--mut);font-size:13px;margin-top:6px}
-.ctab{display:inline-block;margin-top:8px;background:var(--g);color:#16161e!important;border:0!important;padding:4px 12px;border-radius:4px;font-weight:700}
-@media (max-width:640px){body{padding:0;font-size:14px}.win{border-radius:0;border:0}.sc{padding:18px 16px}.fig{grid-template-columns:1fr}td:first-child{white-space:normal}}`,
+:root{--bg:#16161e;--win:#1a1b26;--bar:#24283b;--tx:#d5dcfa;--mut:#949cc4;--g:#9ece6a;--b:#8fb2ff;--y:#e0af68;--p:#c3a6ff;--ln:#2f3349;--card:#20222f}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif;padding:34px 18px 110px}
+.win{max-width:980px;margin:0 auto;background:var(--win);border:1px solid var(--ln);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;background:var(--bar);padding:11px 16px}.bar i{width:12px;height:12px;border-radius:50%;display:block}.bar .t{margin:0 auto;color:var(--mut);font:13px "JetBrains Mono",monospace}
+.tabs{display:flex;gap:4px;background:var(--bar);padding:0 12px;overflow-x:auto}.tabs a{color:var(--mut);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:10px 10px 0 0;white-space:nowrap}.tabs a:hover{color:var(--tx)}.tabs a.on{background:var(--win);color:var(--tx);box-shadow:inset 0 3px 0 var(--g)}
+.pn{display:none;padding:28px 32px 34px;min-height:430px}.pn.on,.nojs .pn{display:block}
+.pr{font:15px/1.5 "JetBrains Mono",monospace;margin:0 0 4px}.pr b{color:var(--g);font-weight:600}
+.say{color:var(--mut);margin:0 0 22px;font-size:15.5px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.me{display:grid;grid-template-columns:130px 1fr;gap:28px;align-items:start}.me .photo{width:130px;height:130px;border:1px dashed #4a5280;color:#4a5280;border-radius:12px}
+.me p{margin:0 0 12px}
+a{color:var(--b);text-underline-offset:3px}a:hover{color:var(--y)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-block;background:var(--g);color:#16161e;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:8px}.btn:hover{background:var(--y);color:#16161e}.btn.o{background:none;color:var(--tx);box-shadow:inset 0 0 0 1px #4a5280}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px}.c h3{margin:0 0 6px;font-size:19px;color:var(--p)}.c p{margin:0 0 10px}
+.c.f{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}.c.f h3{font-size:25px}
+.c .art{--art-line:#5a639a;--art-box:#1a1b26;--art-text:#d5dcfa;--art-hi:#c98a35}
+h2{font-size:17px;color:var(--y);margin:26px 0 6px}.r{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:11px 0;border-top:1px solid var(--ln)}.r span{color:var(--mut)}.r small{display:block;color:var(--mut);font-size:15px}
+.cmd{border-top:1px solid var(--ln);background:#171822;padding:14px 32px 16px;font:14px/1.6 "JetBrains Mono",monospace}.cmd label{display:flex;gap:10px;align-items:center}.cmd label b{color:var(--g)}
+.cmd input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;caret-color:var(--g)}.cmd input::placeholder{color:#7f87b0}#log{color:var(--y);min-height:1.6em}.nojs .cmd{display:none}
+@media (max-width:720px){body{padding:0 0 80px}.win{border-radius:0;border:0}.pn{padding:22px 18px 28px}.cards,.c.f,.me{grid-template-columns:1fr}.r{grid-template-columns:1fr;gap:0}.tabs a{padding:11px 12px}.cmd{padding:12px 18px}}`,
   body: () => {
-    const p = (cmd) => `<div><span class="pr">saayan@site <b>~</b> $</span> <span class="cm">${cmd}</span></div>`;
-    return `<div class="win"><div class="bar"><i style="background:#f7768e"></i><i style="background:#e0af68"></i><i style="background:#9ece6a"></i><span class="t">saayan@site: ~</span>
-<nav class="tabs">${C.nav.map((n) => `<a href="${n.href}">${n.label.toLowerCase()}</a>`).join('')}${mail('contact')}</nav></div><div class="sc" id="sc">
-${p('whoami')}<div class="o"><div class="fig">${photo()}<div><span class="h">${me.name}</span><br>${me.short}<br><span class="m">${me.looking}</span><br>${mail('contact me →', 'ctab')}</div></div></div>
-${p('ls projects/')}<div class="o" id="projects"><div class="cb"><span class="pp">cue-ball/</span>  <span class="m">★ featured</span><br>${F.line}${bracket()}<span class="m">→</span> ${liveCode(F, ' ')}</div><br>
-<table>${P.map((x) => `<tr><td class="pp">${x.key === 'cp' ? 'competitive-programming/' : x.name.toLowerCase() + '/'}</td><td>${x.line} <span class="m">→</span> ${liveCode(x, ' ')}</td></tr>`).join('')}</table></div>
-${p('cat cv.txt')}<div class="o" id="cv"><table>
-${X.map((x) => `<tr><td class="h">${x.when}</td><td>${x.role}, <span class="m">${x.org}</span></td></tr>`).join('')}
-${A.map((x) => `<tr><td class="h">${x.year}</td><td>${x.what} <span class="m">(${x.detail})</span></td></tr>`).join('')}
-${E.map((x) => `<tr><td class="h">${x.when}</td><td>${x.what}</td></tr>`).join('')}</table></div>
-${p('ls writing/')}<div class="o" id="writing">${W.map((w) => `<div><span class="pp">${w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}.md</span> <span class="m"># ${w.date}</span></div>`).join('')}</div>
-${p('links')}<div class="o">${socials('', ' <span class="m">·</span> ')}</div>
-<div id="log"></div><label class="in"><span class="pr">saayan@site <b>~</b> $</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Type a command"></label>
-<div class="hint">try: help · projects · cv · writing · contact · clear</div></div></div>`;
+    const tabs = [['about', 'About me'], ...C.nav.map((n) => [n.href.slice(1), n.label]), ['contact', 'Contact']];
+    const row = (y, t, d) => `<div class="r"><span>${y}</span><div>${t}${d ? `<small>${d}</small>` : ''}</div></div>`;
+    const head = (cmd, say) => `<p class="pr"><b>$</b> ${cmd}</p><p class="say">${say}</p>`;
+    return `<div class="win"><div class="bar"><i style="background:#f7768e"></i><i style="background:#e0af68"></i><i style="background:#9ece6a"></i><span class="t">${me.name}</span></div>
+<nav class="tabs" aria-label="Sections">${tabs.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
+<section class="pn on" id="about">${head('whoami', 'Who I am')}<div class="me">${photo()}<div><h1>Hi, I’m ${me.first}.</h1><p>${me.long}</p><p>${me.looking}</p><div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn o" href="#contact">Contact me</a></div></div></div></section>
+<section class="pn" id="projects">${head('ls projects', 'Things I’ve built')}<div class="cards"><div class="c f"><div><h3>${F.name}</h3><p>${F.line}</p><p>${F.why}</p>${liveCode(F)}</div>${bracket()}</div>${P.map((p) => `<div class="c"><h3>${p.name}</h3><p>${p.line}</p>${liveCode(p)}</div>`).join('')}</div></section>
+<section class="pn" id="cv">${head('cat cv.txt', 'Awards, work and study')}<h2 style="margin-top:0">Awards</h2>${A.map((x) => row(x.year, x.what, x.detail)).join('')}<h2>Work and teaching</h2>${X.map((x) => row(x.when, x.role, x.org)).join('')}<h2>Study</h2>${E.map((x) => row(x.when, x.what, x.where)).join('')}</section>
+<section class="pn" id="writing">${head('ls writing', C.writingNote)}<div class="cards">${W.map((w) => `<div class="c"><h3>${w.title}</h3><p style="margin:0">${w.blurb}</p></div>`).join('')}</div></section>
+<section class="pn" id="contact">${head('contact saayan', 'The easiest way to reach me')}<h1>Let’s talk.</h1><p>${me.looking}</p><div class="btns">${mail('Email me', 'btn')}</div><p style="margin-top:24px">${socials('', ' · ')}</p></section>
+<div class="cmd"><div id="log" role="status"></div><label><b>$</b><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Type a command (optional)" placeholder="Optional: type projects, cv, writing or contact, then Enter"></label></div></div>`;
   },
-  js: `var i=document.getElementById('cmd'),log=document.getElementById('log');
-var R={help:'commands: <span class="pp">projects</span>, <span class="pp">cv</span>, <span class="pp">writing</span>, <span class="pp">contact</span>, <span class="pp">clear</span>',
-projects:function(){location.hash='projects';return 'jumped to projects ↑'},cv:function(){location.hash='cv';return 'jumped to cv ↑'},writing:function(){location.hash='writing';return 'jumped to writing ↑'},
-contact:function(){document.querySelector('.ctab').click();return 'opening email…'},clear:function(){log.innerHTML='';return null},sudo:'nice try.',ls:'projects/  writing/  cv.txt'};
-i.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=i.value.trim(),f=R[c.toLowerCase()],r=typeof f==='function'?f():f;i.value='';
-if(r===null)return;var d=document.createElement('div');d.innerHTML='<div><span class="pr">saayan@site <b>~</b> $</span> '+c.replace(/</g,'&lt;')+'</div><div class="o">'+(r||('command not found: '+c.replace(/</g,'&lt;')+'. try <span class="pp">help</span>'))+'</div>';log.appendChild(d)});`,
+  js: `document.documentElement.classList.remove('nojs');var P=[].slice.call(document.querySelectorAll('.pn')),T=document.querySelectorAll('.tabs a'),i=document.getElementById('cmd'),log=document.getElementById('log');
+function show(id){if(!P.some(function(p){return p.id===id}))id='about';P.forEach(function(p){p.classList.toggle('on',p.id===id)});T.forEach(function(t){var on=t.getAttribute('href')==='#'+id;t.classList.toggle('on',on);if(on)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')})}
+function fromHash(){show(location.hash.slice(1));scrollTo(0,0)}addEventListener('hashchange',fromHash);fromHash();
+i.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=i.value.trim().toLowerCase().replace(/^(cd|ls|cat|open) +/,'').replace(/[/]$|[.]txt$/,'');i.value='';if(!c)return;
+if(c==='whoami')c='about';if(P.some(function(p){return p.id===c})){log.textContent='';if(location.hash==='#'+c)show(c);else location.hash=c}else log.textContent=c==='help'||c==='ls'?'Try: about, projects, writing, cv, contact':c==='sudo'?'nice try.':'I don’t know that one. Try: projects, cv, writing, contact'});`,
 },
 
 // ───────────────────────────── 11. Letter

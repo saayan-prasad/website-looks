@@ -220,21 +220,21 @@ document.querySelectorAll('[data-to]').forEach(function(x){io.observe(x)})}`,
 // ───────────────────────────── 51. Contribution graph
 {
   slug: 'contribution-graph', title: 'Contribution graph', family: 'Developer',
-  note: 'From a write-up on building a developer portfolio around a GitHub-style contribution graph: the page is laid out like a code profile, and the graph’s squares spell your name.',
+  note: 'From a write-up on building a developer portfolio around a GitHub-style contribution graph: the profile layout stays, but the graph comes first and spells your name, in plum and orange, so it reads as your own page and not GitHub’s.',
   fonts: ['geist', 'geist-mono'],
   css: `
-:root{--bg:#0d1117;--card:#161b22;--ln:#30363d;--tx:#e6edf3;--mut:#8d96a0;--ac:#4493f8;--g0:#161b22;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353}
+:root{--bg:#17132a;--card:#211b3a;--ln:#3a3159;--tx:#f1edfb;--mut:#a9a0c6;--ac:#ffb45e;--g0:#2b2349;--g1:#4a2f52;--g2:#8a4550;--g3:#d9713f;--g4:#ffb84d}
 body{background:var(--bg);color:var(--tx);font:15px/1.55 Geist,system-ui,sans-serif}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
-.bar{border-bottom:1px solid var(--ln);background:#010409;padding:14px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.bar{border-bottom:1px solid var(--ln);background:#120e22;padding:14px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .bar b{font-weight:600}.bar nav{display:flex;gap:4px}.bar nav a{color:var(--tx);padding:6px 10px;border-radius:6px}.bar nav a:hover{background:var(--card);text-decoration:none}
 .w{max-width:1240px;margin:0 auto;padding:30px 24px 120px;display:grid;grid-template-columns:280px 1fr;gap:34px}
-.side .photo{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--ln);background:#1c2330;color:#3d4a5e}
+.side .photo{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--ln);background:#2a2348;color:#5d5287}
 .side h1{font-size:26px;margin:16px 0 0;line-height:1.2}.side .h{font:300 20px/1.3 Geist;color:var(--mut);margin:0 0 14px}
 .side p{margin:0 0 14px}
-.follow{display:block;text-align:center;background:#238636;color:#fff;font-weight:600;padding:7px;border-radius:6px;border:1px solid rgba(240,246,252,.1)}.follow:hover{background:#2ea043;text-decoration:none}
+.follow{display:block;text-align:center;background:var(--ac);color:#17132a;font-weight:600;padding:11px;border-radius:99px}.follow:hover{background:#ffcf8f;text-decoration:none}
 .side ul{list-style:none;padding:0;margin:16px 0;color:var(--mut)}.side li{margin:6px 0}.side li a{color:var(--tx)}
-.box{border:1px solid var(--ln);border-radius:6px;background:var(--bg)}
+.box{border:1px solid var(--ln);border-radius:16px;background:var(--card)}
 .readme{padding:22px 26px;margin-bottom:24px}.readme .fn{font:12px "Geist Mono",monospace;color:var(--mut);margin-bottom:10px}
 .readme h2{font-size:22px;border-bottom:1px solid var(--ln);padding-bottom:8px;margin:0 0 12px}.readme ul{padding-left:20px;margin:8px 0}
 h3{font-size:16px;font-weight:400;margin:24px 0 10px}
@@ -243,7 +243,7 @@ h3{font-size:16px;font-weight:400;margin:24px 0 10px}
 .pin p{margin:0;color:var(--mut);font-size:13.5px;flex:1}.pin .lg{font-size:12.5px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}.pin .lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .heat{padding:16px;overflow-x:auto}
 .cells{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;width:max-content}
-.cells i{border-radius:2px;background:var(--g0);outline:1px solid rgba(27,31,35,.06);outline-offset:-1px}
+.cells i{border-radius:4px;background:var(--g0);outline:1px solid rgba(27,31,35,.06);outline-offset:-1px}
 .cells .l1{background:var(--g1)}.cells .l2{background:var(--g2)}.cells .l3{background:var(--g3)}.cells .l4{background:var(--g4)}
 .cells i{animation:pop .4s backwards;animation-delay:calc(var(--c) * 12ms)}@keyframes pop{from{transform:scale(0)}}
 .key{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}.key span i{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 2px;vertical-align:-1px}
@@ -261,15 +261,14 @@ h3{font-size:16px;font-weight:400;margin:24px 0 10px}
       cells += `<i class="l${lv}" style="--c:${x}"></i>`;
     }
     const lang = { TypeScript: '#3178c6', JavaScript: '#f1e05a', 'C++': '#f34b7d' };
-    const repo = { cueball: 'cue-ball', othello: 'othello-game', mines: 'minesweeper-game', cp: 'competitive-programming' };
     return `<div class="bar"><b>${me.name}</b><nav>${navL()}</nav></div>
-<div class="w"><aside class="side">${photo('', false)}<h1>${me.name}</h1><p class="h">${L_handle()}</p><p>${me.short}</p>${mail('Contact me', 'follow')}
+<div class="w"><aside class="side">${photo('', false)}<h1>${me.name}</h1><p class="h">Math, physics, software</p><p>${me.short}</p>${mail('Contact me', 'follow')}
 <ul><li>${me.school}</li><li>${me.place}</li><li>${link('github')}</li><li>${link('linkedin')}</li><li>${link('atcoder')} · ${link('codeforces')}</li></ul></aside>
-<main><div class="readme box"><div class="fn">saayan-prasad / README.md</div><h2>Hi, I’m ${me.first} 👋</h2><p>${me.long}</p><ul><li>${me.looking}</li><li>Awards: ${A.map((x) => `${x.short} (${x.year})`).join(', ')}</li><li>I write: ${S.slice(0, 4).join(', ')}</li></ul></div>
-<h3 id="projects">Pinned</h3><div class="pins">${ALL.map((p) => `<div class="pin box"><div class="nm">${p.code ? a(p.code, repo[p.key]) : p.name}<span>Public</span></div><p>${p.line}</p><div class="lg"><span><i style="background:${lang[p.tags[0]] || '#8d96a0'}"></i>${p.tags[0]}</span>${p.live ? a(p.live, 'Live site') : ''}</div></div>`).join('')}</div>
-<h3>A year on the graph <span style="color:var(--mut)">(decorative)</span></h3><div class="heat box"><div class="cells" aria-label="A contribution graph whose squares spell SAAYAN" role="img">${cells}</div>
-<div class="key"><span>The squares spell my name.</span><span>Less <i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i> More</span></div></div>
-<h3 id="cv">Activity</h3><div class="act box">${cvRows().map(([y, t]) => `<div class="r"><span>${y}</span><div>${t}</div></div>`).join('')}</div>
+<main><div class="heat box"><div class="cells" aria-label="A contribution graph whose squares spell SAAYAN" role="img">${cells}</div>
+<div class="key"><span>Just for decoration: the squares spell my name.</span><span>Less <i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i> More</span></div></div>
+<div class="readme box" style="margin-top:24px"><h2>Hi, I’m ${me.first}</h2><p>${me.long}</p><ul><li>${me.looking}</li><li>Awards: ${A.map((x) => `${x.short} (${x.year})`).join(', ')}</li><li>I write: ${S.slice(0, 4).join(', ')}</li></ul></div>
+<h3 id="projects">Things I’ve built</h3><div class="pins">${ALL.map((p) => `<div class="pin box"><div class="nm">${a(p.live || p.code, p.name)}<span>${p.year}</span></div><p>${p.line}</p><div class="lg"><span><i style="background:${lang[p.tags[0]] || '#8d96a0'}"></i>${p.tags[0]}</span>${liveCode(p)}</div></div>`).join('')}</div>
+<h3 id="cv">Awards, work and study</h3><div class="act box">${cvRows().map(([y, t]) => `<div class="r"><span>${y}</span><div>${t}</div></div>`).join('')}</div>
 <h3 id="writing">Writing</h3><div class="act box">${W.map((w) => `<div class="r"><span>${w.date}</span><div>${w.title}</div></div>`).join('')}</div></main></div>`;
   },
 },
@@ -338,4 +337,3 @@ t.addEventListener('keydown',function(e){var d={ArrowRight:200,ArrowLeft:-200}[e
 },
 ];
 
-function L_handle() { return C.links.github.handle; }

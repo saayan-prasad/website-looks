@@ -90,7 +90,7 @@ body{background:#d7dbe2;color:var(--tx);font:14.5px/1.7 "JetBrains Mono",ui-mono
       ['readme', 'README.md', 0, [`<span class="h1"># ${me.name}</span>`, '', me.short, '', `<span class="m">&gt; ${me.looking}</span>`, '', `- ${me.school}, class of 2028`, `- ${E[1].what}`, '', `<span class="h1">## Contact</span>`, '', `${mail('Contact me', 'btn')}  ${socials('', ' · ')}`]],
       ['projects', 'projects.ts', 0, [`<span class="k">export const</span> <span class="f">projects</span> = [`, `  {`, `    <span class="p">name</span>: ${str(F.name)},`, `    <span class="p">what</span>: ${str(F.line)},`, `    <span class="p">why</span>: ${str(F.why)},`, `    <span class="p">stack</span>: [${F.tags.map(str).join(', ')}],`, `    <span class="p">links</span>: [${liveCode(F, ', ')}],`, '§art', `  },`, ...P.flatMap((p) => [`  { <span class="p">name</span>: ${str(p.name)}, <span class="p">what</span>: ${str(p.line)},`, `    <span class="p">links</span>: [${liveCode(p, ', ')}] },`]), `];`]],
       ['cv', 'cv.json', 0, ['{', `  <span class="p">"education"</span>: [`, ...E.map((x, i) => `    { <span class="p">"what"</span>: ${str(x.what)}, <span class="p">"when"</span>: ${str(x.when)} }${i < E.length - 1 ? ',' : ''}`), '  ],', `  <span class="p">"awards"</span>: [`, ...A.map((x, i) => `    { <span class="p">"what"</span>: ${str(x.what)}, <span class="p">"year"</span>: <span class="n">${x.year}</span> }${i < A.length - 1 ? ',' : ''}`), '  ],', `  <span class="p">"experience"</span>: [`, ...X.map((x, i) => `    { <span class="p">"role"</span>: ${str(x.role)}, <span class="p">"at"</span>: ${str(x.org)}, <span class="p">"when"</span>: ${str(x.when)} }${i < X.length - 1 ? ',' : ''}`), '  ]', '}']],
-      ['writing', 'writing/index.md', 1, [`<span class="h1"># Writing</span>`, '', `<span class="m">&lt;!-- ${C.writingNote} --&gt;</span>`, '', ...W.map((w) => `- ${w.title}  <span class="m">(${w.date})</span>`)]],
+      ['writing', 'writing.md', 0, [`<span class="h1"># Writing</span>`, '', `<span class="m">&lt;!-- ${C.writingNote} --&gt;</span>`, '', ...W.map((w) => `- ${w.title}  <span class="m">(${w.date})</span>`)]],
     ];
     return `<div class="ed"><div class="tt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>saayan-prasad — README.md</span></div>
 <aside class="side"><div class="h">Explorer</div><div class="dir">▾ saayan-prasad</div>${files.map(([id, name, d]) => `<a href="#${id}" style="--d:${1 + d}">${name.split('/').pop()}</a>`).join('')}
@@ -108,13 +108,16 @@ addEventListener('hashchange',function(){show();scrollTo(0,0)});show();`,
 // ───────────────────────────── 39. Receipt
 {
   slug: 'receipt', title: 'Receipt', family: 'Themed',
-  note: 'A long shop receipt, itemizing projects, awards and experience, with a barcode at the bottom. Short, funny, memorable.',
+  note: 'A shop receipt itemizing projects, awards and experience, with a barcode at the bottom. One long receipt on a phone, two side by side on a computer. Short, funny, memorable.',
   fonts: ['courier-prime'],
   css: `
 body{background:#3a3f45;color:#222;font:16px/1.45 "Courier Prime",monospace;padding:40px 14px 120px}
 .rc{max-width:440px;margin:0 auto;background:#fbfaf6;padding:34px 30px 40px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.4);
  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 12px repeat-x;
  mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 12px repeat-x}
+.cont{display:none}
+@media (min-width:980px){body{padding-top:30px}.desk{display:flex;justify-content:center;align-items:flex-start;gap:34px}.desk .rc{flex:0 0 460px;max-width:none;margin:0}.rc.b{transform:translateY(26px)}.cont{display:block}}
+@media (max-width:979px){.rc.a{padding-bottom:0;box-shadow:none;-webkit-mask:none;mask:none}.rc.b{padding-top:0}}
 .c{text-align:center}.big{font-size:26px;font-weight:700;letter-spacing:.06em}
 hr{border:0;border-top:2px dashed #999;margin:16px 0}
 .r{display:flex;gap:8px}.r .d{flex:1;overflow:hidden;white-space:nowrap}.r .d::after{content:" ................................................................................"}.r .v{white-space:nowrap}
@@ -130,18 +133,18 @@ a{color:#222}
   body: () => {
     const bars = [...'3112213113212111321122131123'].map((w, i) => `<i style="width:${w}px;${i % 2 ? 'background:none' : ''}"></i>`).join('');
     const row = (d, v) => `<div class="r"><span class="d">${d}</span><span class="v">${v}</span></div>`;
-    return `<nav class="nav">${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}${mail('Contact')}</nav><div class="rc">
+    return `<nav class="nav">${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}${mail('Contact')}</nav><div class="desk"><div class="rc a">
 <div class="c big">SAAYAN PRASAD</div><div class="c">MATH + PHYSICS · CARLETON COLLEGE<br>NORTHFIELD, MN · CLASS OF 2028</div>${photo()}
 <div class="c">${me.short.toUpperCase()}</div><hr>
 <div class="h" id="projects">PROJECTS</div>${row('1 x CUE BALL', 'LIVE')}<div class="sm">${F.line} ${liveCode(F)}</div>${bracket()}
-${P.map((p) => `${row('1 x ' + p.name.toUpperCase(), p.year === 'ongoing' ? 'ONGOING' : p.year)}<div class="sm">${p.line} ${liveCode(p)}</div>`).join('')}
+${P.map((p) => `${row('1 x ' + p.name.toUpperCase(), p.year === 'ongoing' ? 'ONGOING' : p.year)}<div class="sm">${p.line} ${liveCode(p)}</div>`).join('')}</div><div class="rc b"><div class="cont c"><b>SAAYAN PRASAD</b><br>RECEIPT 2 OF 2<hr></div>
 <div class="h" id="cv">AWARDS</div>${A.map((x) => row(x.short.toUpperCase(), x.year)).join('')}
 <div class="h">EXPERIENCE</div>${X.map((x) => row(x.role.toUpperCase(), x.when)).join('')}
 <div class="h">EDUCATION</div>${row('CARLETON COLLEGE B.A.', '2028')}${row('BUDAPEST SEMESTERS, HONORS', '2026')}
 <div class="h" id="writing">WRITING (COMING SOON)</div>${W.map((w) => `<div class="sm" style="margin-left:0">- ${w.title}</div>`).join('')}<hr>
 ${row('SUBTOTAL', '4 PROJECTS')}${row('MEDALS', '2')}<div class="r tot"><span class="d">TOTAL</span><span class="v">1 INTERN</span></div><hr>
 <div class="c">STATUS: AVAILABLE SUMMER 2027</div>${mail('CONTACT ME', 'btn')}<div class="c" style="font-size:14px">${socials('', ' · ')}</div>
-<div class="bc">${bars}</div><div class="c" style="font-size:13px">THANK YOU FOR VISITING<br>PLEASE COME AGAIN</div></div>`;
+<div class="bc">${bars}</div><div class="c" style="font-size:13px">THANK YOU FOR VISITING<br>PLEASE COME AGAIN</div></div></div>`;
   },
 },
 
@@ -269,7 +272,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .hide{display:none}
 @media (max-width:1060px){.lay{grid-template-columns:220px 1fr}.toc{display:none}}@media (max-width:760px){.lay{grid-template-columns:1fr}.side{display:none}.doc{padding:28px 20px 110px}.hd input{width:140px}}`,
   body: () => `<header class="hd"><b>saayan</b><span class="v">v2028.0</span><input type="search" placeholder="Search the docs…" aria-label="Search"><a class="gh" href="${C.links.github.href}" target="_blank" rel="noopener">GitHub ↗</a></header>
-<div class="lay"><aside class="side"><h4>Introduction</h4><a href="#start">Getting started</a><a href="#contact">Contact</a><h4>Reference</h4><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#writing">Writing</a></aside>
+<div class="lay"><aside class="side"><h4>Introduction</h4><a href="#start">Getting started</a><h4>Reference</h4><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#writing">Writing</a><h4>Help</h4><a href="#contact">Contact</a></aside>
 <main class="doc"><div class="crumb">Docs / Introduction</div><h1 id="start">Getting started</h1>
 <div class="me">${photo()}<p class="lead" style="margin:0">${me.short}</p></div>
 <p>${me.name} is a math and physics major at ${me.school} (class of 2028). Use for: software, contests, careful problem solving.</p>

@@ -58,7 +58,7 @@ body{background:var(--sky);color:var(--ink);font:17px/1.7 Outfit,system-ui,sans-
  background-size:420px 420px,380px 380px,520px 520px,460px 460px,400px 400px,540px 540px,430px 430px,470px 470px,390px 390px,100% 100%,100% 100%;background-attachment:fixed}
 .w{max-width:1040px;margin:0 auto;padding:30px 24px 110px}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:82vh}
-.hero h1{font:300 clamp(44px,6vw,76px)/1.04 Literata,serif;margin:0 0 18px;letter-spacing:-.02em}.hero h1 i{color:var(--gold)}
+.hero h1{font:300 clamp(44px,6vw,76px)/1.04 Literata,serif;margin:0 0 18px;letter-spacing:-.02em}.hero h1 i,.hero h1 .y{color:var(--gold)}.hero h1 .v{color:#8fc7ff}
 .hero p{color:var(--mut);margin:0 0 10px;max-width:470px}
 .btn{display:inline-block;margin-top:14px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;padding:12px 22px;border-radius:99px}.btn:hover{background:var(--gold);color:var(--sky)}
 .con{position:relative;width:100%;aspect-ratio:1}
@@ -78,7 +78,7 @@ a{color:var(--gold)}
 .list .r{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}.list .r span{color:var(--mut);white-space:nowrap}
 .soc{display:flex;gap:22px;flex-wrap:wrap;margin-top:60px}
 @media (max-width:820px){.hero,.feat,.three{grid-template-columns:1fr}.hero{min-height:0;padding-top:40px}.con{max-width:420px;margin:0 auto}.list .r{flex-direction:column;gap:0}}`,
-  body: () => `<div class="w"><section class="hero"><div><h1>Hello, I’m ${me.first}.<br>I study the <i>physical</i> and the <i>abstract</i>, and build software.</h1><p>${me.short}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div>
+  body: () => `<div class="w"><section class="hero"><div><h1>Hello, I’m ${me.first}.<br>I <span class="v">study</span> the <i>physical</i> and the <i>abstract</i>, and <span class="v">build</span> <span class="y">software</span>.</h1><p>${me.short}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div>
 <div class="con"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="rgba(200,210,255,.35)" stroke-width=".35" fill="none"><path d="M50 48L22 24L18 64M50 48L78 26M50 48L74 74L18 64"/></g></svg>
 <div class="st me" style="left:50%;top:48%">${photo()}</div><a class="st" style="left:22%;top:24%" href="#projects"><i></i>Projects</a><a class="st" style="left:78%;top:26%" href="#writing"><i></i>Writing</a>
 <a class="st" style="left:18%;top:64%" href="#cv"><i></i>CV</a>${a(C.email.href, '<i></i>Contact', 'st', 'style="left:74%;top:74%"')}</div></section>
@@ -97,10 +97,10 @@ a{color:var(--gold)}
   css: `
 html,body{height:100%}body{color:#141414;font:18px/1.6 "DM Sans",system-ui,sans-serif;overflow:hidden}
 .deck{display:flex;height:100vh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}
-.sl{flex:0 0 100vw;height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:60px 9vw 110px;position:relative;overflow:auto}
+.sl{flex:0 0 100vw;height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;padding:28px 9vw 140px;position:relative;overflow:auto}
 .sl:nth-child(1){background:#f4efe6}.sl:nth-child(2){background:#dfe9e1}.sl:nth-child(3){background:#e6e4f3}.sl:nth-child(4){background:#f6e3d6}.sl:nth-child(5){background:#e1ebf2}.sl:nth-child(6){background:#141414;color:#f4efe6}
-.no{position:absolute;top:32px;left:9vw;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.in{width:100%;max-width:1100px;margin:0 auto}
+.no{flex:none;font-size:15px;font-weight:600;line-height:1.5;opacity:.75;margin-bottom:28px}
+.in{width:100%;max-width:1100px;margin:auto}
 h1{font:400 clamp(54px,8.5vw,128px)/.95 "Instrument Serif",serif;margin:0 0 22px;letter-spacing:-.02em}
 h2{font:400 clamp(44px,6vw,86px)/1 "Instrument Serif",serif;margin:0 0 20px}
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
@@ -112,26 +112,26 @@ h2{font:400 clamp(44px,6vw,86px)/1 "Instrument Serif",serif;margin:0 0 20px}
 ul{padding-left:20px}li{margin:4px 0}
 a{color:inherit;text-underline-offset:3px}
 .gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.gr3 .art{width:90px;margin-bottom:14px}.gr3 h3{margin:0 0 6px;font-size:22px}.gr3 p{margin:0 0 10px;font-size:16px}
-.rows .r{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:14px 0;border-top:1px solid rgba(0,0,0,.15)}.rows .r span{opacity:.65}
-.ctl{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
-.ctl a{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.2);display:block}.ctl a.on{background:#141414;transform:scale(1.3)}
-.arrows{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;display:flex;gap:10px;z-index:5}
-.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.7);font-size:18px;cursor:pointer}
-.menu{position:fixed;top:26px;right:9vw;display:flex;gap:20px;z-index:5;font-size:15px}.menu a{text-decoration:none}
-@media (max-width:820px){html,body{height:auto}body{overflow:auto}.deck{display:block;height:auto;overflow:visible}.sl{height:auto;min-height:0;padding:80px 24px}.two,.gr3{grid-template-columns:1fr}.ctl,.arrows{display:none}.menu{position:absolute;right:24px}.rows .r{grid-template-columns:1fr;gap:0}}`,
+.rows .r{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:9px 0;line-height:1.45;border-top:1px solid rgba(0,0,0,.15)}.rows .r span{opacity:.65}
+.step{position:fixed;left:9vw;right:9vw;bottom:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:5;pointer-events:none}.step>*{pointer-events:auto}
+.step button{font:600 16px/1 "DM Sans",sans-serif;color:#141414;background:rgba(255,255,255,.72);border:0;border-radius:99px;padding:13px 20px;cursor:pointer;justify-self:start}.step .nx{justify-self:end}.step button:hover{background:#141414;color:#fff}
+.ctl{display:flex;gap:8px}.ctl a{width:9px;height:9px;border-radius:99px;background:rgba(0,0,0,.25);transition:width .2s}.ctl a.on{width:28px;background:#141414}.dk .ctl a{background:rgba(255,255,255,.35)}.dk .ctl a.on{background:#fff}
+.menu{position:fixed;top:28px;right:9vw;display:flex;gap:20px;z-index:5;font-size:15px}.menu a{text-decoration:none}
+@media (max-width:820px){html,body{height:auto}body{overflow:auto}.deck{display:block;height:auto;overflow:visible}.sl{height:auto;min-height:0;padding:70px 24px}.two,.gr3{grid-template-columns:1fr}.step{display:none}.menu{position:absolute;right:24px}.rows .r{grid-template-columns:1fr;gap:0}}`,
   body: () => `<nav class="menu">${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</nav><main class="deck">
-<section class="sl" id="hi"><span class="no">01 / 06</span><div class="in two"><div><h1>${me.name}</h1><p class="lead">${me.short}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div>${photo()}</div></section>
-<section class="sl" id="projects"><span class="no">02 / 06 · Featured project</span><div class="in two"><div><h2>${F.name}</h2><p class="lead">${F.line}</p><ul>${F.points.slice(0, 3).map((x) => `<li>${x}</li>`).join('')}</ul><p>${liveCode(F)}</p></div>${bracket()}</div></section>
-<section class="sl"><span class="no">03 / 06 · More projects</span><div class="in"><h2>Smaller things</h2><div class="gr3">${P.map((p) => `<div>${artFor(p.key)}<h3>${p.name}</h3><p>${p.line}</p><p>${liveCode(p)}</p></div>`).join('')}</div></div></section>
-<section class="sl" id="cv"><span class="no">04 / 06 · CV</span><div class="in"><h2>Contests and work</h2><div class="rows">${A.map((x) => `<div class="r"><span>${x.year}</span><b>${x.what} <span style="font-weight:400">· ${x.detail}</span></b></div>`).join('')}${X.map((x) => `<div class="r"><span>${x.when}</span><b>${x.role} <span style="font-weight:400">· ${x.org}</span></b></div>`).join('')}${E.map((x) => `<div class="r"><span>${x.when}</span><b>${x.what}</b></div>`).join('')}</div></div></section>
-<section class="sl" id="writing"><span class="no">05 / 06 · Writing</span><div class="in"><h2>Writing</h2><div class="rows">${W.map((w) => `<div class="r"><span>${w.date}</span><b>${w.title}</b></div>`).join('')}</div></div></section>
-<section class="sl" id="contact"><span class="no">06 / 06</span><div class="in"><h2>Let’s talk.</h2><p class="lead">${me.looking}</p>${mail('Contact me', 'btn')}<p style="margin-top:30px">${socials('', ' · ')}</p></div></section></main>
-<nav class="ctl" aria-label="Slides"></nav><div class="arrows"><button class="pv" aria-label="Previous slide">←</button><button class="nx" aria-label="Next slide">→</button></div>`,
-  js: `var d=document.querySelector('.deck'),S=[...d.children],ctl=document.querySelector('.ctl');
+<section class="sl" id="hi"><span class="no">1 / 6</span><div class="in two"><div><h1>${me.name}</h1><p class="lead">${me.short}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div>${photo()}</div></section>
+<section class="sl" id="projects"><span class="no">2 / 6 · Featured project</span><div class="in two"><div><h2>${F.name}</h2><p class="lead">${F.line}</p><ul>${F.points.slice(0, 3).map((x) => `<li>${x}</li>`).join('')}</ul><p>${liveCode(F)}</p></div>${bracket()}</div></section>
+<section class="sl"><span class="no">3 / 6 · More projects</span><div class="in"><h2>Smaller things</h2><div class="gr3">${P.map((p) => `<div>${artFor(p.key)}<h3>${p.name}</h3><p>${p.line}</p><p>${liveCode(p)}</p></div>`).join('')}</div></div></section>
+<section class="sl" id="cv"><span class="no">4 / 6 · CV</span><div class="in"><h2>Contests and work</h2><div class="rows">${A.map((x) => `<div class="r"><span>${x.year}</span><b>${x.what} <span style="font-weight:400">· ${x.detail}</span></b></div>`).join('')}${X.map((x) => `<div class="r"><span>${x.when}</span><b>${x.role} <span style="font-weight:400">· ${x.org}</span></b></div>`).join('')}${E.map((x) => `<div class="r"><span>${x.when}</span><b>${x.what}</b></div>`).join('')}</div></div></section>
+<section class="sl" id="writing"><span class="no">5 / 6 · Writing</span><div class="in"><h2>Writing</h2><div class="rows">${W.map((w) => `<div class="r"><span>${w.date}</span><b>${w.title}</b></div>`).join('')}</div></div></section>
+<section class="sl" id="contact"><span class="no">6 / 6</span><div class="in"><h2>Let’s talk.</h2><p class="lead">${me.looking}</p>${mail('Contact me', 'btn')}<p style="margin-top:30px">${socials('', ' · ')}</p></div></section></main>
+<div class="step"><button class="pv"></button><nav class="ctl" aria-label="Slides"></nav><button class="nx"></button></div>`,
+  js: `var N=['Hello','Cue Ball','More projects','CV','Writing','Contact'],pv=document.querySelector('.pv'),nx=document.querySelector('.nx');
+var d=document.querySelector('.deck'),S=[...d.children],ctl=document.querySelector('.ctl');
 S.forEach(function(s,i){var x=document.createElement('a');x.href='#'+(s.id||'');x.setAttribute('aria-label','Slide '+(i+1));x.onclick=function(e){e.preventDefault();go(i)};ctl.appendChild(x)});
 function cur(){return Math.round(d.scrollLeft/innerWidth)}function go(i){i=Math.max(0,Math.min(S.length-1,i));d.scrollTo({left:i*innerWidth})}
-function mark(){var c=cur();[...ctl.children].forEach(function(x,i){x.classList.toggle('on',i===c)})}d.addEventListener('scroll',mark,{passive:true});mark();
-document.querySelector('.pv').onclick=function(){go(cur()-1)};document.querySelector('.nx').onclick=function(){go(cur()+1)};
+function mark(){var c=cur();[...ctl.children].forEach(function(x,i){x.classList.toggle('on',i===c)});pv.textContent='← '+(N[c-1]||'');nx.textContent=(N[c+1]||'')+' →';pv.style.visibility=c>0?'':'hidden';nx.style.visibility=c<S.length-1?'':'hidden';document.querySelector('.step').classList.toggle('dk',c===S.length-1)}d.addEventListener('scroll',mark,{passive:true});mark();
+pv.onclick=function(){go(cur()-1)};nx.onclick=function(){go(cur()+1)};
 d.addEventListener('wheel',function(e){if(innerWidth<=820||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var s=e.target.closest('.sl');if(s&&s.scrollHeight>s.clientHeight+2)return;e.preventDefault();d.scrollLeft+=e.deltaY},{passive:false});
 document.querySelectorAll('a[href^="#"]').forEach(function(l){var id=l.getAttribute('href').slice(1),i=S.findIndex(function(s){return s.id===id});if(i>=0&&!l.closest('.ctl'))l.addEventListener('click',function(e){if(innerWidth>820){e.preventDefault();go(i)}})});`,
 },
