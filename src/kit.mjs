@@ -86,6 +86,8 @@ export function photo(cls = '', label = true) {
 
 // ---------- Page wrapper ----------
 // The review bar and placeholder notice are for choosing looks only; they're not part of the design.
+// Number keys: 1, 2, 3… follow the menu in content.mjs, then Contact. A new menu entry gets its number by itself.
+const JUMPS = [...C.nav, { label: 'Contact', href: '#contact' }].slice(0, 9);
 // The "Keys" panel, shared by every look and the gallery. The on/off choice is saved in the browser.
 export const KEYS_CSS = `
 .ky-p{position:fixed;left:50%;top:50px;transform:translateX(-50%);z-index:2147483002;display:none;width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#1b1b1a;border-radius:12px;padding:14px 16px;
@@ -94,7 +96,7 @@ export const KEYS_CSS = `
 .ky-p .ky-r{display:flex;align-items:center;gap:10px;margin:5px 0;color:#1b1b1a}.ky-p .ky-r i{all:unset;width:92px;flex:none;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#1b1b1a}
 .ky-p button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:12px;padding:9px;border-radius:8px;background:#e6e6e2;color:#1b1b1a;font:600 13px/1.2 system-ui,sans-serif}
 .ky-p button[aria-checked=true]{background:#1d7a46;color:#fff}.ky-p button:focus-visible{outline:2px solid #1b1b1a;outline-offset:2px}.ky-p small{display:block;color:#666;font:12px/1.35 system-ui,sans-serif;margin-top:8px}`;
-export const KEYS_HTML = `<div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim-style keys</strong>${[['h / l', 'previous / next look'], ['j / k', 'scroll down / up'], ['s', 'star the look'], ['n', 'write a note'], ['b', 'hide or show the bars'], ['Esc', 'back to the gallery']].map(([k, t]) => `<div class="ky-r"><i>${k}</i><span>${t}</span></div>`).join('')}<button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>`;
+export const KEYS_HTML = `<div class="ky-p" id="ky-p" role="dialog" aria-label="Keyboard shortcuts"><strong>nvim-style keys</strong>${[['h / l', 'previous / next look'], ['j / k', 'scroll down / up'], [JUMPS.map((_, i) => i + 1).join(' '), JUMPS.map((x) => x.label).join(', ')], ['s', 'star the look'], ['n', 'write a note'], ['b', 'hide or show the bars'], ['Esc', 'back to the gallery']].map(([k, t]) => `<div class="ky-r"><i>${k}</i><span>${t}</span></div>`).join('')}<button type="button" class="ky-t" role="switch" aria-checked="true">Keys are on</button><small>The ← and → arrows always work inside a look. In the gallery, only j and k do anything.</small></div>`;
 export const KEYS_JS = `var KY='saayan-looks-keys',kp=document.getElementById('ky-p'),kt=kp.querySelector('.ky-t'),ko=document.querySelector('.ky-o'),kon=true;
 function kshow(){try{kon=localStorage.getItem(KY)!=='off'}catch(e){}kt.setAttribute('aria-checked',kon);kt.textContent=kon?'Keys are on':'Keys are off';ko.classList.toggle('ky-off',!kon)}
 function kopen(on){kp.classList.toggle('on',on);ko.setAttribute('aria-expanded',on)}
@@ -102,6 +104,7 @@ ko.addEventListener('click',function(){kopen(!kp.classList.contains('on'))});
 kt.addEventListener('click',function(){kon=!kon;var v=kon;try{localStorage.setItem(KY,v?'on':'off')}catch(e){}kshow();if(kon!==v){kon=v;kt.setAttribute('aria-checked',v);kt.textContent=v?'Keys are on':'Keys are off'}});
 document.addEventListener('click',function(e){if(!e.target.closest('.ky-p,.ky-o'))kopen(false)});addEventListener('storage',kshow);addEventListener('pageshow',kshow);kshow();`;
 const REVIEW_CSS = `${KEYS_CSS}
+.rv-flash{outline:4px solid #ffb300!important;outline-offset:4px!important}
 .rv-keys{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000}
 .rv-keys button{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(20,20,22,.8);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);white-space:nowrap}
 .rv-keys button:hover{background:#000}.rv-keys button:focus-visible{outline:2px solid #fff}.rv-keys button.ky-off{opacity:.65;text-decoration:line-through}
@@ -135,7 +138,18 @@ document.addEventListener('keydown',function(e){if(e.altKey||e.metaKey||e.ctrlKe
  if(typing||(!kon&&!/^Arrow/.test(e.key)))return;
  var k={ArrowLeft:'.rv-prev',h:'.rv-prev',ArrowRight:'.rv-next',l:'.rv-next'}[e.key];if(k){if(!e.repeat)document.querySelector(k).click();return}
  if(e.key==='j'||e.key==='k'){e.preventDefault();move(e.key==='j'?1:-1,e.repeat);return}
+ if(/^[1-9]$/.test(e.key)){var to=JSON.parse(bar.getAttribute('data-jumps'))[e.key-1];if(to&&!e.repeat){e.preventDefault();jump(to)}return}
  if(e.key==='b')d.classList.toggle('rv-hide');if(e.key==='s')star();if(e.key==='n'){e.preventDefault();d.classList.remove('rv-hide');panel(true)}});
+// Jump to a section the way a visitor would: click the look's own menu link, or else use the address (#projects).
+function seen(x){return x.getClientRects().length>0&&getComputedStyle(x).visibility!=='hidden'}
+function mine(q){return [].filter.call(document.querySelectorAll(q),function(x){return !x.closest('.rv-bar,.rv-note,.ky-p')})}
+function press(x){if(x.click)x.click();else x.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}
+function toId(id){if(location.hash!=='#'+id)location.hash=id;else{dispatchEvent(new Event('hashchange'));var s=document.getElementById(id);if(s)s.scrollIntoView()}}
+function jump(h){var id=h.slice(1);if(document.getElementById(id)){var a=mine('a[href="'+h+'"]').filter(seen)[0];if(a)press(a);else toId(id);return}
+ if(id!=='contact')return;var ms=mine('a[href="${C.email.href}"]');if(!ms.length)return;
+ function pick(){var v=ms.filter(seen);return v.filter(function(x){return !x.closest('nav,header')})[0]||v[0]}
+ function land(){var m=pick();if(!m)return;m.scrollIntoView({block:'center',inline:'center'});m.focus({preventScroll:true});m.classList.add('rv-flash');setTimeout(function(){m.classList.remove('rv-flash')},1600)}
+ if(pick())land();else{var box=ms[0].parentNode.closest('[id]');if(box)toId(box.id);setTimeout(land,80)}}
 // j and k scroll the page. If the page itself doesn't scroll, they scroll its biggest panel, or step sideways through slides.
 function move(dir,rep){var pg=document.scrollingElement||d,still=matchMedia('(prefers-reduced-motion: reduce)').matches,o={behavior:rep||still?'instant':'smooth'},by=dir*(rep?60:140);
  if(pg.scrollHeight>innerHeight+8&&getComputedStyle(document.body).overflowY!=='hidden'){o.top=by;scrollBy(o);return}
@@ -186,7 +200,7 @@ ${body}
 <div class="rv-toast" role="status" aria-live="polite"></div>
 <div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></div>${KEYS_HTML}
 <div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on ${String(n).padStart(2, '0')} · ${esc(title)}</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
-<nav class="rv-bar" data-n="${n}" aria-label="Choosing a look">
+<nav class="rv-bar" data-n="${n}" data-jumps="${esc(JSON.stringify(JUMPS.map((x) => x.href)))}" aria-label="Choosing a look">
 <a class="rv-prev" href="${prev}" title="Previous look (← or h)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-star" aria-pressed="false" aria-label="Star this look" title="Star this look (s)">☆</button><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
 <a class="rv-g" href="../index.html#look-${n}" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="${next}" title="Next look (→ or l)">→</a><a class="rv-x" href="#" onclick="document.documentElement.classList.add('rv-hide');return false" title="Hide or show this bar (b)">✕</a>
 </nav>

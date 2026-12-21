@@ -106,7 +106,7 @@ h3{font:900 34px Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;marg
     return `<div class="top"><span>${me.name}</span><nav>${navL()}</nav></div>
 <div class="stage"><div class="story" tabindex="0" aria-roledescription="story" aria-label="My story so far, in ${slides.length} cards. Use the arrow keys or tap.">
 <div class="bars">${slides.map(() => '<i><b></b></i>').join('')}</div>
-${slides.map(([c, f, html], i) => `<div class="sl${i === 0 ? ' on' : ''}" style="--c:${c}${f ? `;--f:${f}` : ''}" role="group" aria-label="Card ${i + 1} of ${slides.length}">${html}</div>`).join('')}
+${slides.map(([c, f, html], i) => `<div class="sl${i === 0 ? ' on' : ''}"${i === slides.length - 1 ? ' id="contact"' : ''} style="--c:${c}${f ? `;--f:${f}` : ''}" role="group" aria-label="Card ${i + 1} of ${slides.length}">${html}</div>`).join('')}
 <div class="tap"><button aria-label="Previous card"></button><button aria-label="Next card"></button></div></div>
 <p class="hint">Tap the right side for next, the left for back. Hold to pause.</p></div>
 <div class="w"><h3 id="projects">All projects</h3><div class="grid">${ALL.map((p) => `<div class="c">${artFor(p.key)}<b>${p.name}</b><p>${p.line}</p>${liveCode(p, '')}</div>`).join('')}</div>
@@ -121,7 +121,7 @@ function wait(){tm=setTimeout(function(){if(st.classList.contains('paused'))wait
 var tb=st.querySelectorAll('.tap button');var held=false;tb[0].addEventListener('click',function(){if(held){held=false;return}go(i-1)});tb[1].addEventListener('click',function(){if(held){held=false;return}go(i+1)});
 var hold;st.addEventListener('pointerdown',function(){held=false;hold=setTimeout(function(){held=true;st.classList.add('paused')},180)});addEventListener('pointerup',function(){clearTimeout(hold);setTimeout(function(){st.classList.remove('paused')},0)});
 addEventListener('keydown',function(e){if(document.activeElement!==st&&!st.contains(document.activeElement))return;var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();go(i+d)}},true);
-go(0);`,
+function fromHash(){if(location.hash==='#contact')go(sl.length-1)}addEventListener('hashchange',fromHash);go(0);fromHash();`,
 },
 
 // ───────────────────────────── 67. Command palette
