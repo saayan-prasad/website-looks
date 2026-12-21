@@ -59,7 +59,7 @@ const card = (i, q = '') => { const L = looks[i]; return `<article class="card" 
 <button class="star" aria-pressed="false" title="Star this look">☆</button></div><p>${esc(L.note)}</p><textarea placeholder="Notes: what you like or don’t…" rows="2"></textarea></div></article>`; };
 
 // tabs is only for tiers.html: extra CSS, tab buttons, the grouped galleries and the script that switches them.
-const gallery = ({ title, heading, help = '', main, css = '', tabs = '', js = '' }) => `<!DOCTYPE html>
+const gallery = ({ title, heading, help = '', main, css = '', tabs = '', js = '', only = true, keys = 'Keys' }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <style>
@@ -89,8 +89,8 @@ ${KEYS_CSS}
 #out.on{display:block}#out textarea{height:200px}
 ${css}</style></head><body>
 <header><h1>${heading}</h1>
-${tabs}<button id="phone" aria-pressed="false">Phone size</button><button id="only" aria-pressed="false">Starred only</button><button id="copy">My picks as text</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ Keys</button></header>${KEYS_HTML}
-<p class="help">${help}Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, the number keys jump to a section, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides or shows the review bar for every look, and <b>Esc</b> comes back here. The <b>⌨ Keys</b> button lists these and can turn them off.
+${tabs}<button id="phone" aria-pressed="false">Phone size</button>${only ? '<button id="only" aria-pressed="false">Starred only</button>' : ''}<button id="copy">My picks as text</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ ${keys}</button></header>${KEYS_HTML}
+<p class="help">${help}Click a preview to open it. Inside a look, <b>h</b> and <b>l</b> (or <b>←</b> and <b>→</b>) go to the previous and next look, <b>j</b> and <b>k</b> scroll, the number keys jump to a section, <b>s</b> stars it, <b>n</b> opens a note, <b>b</b> hides or shows the review bar for every look, and <b>Esc</b> comes back here. The <b>⌨ ${keys}</b> button lists these and can turn them off.
 Star favorites and write notes here or inside a look: they stay in this browser, so use My picks as text to share them. Previews are scaled down, so open a look to judge its text.
 Placeholders (photo, email, LinkedIn, Codeforces) just say so when clicked.</p>
 ${main}
@@ -111,7 +111,7 @@ document.getElementById('cpy').onclick=function(){var b=this,x=document.querySel
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x.value).then(function(){done(true)},old);else old()};
 ${KEYS_JS}
 addEventListener('keydown',function(e){if(e.key==='Escape'){kopen(false);document.getElementById('out').classList.remove('on');return}if(!kon||e.target.closest('input,textarea')||e.altKey||e.metaKey||e.ctrlKey||(e.key!=='j'&&e.key!=='k'))return;e.preventDefault();scrollBy({top:(e.key==='j'?1:-1)*(e.repeat?60:140),behavior:e.repeat?'instant':'smooth'})});
-tog('phone','phone',fit);tog('only','only');
+tog('phone','phone',fit);${only ? "tog('only','only');" : ''}
 document.getElementById('copy').onclick=function(){load();var lines=[];document.querySelectorAll('.card').forEach(function(c){var o=st[c.dataset.n]||{};
  if(o.star||o.note)lines.push((o.star?'★ ':'  ')+c.dataset.n+' '+c.querySelector('.ttl a').textContent+(o.note?' — '+o.note:''))});
  var w=document.getElementById('out');w.querySelector('textarea').value=lines.join('\\n')||'Nothing starred or noted yet.';w.classList.add('on');w.querySelector('textarea').select()};
@@ -124,10 +124,10 @@ writeFileSync(root + 'index.html', gallery({
 
 // ───── The same looks sorted into tiers: one gallery per tier, one shown at a time
 writeFileSync(root + 'tiers.html', gallery({
-  title: 'Looks by tier', heading: 'Looks by tier',
-  help: `The three tabs are separate galleries. In a look opened from here, the previous and next keys stay in its tier. <a href="index.html">All ${total} looks</a> are still on one page. `,
-  css: `.tier[hidden]{display:none}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button small{opacity:.7}.card{scroll-margin-top:120px}\n`,
-  tabs: `<div class="tabs" role="tablist" aria-label="Tiers">${tiers.map((t, k) => `<button role="tab" id="tab-${t.id}" data-t="${t.id}" aria-controls="${t.id}" aria-selected="${!k}" aria-pressed="${!k}">${t.title} <small>${t.slugs.length}</small></button>`).join('')}</div>\n`,
+  title: 'Looks by tier', heading: 'Looks by tier', only: false, keys: 'nvim bindings',
+  help: `Each tab is a separate gallery: the first tier is split into genres. In a look opened from here, the previous and next keys stay in its tab. <a href="index.html">All ${total} looks</a> are still on one page. `,
+  css: `.tier[hidden]{display:none}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button small{opacity:.7}.tabs{align-items:center}.tabs .tl{font-weight:650;margin-right:2px}.tabs .sep{width:1px;height:24px;background:#c9c9c4;margin:0 6px}.card{scroll-margin-top:120px}\n`,
+  tabs: `<div class="tabs" role="tablist" aria-label="Tiers"><span class="tl" role="presentation">First tier</span>${tiers.map((t, k) => `${k && !t.first && tiers[k - 1].first ? '<span class="sep" role="presentation"></span>' : ''}<button role="tab" id="tab-${t.id}" data-t="${t.id}" aria-controls="${t.id}" aria-selected="${!k}" aria-pressed="${!k}">${t.title} <small>${t.slugs.length}</small></button>`).join('')}</div>\n`,
   main: tiers.map((t, k) => `<main class="tier" id="${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}"${k ? ' hidden' : ''}>${looks.map((_, i) => i).filter((i) => tierOf[i][0] === t).map((i) => card(i, '?tier')).join('\n')}</main>`).join('\n'),
   js: `var TB=[].slice.call(document.querySelectorAll('.tabs button'));
 function tier(id){TB.forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on);document.getElementById(b.dataset.t).hidden=!on});fit()}

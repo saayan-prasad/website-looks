@@ -6,14 +6,14 @@ export default [
 // ───────────────────────────── 13. Bracket
 {
   slug: 'bracket', title: 'Bracket', family: 'Themed',
-  note: 'A tournament run: you beat math, then physics, then software engineering, and come out as champion. Below it, everything is a match card.',
+  note: 'The opening line from Night sky (20), then a tournament run: you beat math, then physics, then software engineering, and come out as champion. Below it, everything is a match card.',
   fonts: ['outfit', 'ibm-plex-mono'],
   css: `
 :root{--bg:#101418;--card:#182028;--ln:#33404d;--tx:#e8edf2;--mut:#98a6b5;--acc:#ff8a3d;--win:#ffcf4a}
 body{background:var(--bg);color:var(--tx);font:16.5px/1.6 Outfit,system-ui,sans-serif}
 .w{max-width:1120px;margin:0 auto;padding:34px 22px 110px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600}.hd nav{display:flex;gap:22px}.hd a{color:var(--mut);text-decoration:none}.hd a:hover{color:var(--acc)}
-h1{font-size:clamp(36px,5.4vw,66px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:900px;margin:64px 0 36px}h1 em{font-style:normal;color:var(--win)}
+h1{font-size:clamp(34px,4.7vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:940px;margin:64px 0 36px}h1 em{font-style:normal;color:var(--win)}
 .run{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:36px;align-items:start}
 .run li{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:12px}
 .run li:nth-child(1){margin-top:84px}.run li:nth-child(2){margin-top:56px}.run li:nth-child(3){margin-top:28px}
@@ -42,7 +42,7 @@ h2{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform
   body: () => {
     const m = (round, foe, why) => `<li><small>${round}</small><div class="p a"><span>${me.first}</span><span>Won</span></div><div class="p b"><span>${foe}</span><span>Out</span></div><p>${why}</p></li>`;
     return `<div class="w"><div class="hd"><span>${me.name}</span><nav>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}${mail('Contact')}</nav></div>
-<h1>${me.first} conquered <em>math</em>, <em>physics</em> and <em>software engineering</em>.</h1>
+<h1>Hello, I’m ${me.first}. I study the <em>physical</em> and the <em>abstract</em>, and build <em>software</em>.</h1>
 <ol class="run">${m('Round 1', 'Math', 'Highest Honors at Budapest Semesters in Mathematics.')}${m('Semifinal', 'Physics', 'My other major, and I help teach problem solving in it.')}${m('Final', 'Software engineering', 'Built Cue Ball, which a pool league uses every week.')}
 <li class="ch"><small>Champion</small><b>${me.name}</b><p>${me.school}, class of 2028</p></li></ol>
 <div class="intro">${photo()}<p><b>${me.short}</b> ${me.looking}</p>${mail('Contact me', 'btn')}</div>

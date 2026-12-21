@@ -183,7 +183,7 @@ body{background:var(--cream);color:var(--ink);font:18px/1.6 Bitter,Georgia,serif
 .s4{background:var(--must);border-radius:0 0 100% 0}.s5{position:relative;background:var(--ink)}.s6{background:var(--teal);border-radius:0 100% 0 0}
 .s7{background:var(--rust);clip-path:polygon(0 100%,50% 0,100% 100%)}.s8{background:var(--cream);border:14px solid var(--teal);border-radius:50%}.s9{background:var(--must);border-radius:0 0 0 100%}
 .s5 .photo{position:absolute;inset:12%;border-radius:50%;background:var(--cream);color:#c9b996}.s5 .photo span{display:none}
-.hero h1{font:700 clamp(46px,6.4vw,88px)/.95 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 20px}
+.hero h1{font:600 clamp(32px,3.7vw,48px)/1.12 "Josefin Sans",sans-serif;letter-spacing:-.01em;margin:0 0 20px}
 .hero h1 span{color:var(--rust)}.hero p{margin:0 0 12px;max-width:500px}
 .btn{display:inline-block;margin-top:12px;background:var(--rust);color:var(--cream);text-decoration:none;font:600 15px/1 "Josefin Sans";letter-spacing:.14em;text-transform:uppercase;padding:16px 24px;border-radius:99px}.btn:hover{background:var(--teal)}
 h2{display:flex;align-items:center;gap:16px;font:700 34px/1 "Josefin Sans";text-transform:uppercase;letter-spacing:.06em;margin:90px 0 30px}
@@ -199,7 +199,7 @@ a{color:var(--rust);font-weight:700}
 @media (max-width:820px){.hero,.feat,.gr,.cvg{grid-template-columns:1fr}.shapes{max-width:360px}.r{flex-direction:column;gap:0}}`,
   body: () => `<div class="w"><div class="top"><span>${me.name}</span><nav>${C.nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</nav></div>
 <section class="hero"><div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5">${photo()}</i><i class="s6"></i><i class="s7"></i><i class="s8"></i><i class="s9"></i></div>
-<div><h1>Saayan <span>Prasad</span></h1><p>${me.long}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div></section>
+<div><h1>Hi, I’m ${me.first}. I build <span>software people use</span>.</h1><p>${me.long}</p><p>${me.looking}</p>${mail('Contact me', 'btn')}</div></section>
 <h2 id="projects"><i style="background:var(--rust);border-radius:50%"></i>Projects</h2>
 <div class="feat"><div class="t"><h3>${F.name}</h3><p>${F.line}</p><p>${F.why}</p><p>${liveCode(F)}</p></div><div class="pic">${bracket()}</div></div>
 <div class="gr">${P.map((p, i) => `<div style="--c:${['var(--rust)', 'var(--teal)', 'var(--must)'][i]}">${artFor(p.key)}<b>${p.name}</b><p>${p.line}</p>${liveCode(p)}</div>`).join('')}</div>

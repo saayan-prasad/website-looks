@@ -57,7 +57,7 @@ h2{font:700 13px/1 "Space Mono",monospace;letter-spacing:.14em;text-transform:up
 // ───────────────────────────── 48. Theme switcher
 {
   slug: 'theme-switcher', title: 'Theme switcher', family: 'Modern',
-  note: 'From Ed Mann’s and Tania Rascia’s rebuild write-ups (CSS variables, light and dark modes): one clean layout with five themes the visitor can pick. It remembers the choice.',
+  note: 'From Ed Mann’s and Tania Rascia’s rebuild write-ups (CSS variables, light and dark modes): one clean layout that opens in sepia, with four other themes the visitor can pick. It remembers the choice.',
   fonts: ['geist', 'geist-mono', 'dm-serif-display', 'crimson-pro'],
   css: `
 :root{--bg:#fafaf9;--tx:#18181b;--mut:#63636b;--ac:#2563eb;--card:#fff;--ln:#e4e4e7;--hf:"Geist",system-ui,sans-serif;--bf:"Geist",system-ui,sans-serif;--art-board:#2f7d4f}
@@ -88,7 +88,7 @@ h2{font:600 28px/1.1 var(--hf);margin:70px 0 20px;letter-spacing:-.01em}
 .foot{margin-top:50px;display:flex;gap:18px;flex-wrap:wrap}.foot a{color:var(--tx)}
 @media (max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:50px 0 30px}.r{flex-direction:column;gap:0}.pick button span{display:none}}`,
   body: () => {
-    const th = [['paper', 'Paper', '#fafaf9'], ['ink', 'Ink', '#0e0f12'], ['sepia', 'Sepia', '#f4ecd8'], ['felt', 'Felt', '#0f4d32'], ['mono', 'Mono', '#3cff6e']];
+    const th = [['sepia', 'Sepia', '#f4ecd8'], ['paper', 'Paper', '#fafaf9'], ['ink', 'Ink', '#0e0f12'], ['felt', 'Felt', '#0f4d32'], ['mono', 'Mono', '#3cff6e']];
     return `<div class="w"><div class="top"><nav>${navL()}</nav><div class="pick" role="group" aria-label="Theme">${th.map(([k, n, c]) => `<button data-t="${k}" aria-pressed="false" style="--sw:${c}" title="${n} theme"><i></i><span>${n}</span></button>`).join('')}</div></div>
 <section class="hero"><h1>${me.name}</h1><p>${me.long}</p><p>${me.looking}</p><div class="btns">${mail('Contact me', 'btn')}${link('github', 'GitHub', 'btn o')}</div></section>
 <h2 id="projects">Projects</h2><div class="grid">${ALL.map((p) => `<div class="c">${artFor(p.key)}<b>${p.name}</b><p>${p.line}</p><p class="tags">${p.tags.join(' · ')}</p>${liveCode(p, '')}</div>`).join('')}</div>
@@ -96,10 +96,10 @@ h2{font:600 28px/1.1 var(--hf);margin:70px 0 20px;letter-spacing:-.01em}
 <h2 id="writing">Writing</h2>${W.map((w) => `<div class="r"><div>${w.title}</div><span>${w.date}</span></div>`).join('')}
 <p class="foot">${socials()}</p></div>`;
   },
-  js: `var d=document.documentElement,K='saayan-theme',bs=document.querySelectorAll('.pick button');
-function set(t){d.setAttribute('data-theme',t);bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});try{localStorage.setItem(K,t)}catch(e){}}
-var s=null;try{s=localStorage.getItem(K)}catch(e){}set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper'));
-bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.t)})});`,
+  js: `var d=document.documentElement,K='saayan-theme-pick',bs=document.querySelectorAll('.pick button');
+function set(t){d.setAttribute('data-theme',t);bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)})}
+var s=null;try{s=localStorage.getItem(K)}catch(e){}set(s||'sepia');
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.t);try{localStorage.setItem(K,b.dataset.t)}catch(e){}})});`,
 },
 
 // ───────────────────────────── 49. Hats

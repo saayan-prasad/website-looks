@@ -2,9 +2,9 @@
 
 Open `index.html` (double-click it, or drag it into a browser). It shows every look as a preview.
 
-Open `tiers.html` for the same looks sorted into three galleries: First tier, Second tier and Discarded. In a look opened from there, **h** and **l** stay within its tier and **Esc** returns to that tier. To move a look to another tier, move its name in `src/tiers.mjs` and rebuild. Stars and notes are shared by both pages.
+Open `tiers.html` for the same looks sorted into tabs: the first tier split into genres (Professional, Serious, Technical, Scenic, Playful), then Second tier and Discarded. In a look opened from there, **h** and **l** stay within its tab and **Esc** returns to it. To move a look to another tier, move its name in `src/tiers.mjs` and rebuild. Stars and notes are shared by both pages.
 
-- Click a preview to open it full size. Inside a look, **h** and **l** (or **←** and **→**) go to the previous and next look, **j** and **k** scroll, **1**, **2**, **3**… jump to the sections in menu order (`nav` in `src/content.mjs`) and then Contact, **Esc** returns to the gallery, and **b** hides or shows the bar and the Keys button for every look (**n** then opens only the note box). The **⌨ Keys** button at the top lists the keys and turns them on or off. The bar is only for choosing; it isn’t part of any design.
+- Click a preview to open it full size. Inside a look, **h** and **l** (or **←** and **→**) go to the previous and next look, **j** and **k** scroll, **1**, **2**, **3**… jump to the sections in menu order (`nav` in `src/content.mjs`) and then Contact, **Esc** returns to the gallery, and **b** hides or shows the bar and that button for every look (**n** then opens only the note box). The **⌨ nvim bindings** button at the top (**⌨ Keys** on `index.html`) lists the keys and turns them on or off. The bar is only for choosing; it isn’t part of any design.
 - **Star** favorites and write notes in the gallery, or inside any look with the ☆ and ✎ buttons in the dark bar (keys **s** and **n**). Both places share the same stars and notes, saved in that browser. **My picks as text** gathers them so you can paste them to Claude.
 - **Phone size** shows every preview at phone width. To check a look properly on a phone, open it in the browser’s phone view (Ctrl+Shift+M in Firefox, or F12 then the phone icon in Chrome).
 
