@@ -3,25 +3,21 @@
 export default [
   { id: 'professional', title: 'Professional', first: true, slugs: [
     'side-rail', 'swiss', 'folder-tabs', 'one-sentence', 'gallery-wall', 'product', 'theme-switcher',
-    'skim-tiles',
+    'skim-tiles', 'bento', 'case-study', 'classic-landing',
   ] },
   { id: 'serious', title: 'Serious', first: true, slugs: [
-    'letter', 'dictionary', 'quiet-japanese', 'sidenotes',
+    'letter', 'dictionary', 'quiet-japanese', 'sidenotes', 'quiet-column', 'timeline', 'profile',
   ] },
   { id: 'technical', title: 'Technical', first: true, slugs: [
-    'terminal', 'blueprint', 'curve',
+    'terminal', 'blueprint', 'curve', 'docs', 'contribution-graph', 'three-panes',
   ] },
   { id: 'scenic', title: 'Scenic', first: true, slugs: [
     'night-sky', 'hills', 'dusk-gallery',
   ] },
   { id: 'playful', title: 'Playful', first: true, slugs: [
     'storybook', 'bracket', 'chalkboard', 'color-bands', 'mid-century', 'trading-card', 'book',
-    'drag-timeline', 'isometric-room',
-  ] },
-  { id: 'second', title: 'Second tier', slugs: [
-    'quiet-column', 'bento', 'playful', 'notebook', 'timeline', 'profile', 'riso', 'transit-map',
-    'thick-lines', 'docs', 'stickers', 'contribution-graph', 'halftone', 'case-study', 'three-panes',
-    'classic-landing',
+    'drag-timeline', 'isometric-room', 'playful', 'notebook', 'riso', 'transit-map', 'thick-lines',
+    'stickers', 'halftone',
   ] },
   { id: 'discarded', title: 'Discarded', slugs: [
     'pool-table', 'front-page', 'index-table', 'paper', 'slides', 'chat', 'big-rows', 'othello-board',
