@@ -1,5 +1,6 @@
 // Builds every look into looks/NN-slug.html and three galleries, then checks them:
-// index.html (for friends: no discarded looks, no tiers), all.html (every look) and tiers.html (every look, sorted).
+// index.html (for friends: no discarded looks, no tiers), first-tier.html (for friends: the first tier by genre),
+// all.html (every look) and tiers.html (every look, sorted).
 // Run from the website-looks folder: node src/build.mjs
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
 import { page, esc, KEYS_CSS, KEYS_HTML, KEYS_JS, RATINGS, rateButtons, ORDER_JS } from './kit.mjs';
@@ -39,11 +40,16 @@ const tierInfo = (i) => {
 // The looks friends see.
 const shown = looks.map((_, i) => i).filter((i) => tierOf[i][0] && !hiddenTiers.includes(tierOf[i][0].id));
 const friends = shown.map((i) => [i + 1, file(i)]);
+// first-tier.html: the first-tier looks, genre by genre; previous and next in a look opened from it go through all of them.
+const genres = tiers.filter((t) => t.first && t.slugs.length);
+const firstOrder = genres.flatMap((t) => looks.map((_, i) => i).filter((i) => tierOf[i][0] === t));
+const ft = firstOrder.map((i) => [i + 1, file(i), tierOf[i][0].title]);
+for (const i of firstOrder) if (!blurbs[looks[i].slug]) problems.push(`${looks[i].slug} has no line in friends.mjs`);
 for (const i of shown) if (!blurbs[looks[i].slug]) problems.push(`${looks[i].slug} has no line in friends.mjs`);
 
 looks.forEach((L, i) => {
   const html = page({ n: i + 1, slug: L.slug, title: L.title, fonts: L.fonts, css: L.css, body: L.body(), js: L.js,
-    prev: file((i - 1 + total) % total), next: file((i + 1) % total), total, htmlClass: L.htmlClass, tier: tierInfo(i), friends });
+    prev: file((i - 1 + total) % total), next: file((i + 1) % total), total, htmlClass: L.htmlClass, tier: tierInfo(i), friends, ft });
   writeFileSync(out + file(i), html);
   const tag = `${file(i)}:`;
   for (const re of FORBIDDEN) { const m = html.match(re); if (m) problems.push(`${tag} forbidden "${m[0]}"`); }
@@ -139,6 +145,17 @@ var c=location.hash&&document.getElementById(location.hash.slice(1));if(c)c.scro
 `,
 }));
 
+// ───── For friends: the first tier only, in sections by genre
+writeFileSync(root + 'first-tier.html', gallery({
+  title: `Help ${me.first} pick a website`, heading: `First tier <small id="prog"></small>`, send: 'Send my ratings',
+  help: `<p><b>These are ${firstOrder.length} designs for the same site, in ${genres.length} groups, and I’d like your honest opinion.</b> Click a preview to open it, look around, then rate it in the top left corner. The arrows at the bottom go through all of them, group by group. You can also rate them here.</p>
+<ul>${RATINGS.map((t, k) => [k, t]).filter(([k]) => k % 2 === 0).map(([k, t]) => `<li><b>${k + 1}</b> ${t}</li>`).join('')}</ul>
+<p>Judge the design, not the words: the text is the same everywhere. If something bugs you or you love a detail, add a note. When you’re done, press <b>Send my ratings</b>. You don’t have to do them all at once. ${fine}</p>`,
+  css: `h2.gh{max-width:1500px;margin:26px auto 0;padding:0 22px;font-size:20px}h2.gh small{font-weight:400;color:#777;font-size:14px}main.g{padding-top:12px;padding-bottom:10px}\n`,
+  main: genres.map((t) => `<h2 class="gh" id="${t.id}">${esc(t.title)} <small>${t.slugs.length}</small></h2>\n<main class="g">${firstOrder.filter((i) => tierOf[i][0] === t).map((i) => card(i, '?ft', true)).join('\n')}</main>`).join('\n'),
+  js: `var c=location.hash&&document.getElementById(location.hash.slice(1));if(c)c.scrollIntoView();\n`,
+}));
+
 // ───── Every look, in number order
 writeFileSync(root + 'all.html', gallery({
   title: `${total} looks for Saayan’s site`, heading: `${total} looks <small>· same content, different design</small>`,
@@ -164,7 +181,10 @@ TB.forEach(function(b){b.onclick=function(){tier(b.dataset.t);history.replaceSta
 { const f = readFileSync(root + 'index.html', 'utf8');
   for (const re of [/\btier/i, /discard/i, /genre/i, /tiers\.html/, /[^\w-]all\.html/, /\bdad\b/i]) if (re.test(f)) problems.push(`index.html mentions ${re}`);
   looks.forEach((_, i) => { if (f.includes(file(i)) !== shown.includes(i)) problems.push(`index.html: wrong about ${file(i)}`); });
-  for (const g of ['index.html', 'all.html', 'tiers.html']) for (const re of FORBIDDEN) { const m = readFileSync(root + g, 'utf8').match(re); if (m) problems.push(`${g}: forbidden "${m[0]}"`); } }
+  const g1 = readFileSync(root + 'first-tier.html', 'utf8');
+  for (const re of [/discard/i, /second tier/i, /tiers\.html/, /[^\w-]all\.html/, /\bdad\b/i]) if (re.test(g1)) problems.push(`first-tier.html mentions ${re}`);
+  looks.forEach((_, i) => { if (g1.includes(file(i)) !== firstOrder.includes(i)) problems.push(`first-tier.html: wrong about ${file(i)}`); });
+  for (const g of ['index.html', 'all.html', 'tiers.html', 'first-tier.html']) for (const re of FORBIDDEN) { const m = readFileSync(root + g, 'utf8').match(re); if (m) problems.push(`${g}: forbidden "${m[0]}"`); } }
 
 console.log(`${total} looks built.`);
 if (problems.length) { console.log('PROBLEMS:\n' + problems.join('\n')); process.exitCode = 1; } else console.log('All checks passed.');

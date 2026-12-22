@@ -2,7 +2,8 @@
 
 Three pages show the same looks (double-click one, or drag it into a browser):
 
-- `index.html` is for friends: every first and second tier look together, in a different order for each person, with no tiers or genres.
+- `first-tier.html` is for friends: the first-tier looks in sections by genre. In a look opened from it, ← and → go through all of them, genre by genre.
+- `index.html` is also for friends: the first-tier looks in a different order for each person, with no genres.
 - `all.html` shows all 70 looks in number order.
 - `tiers.html` sorts them into tabs: the first tier split into genres (Professional, Serious, Technical, Scenic, Playful), then Second tier and Discarded.
 

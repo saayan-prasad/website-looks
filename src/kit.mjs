@@ -171,6 +171,10 @@ ${ORDER_JS}
 if(/[?&]f(&|$)/.test(location.search)){var sd=seed(),fr=JSON.parse(bar.getAttribute('data-friends')).sort(function(x,y){return place(sd,x[0])-place(sd,y[0])||x[0]-y[0]}),at=fr.findIndex(function(x){return x[0]===+n});
 bar.querySelector('.rv-prev').href=fr[(Math.max(at,0)-1+fr.length)%fr.length][1]+'?f';bar.querySelector('.rv-next').href=fr[(at+1)%fr.length][1]+'?f';bar.querySelector('.rv-g').href='../index.html#look-'+n;
 bar.querySelector('b').innerHTML=(at<0?'':(at+1)+' of '+fr.length)+bar.querySelector('.rv-t').outerHTML}
+// Opened from first-tier.html (?ft): previous and next go through every first-tier look, genre by genre.
+if(/[?&]ft(&|$)/.test(location.search)){var ft=JSON.parse(bar.getAttribute('data-ft')||'[]'),fa=ft.findIndex(function(x){return x[0]===+n});if(ft.length){
+bar.querySelector('.rv-prev').href=ft[(Math.max(fa,0)-1+ft.length)%ft.length][1]+'?ft';bar.querySelector('.rv-next').href=ft[(fa+1)%ft.length][1]+'?ft';bar.querySelector('.rv-g').href='../first-tier.html#look-'+n;
+bar.querySelector('b').innerHTML=(fa<0?'':(fa+1)+' of '+ft.length+' · '+ft[fa][2])+bar.querySelector('.rv-t').outerHTML}}
 // Opened from tiers.html: previous, next and Gallery stay with this look's tier.
 var T=JSON.parse(bar.getAttribute('data-tier')||'null');if(T&&/[?&]tier(&|$)/.test(location.search)){bar.querySelector('.rv-prev').href=T.prev+'?tier';bar.querySelector('.rv-next').href=T.next+'?tier';bar.querySelector('.rv-g').href='../tiers.html#look-'+n;var tt=document.createElement('span');tt.className='rv-t';tt.textContent=' · '+T.title;bar.querySelector('b').appendChild(tt)}
 function all(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
@@ -183,7 +187,7 @@ ta.addEventListener('input',function(){put(function(o){o.note=ta.value})});
 ta.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')panel(false)});
 addEventListener('storage',show);addEventListener('pageshow',show);show();})();`;
 
-export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en', tier = null, friends = [] }) {
+export function page({ n, slug, title, fonts = [], css, body, js = '', prev, next, total, htmlClass = '', lang = 'en', tier = null, friends = [], ft = [] }) {
   const fontLinks = fonts.map((f) => `<link rel="stylesheet" href="fonts/${f}.css">`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${lang}"${htmlClass ? ` class="${htmlClass}"` : ''}>
@@ -213,7 +217,7 @@ ${body}
 <div class="rv-rate" role="group" aria-label="Rate this look from 1 to 5"><span>Rate</span>${rateButtons()}</div><div class="rv-show"><button type="button">Show menu</button></div>
 <div class="rv-keys"><button type="button" class="ky-o" aria-expanded="false" aria-controls="ky-p">⌨ vim bindings</button></div>${KEYS_HTML}
 <div class="rv-note" role="dialog" aria-label="Note on this look"><label for="rv-ta">Note on ${String(n).padStart(2, '0')} · ${esc(title)}</label><textarea id="rv-ta" placeholder="What you like or don’t…"></textarea><small>Saves as you type. Esc closes.</small></div>
-<nav class="rv-bar" data-n="${n}" data-friends="${esc(JSON.stringify(friends))}"${tier ? ` data-tier="${esc(JSON.stringify(tier))}"` : ''} aria-label="Choosing a look">
+<nav class="rv-bar" data-n="${n}" data-friends="${esc(JSON.stringify(friends))}" data-ft="${esc(JSON.stringify(ft))}"${tier ? ` data-tier="${esc(JSON.stringify(tier))}"` : ''} aria-label="Choosing a look">
 <a class="rv-prev" href="${prev}" title="Previous look (← or h)">←</a><b>${String(n).padStart(2, '0')}/${total}<span class="rv-t"> · ${esc(title)}</span></b><button type="button" class="rv-b rv-nb" aria-expanded="false" aria-label="Write a note" title="Write a note (n)">✎<span class="rv-w"> Note</span></button>
 <a class="rv-g" href="../all.html#look-${n}" title="Back to the gallery (Esc)">Gallery</a><a class="rv-next" href="${next}" title="Next look (→ or l)">→</a><a class="rv-x" href="#" title="Hide the menu (b)">✕</a>
 </nav>
