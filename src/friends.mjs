@@ -1,8 +1,8 @@
 // The friends' page (index.html): which looks it shows, and a short neutral line for each.
-// It shows every look that isn't in the Discarded tier (src/tiers.mjs). Discarded looks are never deleted:
-// they stay in looks/, all.html and tiers.html, and moving one to another tier shows it here again.
+// It shows only the first tier (the five genres in src/tiers.mjs); second-tier and discarded looks are hidden
+// but never deleted: they stay in looks/, all.html and tiers.html, and moving one into a genre shows it here again.
 // Keep these lines free of opinions, look numbers and mentions of earlier feedback.
-export const hiddenTiers = ['discarded'];
+export const hiddenTiers = ['second', 'discarded'];
 
 export const blurbs = {
   'quiet-column': 'One narrow column of text and nothing else.',

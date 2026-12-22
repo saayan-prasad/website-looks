@@ -2,22 +2,25 @@
 // Entries with first: true are the genres of the first tier.
 export default [
   { id: 'professional', title: 'Professional', first: true, slugs: [
-    'side-rail', 'swiss', 'folder-tabs', 'one-sentence', 'gallery-wall', 'product', 'theme-switcher',
-    'skim-tiles', 'bento', 'case-study', 'classic-landing',
+    'side-rail', 'product', 'theme-switcher', 'case-study', 'classic-landing',
   ] },
   { id: 'serious', title: 'Serious', first: true, slugs: [
-    'letter', 'dictionary', 'quiet-japanese', 'sidenotes', 'quiet-column', 'timeline', 'profile',
+    'letter', 'dictionary', 'quiet-japanese', 'sidenotes',
   ] },
   { id: 'technical', title: 'Technical', first: true, slugs: [
-    'terminal', 'blueprint', 'curve', 'docs', 'contribution-graph', 'three-panes',
+    'blueprint', 'curve', 'contribution-graph',
   ] },
   { id: 'scenic', title: 'Scenic', first: true, slugs: [
-    'night-sky', 'hills', 'dusk-gallery',
+    'night-sky', 'dusk-gallery',
   ] },
   { id: 'playful', title: 'Playful', first: true, slugs: [
-    'storybook', 'bracket', 'chalkboard', 'color-bands', 'mid-century', 'trading-card', 'book',
-    'drag-timeline', 'isometric-room', 'playful', 'notebook', 'riso', 'transit-map', 'thick-lines',
-    'stickers', 'halftone',
+    'storybook', 'color-bands', 'mid-century', 'trading-card', 'drag-timeline', 'playful', 'riso',
+    'thick-lines', 'stickers', 'halftone',
+  ] },
+  { id: 'second', title: 'Second tier', slugs: [
+    'quiet-column', 'bento', 'notebook', 'swiss', 'terminal', 'folder-tabs', 'bracket', 'timeline',
+    'one-sentence', 'profile', 'gallery-wall', 'transit-map', 'hills', 'chalkboard', 'docs', 'book',
+    'isometric-room', 'three-panes', 'skim-tiles',
   ] },
   { id: 'discarded', title: 'Discarded', slugs: [
     'pool-table', 'front-page', 'index-table', 'paper', 'slides', 'chat', 'big-rows', 'othello-board',
