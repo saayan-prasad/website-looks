@@ -72,7 +72,7 @@ const card = (i, q = '', plain = false) => { const L = looks[i]; return `<articl
 <div class="meta"><div class="ttl"><span class="num">${String(i + 1).padStart(2, '0')}</span><a href="looks/${file(i)}${q}">${esc(L.title)}</a>${plain ? '' : `<span class="fam">${esc(L.family)}</span>`}</div><p>${esc(plain ? blurbs[L.slug] : L.note)}</p><div class="rate" role="group" aria-label="Rate ${esc(L.title)} from 1 to 5"><span>Rate</span>${rateButtons()}</div><textarea placeholder="Notes: what you like or don’t…" rows="2"></textarea></div></article>`; };
 
 // tabs is only for tiers.html: extra CSS, tab buttons, the grouped galleries and the script that switches them.
-const gallery = ({ title, heading, help = '', main, css = '', tabs = '', js = '', send = 'My ratings as text' }) => `<!DOCTYPE html>
+const gallery = ({ title, heading, help = '', main, css = '', tabs = '', js = '', send = 'Copy my ratings/notes' }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <style>
@@ -101,7 +101,7 @@ ${css}</style></head><body>
 ${tabs}<button id="copy">${send}</button><button class="ky-o" type="button" aria-expanded="false" aria-controls="ky-p">⌨ vim bindings</button></header>${KEYS_HTML}
 <div class="help">${help}</div>
 ${main}
-<div id="out" role="dialog" aria-label="Your ratings"><label>Your name<input id="who" autocomplete="given-name"></label><textarea readonly aria-label="Your ratings as text"></textarea><button id="shr" hidden>Share…</button> <button id="cpy">Copy</button> <button id="shut">Close</button><p>Copy this and send it to ${esc(me.first)}. Nothing is sent by itself.</p></div>
+<div id="out" role="dialog" aria-label="Your ratings and notes"><p>This browser didn’t let the page copy. Select all of this, copy it and send it to ${esc(me.first)}.</p><textarea readonly aria-label="Your ratings and notes as text"></textarea><button id="shut">Close</button></div>
 <script>
 var K='saayan-looks-v1',st={},shows=[];function load(){try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}}function put(n,f){load();var o=st[n]||{};f(o);st[n]=o;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 function refresh(){load();shows.forEach(function(f){f()})}addEventListener('storage',refresh);addEventListener('pageshow',refresh);load();
@@ -111,33 +111,31 @@ document.querySelectorAll('.card').forEach(function(c){var n=c.dataset.n,bs=c.qu
  function show(){var o=st[n]||{};if(document.activeElement!==t)t.value=o.note||'';bs.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.r===o.rate)});count()}
  shows.push(show);show();bs.forEach(function(b){b.onclick=function(){put(n,function(o){if(o.rate===+b.dataset.r)delete o.rate;else o.rate=+b.dataset.r});show()}});t.oninput=function(){put(n,function(o){o.note=t.value})}});
 function count(){var p=document.getElementById('prog');if(!p)return;var c=document.querySelectorAll('.card'),k=0;c.forEach(function(x){if((st[x.dataset.n]||{}).rate)k++});p.textContent=k+' of '+c.length+' rated'}
-document.getElementById('cpy').onclick=function(){var b=this,x=area;
- function done(ok){b.textContent=ok?'Copied ✓':'Press Ctrl+C or ⌘C';setTimeout(function(){b.textContent='Copy'},1800)}
- function old(){x.focus();x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
- if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x.value).then(function(){done(true)},old);else old()};
 ${KEYS_JS}
 addEventListener('keydown',function(e){if(e.key==='Escape'){kopen(false);out.classList.remove('on');return}if(!kon||e.target.closest('input,textarea')||e.altKey||e.metaKey||e.ctrlKey||(e.key!=='j'&&e.key!=='k'))return;e.preventDefault();scrollBy({top:(e.key==='j'?1:-1)*(e.repeat?60:140),behavior:e.repeat?'instant':'smooth'})});
 // The ratings as text, in look-number order whatever order the cards are in.
-var out=document.getElementById('out'),area=out.querySelector('textarea'),who=document.getElementById('who'),shr=document.getElementById('shr');
+var out=document.getElementById('out'),area=out.querySelector('textarea');
 function text(){load();var l=[],k=0;[].slice.call(document.querySelectorAll('.card')).sort(function(x,y){return x.dataset.n-y.dataset.n}).forEach(function(c){var o=st[c.dataset.n]||{},m=(o.note||'').trim();if(!o.rate&&!m)return;if(o.rate)k++;
  l.push(c.dataset.n+' '+c.querySelector('.ttl a').textContent+': '+(o.rate||'not rated')+(m?', '+m.replace(/\\s*\\n\\s*/g,' / '):''))});
- area.value=l.length?'Ratings from '+(who.value.trim()||'(no name)')+', '+k+' rated\\n'+l.join('\\n'):'Nothing rated or noted yet.'}
-try{who.value=localStorage.getItem('saayan-looks-name')||''}catch(e){}
-who.oninput=function(){try{localStorage.setItem('saayan-looks-name',who.value)}catch(e){}text()};
+ area.value=l.length?'Ratings: '+k+' rated\\n'+l.join('\\n'):'Nothing rated or noted yet.'}
 document.getElementById('shut').onclick=function(){out.classList.remove('on')};
-if(navigator.share){shr.hidden=false;shr.onclick=function(){navigator.share({text:area.value}).catch(function(){})}}
-document.getElementById('copy').onclick=function(){text();out.classList.add('on');who.focus()};
+// The button copies straight away. Only if the browser refuses does the text appear, to copy by hand.
+document.getElementById('copy').onclick=function(){var b=this,label=b.textContent;text();
+ function done(){b.textContent='Copied ✓ Now paste it in a message to me';setTimeout(function(){b.textContent=label},3000)}
+ function fail(){out.classList.add('on');area.focus();area.select()}
+ function old(){var x=document.createElement('textarea');x.value=area.value;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:-9999px';document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();if(ok)done();else fail()}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(area.value).then(done,old);else old()};
 ${js}</script></body></html>
 `;
 const howTo = `Rate each look from 1 to 5: <b>1</b> remove, <b>3</b> doesn’t float my boat but fine, <b>5</b> this could be your website for recruiters. Click a number again to clear it.`;
-const fine = 'Everything stays in this browser until you send it. Links to the photo, email, LinkedIn and Codeforces are placeholders for now.';
+const fine = 'Everything stays in this browser: nothing is sent anywhere. Links to the photo, email, LinkedIn and Codeforces are placeholders for now.';
 
 // ───── For friends: the first and second tiers together, in a different order for each person
 writeFileSync(root + 'index.html', gallery({
-  title: `Help ${me.first} pick a website`, heading: `Help me pick my website <small id="prog"></small>`, send: 'Send my ratings',
-  help: `<p><b>These are ${shown.length} designs for the same site, and I’d like your honest opinion.</b> Click a preview to open it, look around, then rate it in the top left corner. The arrows at the bottom go to the next one. You can also rate them here.</p>
+  title: `Help ${me.first} pick a website`, heading: `Help me pick my website <small id="prog"></small>`, 
+  help: `<p><b>These are ${shown.length} designs for the same site, and I’d like your opinion.</b> Click a preview to open it, look around, then rate it in the top left corner. The arrows at the bottom go to the next one. You can also rate them here.</p>
 <ul>${RATINGS.map((t, k) => [k, t]).filter(([k]) => k % 2 === 0).map(([k, t]) => `<li><b>${k + 1}</b> ${t}</li>`).join('')}</ul>
-<p>Judge the design, not the words: the text is the same everywhere. If something bugs you or you love a detail, add a note. When you’re done, press <b>Send my ratings</b>. You don’t have to do them all at once. ${fine}</p>`,
+<p>Judge the design, not the words: the text is the same everywhere. If something bugs you or you love a detail, add a note. When you’re done, press <b>Copy my ratings/notes</b> and paste it in a message to me. You don’t have to do them all at once. ${fine}</p>`,
   main: `<main id="list">${shown.map((i) => card(i, '?f', true)).join('\n')}</main>`,
   js: `${ORDER_JS}
 (function(){var s=seed(),m=document.getElementById('list');[].slice.call(m.children).sort(function(x,y){return place(s,x.dataset.n)-place(s,y.dataset.n)||x.dataset.n-y.dataset.n}).forEach(function(c){m.appendChild(c)});
@@ -147,10 +145,10 @@ var c=location.hash&&document.getElementById(location.hash.slice(1));if(c)c.scro
 
 // ───── For friends: the first tier only, in sections by genre
 writeFileSync(root + 'first-tier.html', gallery({
-  title: `Help ${me.first} pick a website`, heading: `First tier <small id="prog"></small>`, send: 'Send my ratings',
-  help: `<p><b>These are ${firstOrder.length} designs for the same site, in ${genres.length} groups, and I’d like your honest opinion.</b> Click a preview to open it, look around, then rate it in the top left corner. The arrows at the bottom go through all of them, group by group. You can also rate them here.</p>
+  title: `Help ${me.first} pick a website`, heading: `First tier <small id="prog"></small>`, 
+  help: `<p><b>These are ${firstOrder.length} designs for the same site, in ${genres.length} groups, and I’d like your opinion.</b> Click a preview to open it, look around, then rate it in the top left corner. The arrows at the bottom go through all of them, group by group. You can also rate them here.</p>
 <ul>${RATINGS.map((t, k) => [k, t]).filter(([k]) => k % 2 === 0).map(([k, t]) => `<li><b>${k + 1}</b> ${t}</li>`).join('')}</ul>
-<p>Judge the design, not the words: the text is the same everywhere. If something bugs you or you love a detail, add a note. When you’re done, press <b>Send my ratings</b>. You don’t have to do them all at once. ${fine}</p>`,
+<p>Judge the design, not the words: the text is the same everywhere. If something bugs you or you love a detail, add a note. When you’re done, press <b>Copy my ratings/notes</b> and paste it in a message to me. You don’t have to do them all at once. ${fine}</p>`,
   css: `h2.gh{max-width:1500px;margin:26px auto 0;padding:0 22px;font-size:20px}h2.gh small{font-weight:400;color:#777;font-size:14px}main.g{padding-top:12px;padding-bottom:10px}\n`,
   main: genres.map((t) => `<h2 class="gh" id="${t.id}">${esc(t.title)} <small>${t.slugs.length}</small></h2>\n<main class="g">${firstOrder.filter((i) => tierOf[i][0] === t).map((i) => card(i, '?ft', true)).join('\n')}</main>`).join('\n'),
   js: `var c=location.hash&&document.getElementById(location.hash.slice(1));if(c)c.scrollIntoView();\n`,
